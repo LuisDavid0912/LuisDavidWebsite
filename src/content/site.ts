@@ -465,14 +465,6 @@ export const siteContent = {
         image: '/images/apps/seo_audit.png',
         tags: ['SEO', 'Conversión', 'Gemini', 'Consultoría'],
       },
-      {
-        id: 'offers-dashboard',
-        title: 'Dashboard de Ofertas',
-        category: 'Automatización',
-        description: 'Ofertas de viajes, vuelos, empleos y servicios recolectadas automáticamente por un flujo de n8n. Filtra por categoría, precio y fechas y ve directo a reservar.',
-        image: '/images/apps/offers_dashboard.png',
-        tags: ['n8n', 'Supabase', 'Automatización', 'Datos'],
-      },
     ],
   },
 
