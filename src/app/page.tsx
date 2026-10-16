@@ -1,5 +1,6 @@
 'use client';
 
+import type { MouseEvent } from 'react';
 import { Box, Typography, Stack, useTheme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import Link from 'next/link';
@@ -23,9 +24,6 @@ import {
 } from '@/components/editorial';
 import { siteContent } from '@/content/site';
 import { brandColors, alphaLevels } from '@/theme/tokens';
-
-/* Palabra de la headline del hero que se destaca en itálica/acento. */
-const HERO_EM = 'Inteligencia Artificial';
 
 /* Viz por ejemplo — set propio del inicio (no se repite con /about).
    0: captación → embudo+CRM · 1: marketing → megáfono · 2: dashboards → panel · 3: procesos → engranajes */
@@ -60,6 +58,7 @@ export default function Home() {
 
   const {
     hero,
+    homePaths,
     homeContext,
     homeWhatIDo,
     homeMethodology,
@@ -69,11 +68,29 @@ export default function Home() {
     aboutVision,
   } = siteContent;
 
-  // Split del headline del hero para italizar "Inteligencia Artificial"
-  const heroParts = hero.headline.split(HERO_EM);
+  // Split del headline del hero para italizar el fragmento `hero.headlineEm`
+  const heroEm = hero.headlineEm;
+  const heroParts = hero.headline.split(heroEm);
   const heroBefore = heroParts[0] ?? hero.headline;
-  const heroAfter = heroParts.length > 1 ? heroParts.slice(1).join(HERO_EM) : '';
+  const heroAfter = heroParts.length > 1 ? heroParts.slice(1).join(heroEm) : '';
   const heroHasEm = heroParts.length > 1;
+
+  // "Elige tu camino": smooth scroll to the paths section. The native
+  // `#anchor` href stays as a no-JS fallback; reduced-motion users jump.
+  const choosePathId = hero.ctaChoosePath.targetId;
+  const handleChoosePath = (event: MouseEvent<HTMLElement>) => {
+    const target = document.getElementById(choosePathId);
+    if (!target) return;
+    event.preventDefault();
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    window.history.replaceState(null, '', `#${choosePathId}`);
+  };
 
   // Grids responsivos — mismo sistema visual que /about
   const heroCols = { xs: '1fr', lg: '1.1fr 1fr' };
@@ -81,6 +98,7 @@ export default function Home() {
   const bentoCols = { xs: 'repeat(2, 1fr)', sm: 'repeat(2, 1fr)', lg: 'repeat(6, 1fr)' };
   const stepCols = { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' };
   const exampleCols = { xs: '1fr', sm: 'repeat(2, 1fr)' };
+  const pathCols = { xs: '1fr', md: 'repeat(3, 1fr)' };
 
   // Justificación de cuerpos de texto (md+), conservada del diseño original
   const bodyJustify = { xs: 'left', md: 'justify' } as const;
@@ -166,7 +184,7 @@ export default function Home() {
 
             <Headline
               before={heroBefore}
-              em={heroHasEm ? HERO_EM : ''}
+              em={heroHasEm ? heroEm : ''}
               after={heroAfter}
               emColor={accentColor}
               size="hero"
@@ -179,7 +197,8 @@ export default function Home() {
                 fontSize: { xs: '1rem', md: '1.1875rem' },
                 lineHeight: 1.7,
                 color: 'text.secondary',
-                textAlign: bodyJustify,
+                // Left-aligned (not justified) to avoid word gaps in this short block.
+                textAlign: 'left',
                 textWrap: 'pretty',
               }}
             >
@@ -191,23 +210,13 @@ export default function Home() {
               spacing={1.75}
               sx={{ mt: { xs: 4, md: 5 } }}
             >
-              <PrimaryButton component={Link} href={hero.ctaPrimary.href}>
-                {hero.ctaPrimary.label}
-              </PrimaryButton>
-              <SecondaryButton
-                component={Link}
-                href={hero.ctaSecondary.href}
-                target={
-                  hero.ctaSecondary.href.startsWith('http') ? '_blank' : undefined
-                }
-                rel={
-                  hero.ctaSecondary.href.startsWith('http')
-                    ? 'noopener noreferrer'
-                    : undefined
-                }
+              <PrimaryButton
+                id="hero-cta-elige-camino"
+                href={`#${choosePathId}`}
+                onClick={handleChoosePath}
               >
-                {hero.ctaSecondary.label}
-              </SecondaryButton>
+                {hero.ctaChoosePath.label}
+              </PrimaryButton>
             </Stack>
           </Box>
 
@@ -288,6 +297,145 @@ export default function Home() {
                 {aboutVision.signatureRole}
               </Box>
             </Box>
+          </Box>
+        </Box>
+      </Box>
+
+      {/* ===================== ¿POR DÓNDE EMPIEZAS? ===================== */}
+      <Box
+        component="section"
+        id={choosePathId}
+        aria-labelledby="por-donde-empiezas-title"
+        sx={{
+          py: { xs: 12, md: 16 },
+          px: sectionX,
+          borderTop: `1px solid ${dividerColor}`,
+          // Keeps the heading clear of the sticky navbar after scrolling.
+          scrollMarginTop: (t) => t.spacing(8),
+        }}
+      >
+        <Box sx={{ maxWidth: 1240, mx: 'auto' }}>
+          <Box sx={{ maxWidth: 760, mb: { xs: 5, md: 7 } }}>
+            <Kicker color={accentColor} mono>
+              {homePaths.kicker}
+            </Kicker>
+            <Box id="por-donde-empiezas-title" sx={{ mt: 2.25 }}>
+              <Headline
+                before={homePaths.headline.before}
+                em={homePaths.headline.em}
+                after={homePaths.headline.after}
+                emColor={accentColor}
+                size="md"
+              />
+            </Box>
+            <Typography
+              sx={{
+                mt: 2.5,
+                maxWidth: 560,
+                fontSize: { xs: '1rem', md: '1.0625rem' },
+                lineHeight: 1.7,
+                color: 'text.secondary',
+                textWrap: 'pretty',
+              }}
+            >
+              {homePaths.description}
+            </Typography>
+          </Box>
+
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: pathCols,
+              gap: 2,
+            }}
+          >
+            {homePaths.paths.map((path, i) => {
+              const isPrimaryCta = path.emphasis === 'primary';
+              const CtaButton = isPrimaryCta ? PrimaryButton : SecondaryButton;
+              // Dark mode: default outlined primary text on black fails contrast
+              // (~2.2:1), so secondary CTAs switch to the brand secondary color.
+              const ctaDarkSx =
+                !isPrimaryCta && !isLight
+                  ? {
+                      color: brandColors.secondary,
+                      borderColor: alpha(brandColors.secondary, 0.5),
+                      '&:hover': {
+                        borderColor: brandColors.secondary,
+                        backgroundColor: alpha(brandColors.secondary, 0.08),
+                      },
+                    }
+                  : {};
+              return (
+                <Box
+                  key={path.title}
+                  component="article"
+                  sx={{
+                    position: 'relative',
+                    overflow: 'hidden',
+                    border: `1px solid ${dividerColor}`,
+                    borderRadius: 3,
+                    backgroundColor: elevatedBg,
+                    p: { xs: 3, md: 3.75 },
+                    display: 'flex',
+                    flexDirection: 'column',
+                    // Same hover effect as the Contexto cards (kept for consistency).
+                    transition: 'border-color 0.25s ease, transform 0.25s ease',
+                    '&:hover': {
+                      borderColor: accentColor,
+                      transform: 'translateY(-3px)',
+                    },
+                  }}
+                >
+                  <Box
+                    sx={{
+                      fontFamily: MONO_FONT,
+                      fontSize: '0.6875rem',
+                      color: accentColor,
+                      letterSpacing: '0.16em',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    {String(i + 1).padStart(2, '0')} — {path.tag}
+                  </Box>
+                  <Typography
+                    component="h3"
+                    sx={{
+                      mt: 2,
+                      fontSize: { xs: '1.25rem', md: '1.375rem' },
+                      fontWeight: 500,
+                      letterSpacing: '-0.025em',
+                      lineHeight: 1.2,
+                      color: 'text.primary',
+                    }}
+                  >
+                    {path.title}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      mt: 1.75,
+                      flexGrow: 1,
+                      fontSize: '0.9375rem',
+                      color: 'text.secondary',
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    {path.description}
+                  </Typography>
+                  <CtaButton
+                    id={`home-path-cta-${i + 1}`}
+                    component={Link}
+                    href={path.cta.href}
+                    sx={{
+                      mt: 3.5,
+                      alignSelf: { xs: 'stretch', sm: 'flex-start' },
+                      ...ctaDarkSx,
+                    }}
+                  >
+                    {path.cta.label}
+                  </CtaButton>
+                </Box>
+              );
+            })}
           </Box>
         </Box>
       </Box>

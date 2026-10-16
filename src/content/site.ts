@@ -19,9 +19,17 @@ export const siteContent = {
   },
   
   hero: {
-    preHeadline: 'Soy Ingeniero de Datos, y',
-    headline: 'Ayudo a implementar Inteligencia Artificial en tu negocio.',
-    subheadline: 'Construyo la infraestructura tecnológica que permite a los negocios atraer clientes, automatizar sus procesos de ventas y tomar decisiones basadas en datos.',
+    preHeadline: 'IA sin tecnicismos, paso a paso',
+    headline: 'De cero a negocio con IA.',
+    // Fragment of `headline` rendered in italic/accent on the home hero.
+    headlineEm: 'con IA',
+    subheadline: 'Soy Luis David, ingeniero en datos en México. Te explico e implemento IA sin tecnicismos, con ejemplos de negocios de aquí: la taquería, la estética, el taller.',
+    // Home hero CTA — scrolls to the "¿Por dónde empiezas?" section.
+    ctaChoosePath: {
+      label: 'Elige tu camino',
+      targetId: 'por-donde-empiezas',
+    },
+    // Legacy CTAs — still consumed by src/components/Hero.tsx.
     ctaPrimary: {
       label: 'Quiero implementar IA en mi negocio',
       href: '/diagnostico',
@@ -35,6 +43,39 @@ export const siteContent = {
   // =============================================
   // HOME PAGE SECTIONS
   // =============================================
+
+  homePaths: {
+    kicker: 'Elige tu camino',
+    headline: {
+      before: '¿Por dónde ',
+      em: 'empiezas',
+      after: '?',
+    },
+    description: 'Elige la opción que más se parece a ti. Cada camino arranca distinto.',
+    paths: [
+      {
+        tag: 'Para dueños de negocio',
+        title: 'Tengo un negocio',
+        description: 'Implemento IA en tu negocio para quitarte trabajo de encima: un WhatsApp que responde solo, citas que se agendan sin ti y reportes sin pelearte con Excel.',
+        cta: { label: 'Agendar diagnóstico', href: '/diagnostico/' },
+        emphasis: 'primary',
+      },
+      {
+        tag: 'Para emprendedores',
+        title: 'Estoy emprendiendo',
+        description: 'Aprende a usar la IA en tu proyecto: crea contenido para tus redes, responde a tus clientes y organiza tus ventas sin contratar a nadie más.',
+        cta: { label: 'Ver cómo empezar', href: '/talento/' },
+        emphasis: 'secondary',
+      },
+      {
+        tag: 'Desde cero',
+        title: 'Quiero aprender desde cero',
+        description: 'No necesitas saber programar ni tener experiencia. Te llevo paso a paso, desde lo más básico hasta usar la IA en tu día a día.',
+        cta: { label: 'Empezar a aprender', href: '/talento/' },
+        emphasis: 'secondary',
+      },
+    ],
+  },
   
   homeContext: {
     title: 'Los negocios del futuro se construyen con sistemas, no solo con esfuerzo.',
