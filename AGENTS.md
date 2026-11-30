@@ -41,49 +41,61 @@ Si vas a generar código para este proyecto, leelo completo antes.
 - `src/types/`        → tipos compartidos.
 - `src/assets/`       → imágenes y recursos estáticos importados por código.
 
-## 4. Convenciones de código
+## 4. Marca y diseño
+
+- Colores oficiales, **sin inventar otros**: primario `#012fd6`, secundario `#0efff8`, blanco `#F0EEE9`, negro `#000000`.
+- Los hex solo existen en `src/theme/tokens.ts`. Las variaciones se calculan con `alpha()`, `lighten()` o `darken()` sobre esos 4 colores.
+- Todo el sitio usa siempre la marca oficial (aquí todo es "la casa"). Ver `.agent/rules/marca.md`.
+- Tipografía Inter. Etiquetas pequeñas en mayúsculas con la fuente monoespaciada del tema.
+- Modo claro y oscuro obligatorios. En modo oscuro, los botones secundarios usan el color secundario para tener contraste suficiente.
+- Móvil primero: todo debe funcionar a 375 px sin scroll horizontal.
+- Accesibilidad: todo botón con texto visible o `aria-label`; formularios con etiquetas; contraste mínimo 4.5:1 en texto.
+- Animaciones con MUI `Fade` / `Collapse` / `Grow`; evitar transiciones CSS sueltas.
+- Skills de diseño instaladas en `.agent/skills/` (`impeccable`, `emil-design-eng`, `break-ui`, `mobile-native`, `review-animations`): son guía de criterio. Si chocan con este archivo o con `.agent/rules/`, **ganan las reglas del repo** (MUI + Emotion, `Fade`/`Collapse`/`Grow`, 4 colores, Inter, textos en `src/content/`). No instalan dependencias ni ejecutables.
+
+## 5. Convenciones de código
 
 - Imports con alias `@/*` (ver `tsconfig.json`). NO usar `../../../`.
 - Componentes en PascalCase, funciones camelCase, constantes SCREAMING_SNAKE_CASE.
 - Cada componente cliente empieza con `'use client';` en la primera línea.
 - Copy y strings UI siempre en español. El código (variables, funciones, comentarios técnicos) en inglés.
 - Accesibilidad: todo `<button>`/rol `button` necesita `aria-label` o texto visible. Forms con `aria-label` y `noValidate` + validación propia.
-- Animaciones con MUI `Fade` / `Collapse`, no CSS transitions sueltas.
+- Animaciones con MUI `Fade` / `Collapse` / `Grow`, no CSS transitions sueltas.
 
-## 5. Captura de leads
+## 6. Captura de leads
 
 - Usar siempre `submitLead` de `src/services/leadCapture.ts`. NO crear clientes fetch paralelos.
 - Campos estándar: `name`, `email`. Opcionales: `resource`, `diagnostic`, `message`, `hp`, `captchaToken`.
 - Tras éxito: limpiar estado, marcar `sessionStorage`, llamar `onSuccess?.()` si aplica.
 - En caso de resource gate: cerrar dialog y mostrar botón de descarga.
 
-## 6. Contenido y tono de la marca
+## 7. Contenido y tono de la marca
 
 - Audiencia principal: dueños de negocios físicos (restaurantes, estéticas, talleres, clínicas, retail) interesados en IA y automatización, y aprendices curiosos que eventualmente pueden volverse emprendedores.
 - Tono: directo, cálido, práctico, sin jerga técnica cuando la audiencia es no-técnica. Ejemplos concretos siempre que se pueda.
 - Nunca prometer resultados irreales. Nunca generar testimonios ficticios.
 
-## 7. Al agregar dependencias
+## 8. Al agregar dependencias
 
 - Antes de `npm install`, preguntar si de verdad se necesita. El bundle importa.
 - Prioridad: lo ya presente (MUI, Next, React). Si hace falta algo nuevo, preferir librería bien mantenida y con buen tree-shaking.
 - Fijar versiones en `package.json` sin `^` si es crítica para seguridad.
 
-## 8. Al generar páginas nuevas
+## 9. Al generar páginas nuevas
 
 1. Agregar la copia en `src/content/site.ts` primero.
 2. Crear la página en `src/app/<ruta>/page.tsx` consumiendo `siteContent`.
 3. Respetar el layout general (Navbar + contenido + Footer viene de `src/app/layout.tsx`).
 4. Aspectos legales: no generar páginas que prometan licencias, certificaciones o servicios que el usuario no ofrezca realmente.
 
-## 9. Workflow de git
+## 10. Workflow de git
 
 - Commits en inglés, formato convencional (`feat:`, `fix:`, `chore:`, `docs:`, `style:`, `refactor:`).
 - NO hacer `git add .` ni `git add -A` ciegamente. Agregar archivos por nombre.
 - NUNCA pushear con `--force` a `main`.
 - NUNCA usar `--no-verify` para saltarse hooks.
 
-## 10. Cosas que la IA NO debe hacer sin preguntar
+## 11. Cosas que la IA NO debe hacer sin preguntar
 
 - Cambiar `next.config.js` o `tsconfig.json`.
 - Añadir tracking / analytics de terceros.
