@@ -118,7 +118,7 @@ export default function Hero() {
             >
               <ResponsiveImage
                 src="/images/photos/originales/BCruzadoManos.jpg"
-                alt="Luis David Mag"
+                alt="Luis David"
                 variant="hero"
                 priority
                 aspectRatio="3/4"

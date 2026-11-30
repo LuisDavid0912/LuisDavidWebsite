@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: siteContent.meta.title,
     description: siteContent.meta.description,
     url: siteContent.meta.siteUrl,
-    siteName: 'Luis David Mag',
+    siteName: 'Luis David',
     images: [
       {
         url: siteContent.meta.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Luis David Mag - Data Engineer & AI Specialist',
+        alt: 'Luis David · IA para negocios',
       },
     ],
     locale: 'es_MX',

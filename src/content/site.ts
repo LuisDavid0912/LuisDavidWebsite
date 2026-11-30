@@ -810,7 +810,7 @@ export const siteContent = {
   },
 
   footer: {
-    copyright: `© ${new Date().getFullYear()} Luis David Mag. Todos los derechos reservados.`,
+    copyright: `© ${new Date().getFullYear()} Luis David. Todos los derechos reservados.`,
   },
 
   // =============================================
@@ -858,9 +858,10 @@ export const siteContent = {
       primaryCta: 'QUIERO MI GUÍA',
       mercadoPagoCta: 'Prefiero pagar con Mercado Pago',
       paymentNote: 'Pago seguro. Te llega tu guía al correo en unos minutos.',
-      photo: '/images/photos/ligeros/Luis David Mag.png',
-      photoAlt: 'Luis David Mag',
-      authorCaption: 'Por Luis David Mag',
+      // Temporal: cambiar por la foto nueva (guardarla en originales/, no en ligeros/).
+      photo: '/images/photos/web/guia-luis-david.jpg',
+      photoAlt: 'Luis David',
+      authorCaption: 'Por Luis David',
     },
     problem: {
       title: '¿NO TE DA EL TIEMPO PARA PUBLICAR EN TUS REDES? 👀',

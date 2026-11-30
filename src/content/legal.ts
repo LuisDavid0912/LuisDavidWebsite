@@ -204,7 +204,7 @@ export const legalContent = {
     lastUpdated: '30 de noviembre de 2026',
     meta: {
       title: 'Términos de compra · Luis David',
-      description: 'Condiciones de compra, entrega y reembolsos de los productos digitales de Luis David Mag.',
+      description: 'Condiciones de compra, entrega y reembolsos de los productos digitales de Luis David.',
     },
     sections: [
       {

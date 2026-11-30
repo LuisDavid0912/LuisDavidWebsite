@@ -106,7 +106,7 @@ export default function Navbar() {
               <Box sx={{ position: 'relative', width: 40, height: 40, borderRadius: '50%', overflow: 'hidden' }}>
                 <Image
                   src={logo}
-                  alt="Luis David Mag logo"
+                  alt="Logo de Luis David"
                   fill
                   sizes="40px"
                   style={{ objectFit: 'cover' }}

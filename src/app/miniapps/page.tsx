@@ -1971,7 +1971,7 @@ This is a thumbnail background for content creators. Highly detailed, colorful, 
                                         {thumbHeadline.trim() ? thumbHeadline.trim() : 'Cómo automatizar tus contenidos de negocio usando IA'}
                                       </Typography>
                                       <Typography variant="caption" sx={{ color: alpha(brandColors.white, 0.6), display: 'block', fontSize: '0.75rem' }}>
-                                        Luis David Mag · 15.2K vistas · hace 1 hora
+                                        Luis David · 15.2K vistas · hace 1 hora
                                       </Typography>
                                     </Box>
                                   </Box>
