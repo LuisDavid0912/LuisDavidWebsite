@@ -812,6 +812,124 @@ export const siteContent = {
   footer: {
     copyright: `© ${new Date().getFullYear()} Luis David Mag. Todos los derechos reservados.`,
   },
+
+  // =============================================
+  // GUÍA DE VENTA (/guia/ y /gracias/)
+  // =============================================
+
+  guia: {
+    visible: true,
+    precio: 549,
+    moneda: 'MXN',
+    pagos: {
+      stripe: {
+        activo: true,
+        // Enlace de PRUEBA: cambiar por el enlace real antes de producción
+        url: 'https://buy.stripe.com/test_7sY6oJ78EguCeWu7PK1ZS00',
+      },
+      mercadoPago: {
+        // Se enciende cuando Mercado Pago esté verificado
+        activo: false,
+        url: 'https://n8n.luisdavidmag.com/webhook/comprar?producto=guia-posts-ia',
+      },
+    },
+    whatsapp: 'https://wa.me/529511685129',
+    meta: {
+      title: 'Guía · Tus posts listos con tu propio asistente de IA · Luis David',
+      description: 'Crea tus posts de Instagram y LinkedIn con IA, en 5 pasos, sin hacerlo todo a mano. Guía en PDF por $549 MXN.',
+    },
+    hiddenState: {
+      beforeLink: 'Muy pronto. Mientras tanto, sígueme en ',
+      linkLabel: 'Instagram',
+      afterLink: '.',
+    },
+    testModeNotice: 'Modo de prueba: este botón no cobra de verdad.',
+    resourcesBanner: {
+      eyebrow: 'GUÍA DIGITAL · PDF',
+      title: 'Tus posts listos con tu propio asistente de IA',
+      description: 'Crea tus posts de Instagram y LinkedIn con IA, en 5 pasos, sin hacerlo todo a mano.',
+      ctaLabel: 'Ver la guía',
+      href: '/guia/',
+    },
+    header: {
+      eyebrow: 'GUÍA DIGITAL · PDF',
+      title: 'Tus posts listos con tu propio asistente de IA',
+      subtitle: 'Crea tus posts de Instagram y LinkedIn con IA, en 5 pasos, sin hacerlo todo a mano.',
+      primaryCta: 'QUIERO MI GUÍA',
+      mercadoPagoCta: 'Prefiero pagar con Mercado Pago',
+      paymentNote: 'Pago seguro. Te llega tu guía al correo en unos minutos.',
+      photo: '/images/photos/ligeros/Luis David Mag.png',
+      photoAlt: 'Luis David Mag',
+      authorCaption: 'Por Luis David Mag',
+    },
+    problem: {
+      title: '¿NO TE DA EL TIEMPO PARA PUBLICAR EN TUS REDES? 👀',
+      description: 'Con esta guía aprendes a crear tus posts de Instagram y LinkedIn con tu propio asistente de IA, en 5 pasos, sin hacerlo todo a mano.',
+    },
+    included: {
+      title: 'Dentro tienes:',
+      items: [
+        '🤖 Tu asistente de IA armado con tu negocio',
+        '✍️ Tu primer post y tu primer carrusel',
+        '📅 Tus publicaciones de la semana, listas',
+      ],
+      // [FORMATO_GUIA] Pendiente confirmar por Luis David antes del commit
+      formatNote: 'Guía en PDF pensada para el celular, con un video corto por paso.',
+    },
+    highlight: 'Sin tecnicismos: tú le cuentas qué vendes y tu IA te ayuda a escribirlo ✨',
+    faq: {
+      title: 'Preguntas frecuentes',
+      items: [
+        {
+          question: '¿Cómo me llega la guía?',
+          answer: 'Al terminar de pagar te llega un correo con el botón para descargarla. El enlace dura 7 días: descárgala y guárdala en tu celular o tu compu.',
+        },
+        {
+          question: '¿Y si no me llega el correo?',
+          answerBeforeLink: 'Revisa Promociones o Spam. Si no está, escríbeme por ',
+          linkLabel: 'WhatsApp',
+          answerAfterLink: ' y te la mando yo.',
+          linkType: 'whatsapp' as const,
+        },
+        {
+          question: '¿Necesito saber de tecnología?',
+          answer: 'No. La guía va paso a paso y cada paso tiene su video.',
+        },
+        {
+          question: '¿Es seguro pagar aquí?',
+          answer: 'Sí. El pago lo procesa Stripe o Mercado Pago. Yo nunca veo ni guardo los datos de tu tarjeta.',
+        },
+        {
+          question: '¿Puedo pedir reembolso?',
+          // [TEXTO_REEMBOLSO] Pendiente confirmar por Luis David antes del commit
+          answerBeforeLink: 'Si en los primeros 7 días después de tu compra sientes que la guía no te sirvió, escríbeme a yosoy@luisdavidmag.com y te devuelvo tu dinero completo. Sin cuestionarios. Consulta los ',
+          linkLabel: 'Términos de compra',
+          answerAfterLink: '.',
+          linkType: 'terms' as const,
+          linkHref: '/terminos-de-compra/',
+        },
+      ],
+    },
+    closing: {
+      title: '¿Lista o listo para recuperar tu tiempo?',
+      termsLabel: 'Términos de compra y reembolsos',
+      termsHref: '/terminos-de-compra/',
+    },
+    gracias: {
+      meta: {
+        title: '¡Gracias por tu compra! · Luis David',
+        description: 'Confirmación de compra de tu guía digital.',
+      },
+      title: '¡Gracias por tu compra! 🤖',
+      paragraphs: [
+        'En unos minutos te llega tu guía al correo que pusiste. Si no la ves, revisa Promociones o Spam.',
+        'Si tu pago quedó pendiente (por ejemplo, en OXXO), la guía te llega en cuanto se acredite.',
+      ],
+      whatsappCta: 'Escríbeme por WhatsApp',
+      homeLabel: 'Volver al inicio',
+      homeHref: '/',
+    },
+  },
 };
 
 export type SiteContent = typeof siteContent;

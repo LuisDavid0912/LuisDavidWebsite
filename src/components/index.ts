@@ -11,3 +11,7 @@ export { default as LeadCaptureForm } from './forms/LeadCaptureForm';
 export { default as ResourceCard } from './ResourceCard';
 export { default as DiagnosticSurvey } from './DiagnosticSurvey';
 export { default as AppSelect } from './ui/AppSelect';
+export { default as GuidePaymentButtons } from './GuidePaymentButtons';
+export { default as GuideSalesPage } from './GuideSalesPage';
+export { default as GuidePromoBanner } from './GuidePromoBanner';
+export { default as ThankYouContent } from './ThankYouContent';

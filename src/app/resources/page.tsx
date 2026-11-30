@@ -8,7 +8,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { ResourceCard, LeadCaptureForm } from '@/components';
+import { ResourceCard, LeadCaptureForm, GuidePromoBanner } from '@/components';
 import { siteContent } from '@/content/site';
 import { brandColors, alphaLevels } from '@/theme/tokens';
 
@@ -95,6 +95,22 @@ export default function ResourcesPage() {
           </Typography>
         </Container>
       </Box>
+
+      {/* ============= FEATURED GUIDE BANNER ============= */}
+      {siteContent.guia.visible && (
+        <Box
+          component="section"
+          sx={{
+            pt: { xs: 2, md: 3 },
+            pb: { xs: 2, md: 3 },
+            px: { xs: 3, md: 6 },
+          }}
+        >
+          <Container maxWidth="lg">
+            <GuidePromoBanner />
+          </Container>
+        </Box>
+      )}
 
       {/* ============= RESOURCES GRID ============= */}
       <Box

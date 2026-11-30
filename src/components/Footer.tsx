@@ -136,15 +136,24 @@ export default function Footer() {
               {siteContent.footer.copyright}
             </Typography>
 
-            <Stack direction="row" spacing={3}>
-              <Link href="/politica-de-privacidad" underline="hover" sx={{ color: mutedText, fontSize: '0.75rem' }}>
+            <Stack
+              direction="row"
+              spacing={{ xs: 2, sm: 3 }}
+              flexWrap="wrap"
+              justifyContent="center"
+              useFlexGap
+            >
+              <Link href="/politica-de-privacidad/" underline="hover" sx={{ color: mutedText, fontSize: '0.75rem' }}>
                 Privacidad
               </Link>
-              <Link href="/politica-de-cookies" underline="hover" sx={{ color: mutedText, fontSize: '0.75rem' }}>
+              <Link href="/politica-de-cookies/" underline="hover" sx={{ color: mutedText, fontSize: '0.75rem' }}>
                 Cookies
               </Link>
-              <Link href="/aviso-legal" underline="hover" sx={{ color: mutedText, fontSize: '0.75rem' }}>
+              <Link href="/aviso-legal/" underline="hover" sx={{ color: mutedText, fontSize: '0.75rem' }}>
                 Aviso Legal
+              </Link>
+              <Link href="/terminos-de-compra/" underline="hover" sx={{ color: mutedText, fontSize: '0.75rem' }}>
+                Términos de compra
               </Link>
             </Stack>
           </Stack>

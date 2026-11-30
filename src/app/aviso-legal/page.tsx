@@ -1,6 +1,28 @@
-import { Typography, Box } from '@mui/material';
+import NextLink from 'next/link';
+import { Typography, Box, Link } from '@mui/material';
 import { LegalLayout } from '@/components';
 import { legalContent } from '@/content/legal';
+
+const PURCHASE_TERMS_TOKEN = 'Términos de compra';
+
+function renderLegalParagraph(paragraph: string) {
+  if (!paragraph.includes(PURCHASE_TERMS_TOKEN)) {
+    return paragraph;
+  }
+
+  const [before, ...rest] = paragraph.split(PURCHASE_TERMS_TOKEN);
+  const after = rest.join(PURCHASE_TERMS_TOKEN);
+
+  return (
+    <>
+      {before}
+      <Link component={NextLink} href="/terminos-de-compra/">
+        {PURCHASE_TERMS_TOKEN}
+      </Link>
+      {after}
+    </>
+  );
+}
 
 export default function LegalNoticePage() {
   const { title, lastUpdated, sections } = legalContent.legal;
@@ -14,7 +36,7 @@ export default function LegalNoticePage() {
           </Typography>
           {section.content.map((paragraph, pIndex) => (
             <Typography key={pIndex} component="p">
-              {paragraph}
+              {renderLegalParagraph(paragraph)}
             </Typography>
           ))}
         </Box>

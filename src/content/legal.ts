@@ -1,7 +1,7 @@
 export const legalContent = {
   privacy: {
     title: 'Política de Privacidad',
-    lastUpdated: '02 de junio de 2026',
+    lastUpdated: '30 de noviembre de 2026',
     sections: [
       {
         heading: '1. Responsable del Tratamiento',
@@ -17,6 +17,7 @@ export const legalContent = {
           'A) Datos proporcionados voluntariamente por el usuario:',
           '• Formularios de Contacto y Diagnóstico: Nombre completo, dirección de correo electrónico, detalles sobre tu negocio, necesidades de automatización o inteligencia artificial, y cualquier mensaje adicional que decidas escribir.',
           '• Descarga de Recursos Gratuitos: Nombre y correo electrónico para la entrega de guías, plantillas u otros materiales interactivos.',
+          '• Compras: nombre, correo electrónico, producto, monto y fecha, para entregarte lo que compraste y llevar el registro de la venta. Los datos de tu tarjeta los recibe directamente Stripe o Mercado Pago; nunca pasan por este sitio.',
           'B) Datos técnicos y de uso de las Mini Apps de IA (OpenAI / Google Gemini):',
           '• Claves de API (API Keys): Para utilizar nuestras Mini Apps (como YouTube Thumbnail Pro, Auditor SEO Express, etc.), debes ingresar tus propias claves de API de OpenAI o Google. Estas claves se almacenan exclusivamente en tu propio navegador web (mediante localStorage o sessionStorage, según elijas) y nunca son enviadas, guardadas ni procesadas en nuestros servidores. La comunicación se realiza directamente desde tu navegador a los servidores oficiales de OpenAI y Google.',
           '• Entradas y Prompts de las Apps: Los textos, enlaces, imágenes o código HTML que ingreses en las Mini Apps para su procesamiento se envían directamente a las APIs correspondientes de OpenAI o Google. Este sitio no almacena tus prompts, código HTML ni los resultados de los análisis en ninguna base de datos propia.',
@@ -32,6 +33,7 @@ export const legalContent = {
           '• Responder y dar seguimiento a tus mensajes de contacto, dudas o propuestas de colaboración.',
           '• Procesar y analizar tus respuestas en el formulario de Diagnóstico para ofrecerte una propuesta de consultoría personalizada y agendar una llamada de asesoramiento.',
           '• Enviar el recurso digital gratuito que hayas solicitado descargar.',
+          '• Entregar los productos digitales que adquieras y llevar el registro correspondiente de tu compra.',
           '• Permitir el correcto funcionamiento de las Mini Apps de IA directamente en tu navegador, canalizando las consultas a los proveedores de inteligencia artificial oficiales.',
           '• Garantizar la seguridad técnica del sitio, detectar actividades fraudulentas o maliciosas, y cumplir con obligaciones legales.',
           'Bajo ninguna circunstancia utilizaremos tus datos para enviar publicidad no solicitada (spam) ni los venderemos a terceras partes.',
@@ -49,7 +51,8 @@ export const legalContent = {
           'No compartimos, vendemos, alquilamos ni cedemos tus datos personales a terceros con fines comerciales. Sin embargo, para poder ofrecerte el sitio y sus funciones, nos apoyamos en proveedores de servicios tecnológicos que actúan como encargados del tratamiento bajo estrictas medidas de seguridad:',
           '• Hostinger: Proveedor de alojamiento web (almacena el sitio estático y genera logs estándar del servidor).',
           '• n8n: Plataforma de automatización alojada en un servidor privado (VPS) propio. Los formularios de contacto, descargas y diagnósticos envían la información a través de webhooks seguros gestionados por n8n.',
-          '• Supabase: Base de datos segura e independiente utilizada exclusivamente por n8n para almacenar los leads de forma segura y estructurada. El frontend del sitio nunca tiene acceso directo ni credenciales de conexión a esta base de datos.',
+          '• Supabase (autoalojado en el servidor privado de Luis David): Base de datos segura e independiente utilizada exclusivamente por n8n para almacenar los leads y registros de compras de forma estructurada. El frontend del sitio nunca tiene acceso directo ni credenciales de conexión a esta base de datos.',
+          '• Stripe y Mercado Pago: Procesadores de pago externos encargados de gestionar el cobro de productos digitales de forma segura. Los datos de tu tarjeta o método de pago los reciben directamente ellos y nunca pasan por este sitio.',
           '• OpenAI y Google Gemini (Alphabet Inc.): Al usar las Mini Apps con tus propias claves, tus datos de entrada (prompts, imágenes, código de páginas) se transmiten de manera directa y cifrada a sus respectivos servidores. Su uso está sujeto a los términos de privacidad para desarrolladores de OpenAI y Google.',
           '• api.allorigins.win: Proxy CORS público e intermedio utilizado únicamente para descargar la estructura HTML pública de las URLs que decidas analizar en el Auditor SEO Express.',
         ],
@@ -137,7 +140,7 @@ export const legalContent = {
 
   legal: {
     title: 'Aviso Legal',
-    lastUpdated: '02 de junio de 2026',
+    lastUpdated: '30 de noviembre de 2026',
     sections: [
       {
         heading: '1. Datos Identificativos',
@@ -162,29 +165,83 @@ export const legalContent = {
         ],
       },
       {
-        heading: '4. Propiedad Intelectual e Industrial',
+        heading: '4. Productos Digitales y Servicios Profesionales',
+        content: [
+          'Los productos digitales que se venden en este sitio se rigen por los Términos de compra. Los servicios de consultoría e implementación se formalizan con una propuesta individual que detalla alcances, entregables, plazos, costos y condiciones.',
+        ],
+      },
+      {
+        heading: '5. Propiedad Intelectual e Industrial',
         content: [
           'Todos los textos, diseños de interfaz, logotipos, código de programación de las páginas, estructura de navegación y contenidos publicados en este sitio (salvo las aportaciones de recursos de terceros debidamente citados o el contenido HTML público de terceros analizado) son propiedad intelectual de Luis David Mag o cuentan con los derechos de uso correspondientes.',
           'Queda prohibida la reproducción, distribución, comunicación pública o transformación de cualquiera de los elementos de este sitio con fines comerciales sin el consentimiento expreso y por escrito de su titular.',
         ],
       },
       {
-        heading: '5. Exclusión de Responsabilidad',
+        heading: '6. Exclusión de Responsabilidad',
         content: [
           'El titular realiza los mayores esfuerzos para mantener la información del sitio web veraz, actualizada y libre de virus o elementos dañinos. Sin embargo, el contenido de este sitio se ofrece "tal cual".',
           'El titular no se hace responsable de daños o perjuicios directos o indirectos que puedan derivarse de interrupciones en el servicio, caídas de servidores, fallas en la red de telecomunicaciones, ataques informáticos o del uso e interpretación que los usuarios hagan de la información y herramientas aquí dispuestas.',
         ],
       },
       {
-        heading: '6. Enlaces Externos (Links)',
+        heading: '7. Enlaces Externos (Links)',
         content: [
           'Este sitio contiene enlaces que dirigen a plataformas externas (como Skool, LinkedIn, GitHub, etc.). El titular no ejerce control alguno sobre dichos sitios web ni asume responsabilidad por sus políticas de privacidad, contenidos, veracidad de sus propuestas o el uso que el usuario haga de ellos.',
         ],
       },
       {
-        heading: '7. Legislación y Jurisdicción Aplicable',
+        heading: '8. Legislación y Jurisdicción Aplicable',
         content: [
           'Para la resolución de todas las controversias o cuestiones relacionadas con este sitio web o de las actividades en él desarrolladas, será de aplicación la legislación vigente en los Estados Unidos Mexicanos, sometiéndose las partes expresamente a la jurisdicción de los juzgados y tribunales competentes de México, renunciando a cualquier otro fuero que pudiera corresponderles.',
+        ],
+      },
+    ],
+  },
+
+  purchase: {
+    title: 'Términos de compra',
+    lastUpdated: '30 de noviembre de 2026',
+    meta: {
+      title: 'Términos de compra · Luis David',
+      description: 'Condiciones de compra, entrega y reembolsos de los productos digitales de Luis David Mag.',
+    },
+    sections: [
+      {
+        heading: '1. Qué compras',
+        content: [
+          'Una guía digital en formato PDF con videos de apoyo, para uso personal o de tu negocio. La compra otorga una licencia de uso individual; no se puede revender, redistribuir ni compartir con terceros.',
+        ],
+      },
+      {
+        heading: '2. Precio y pago',
+        content: [
+          'El precio se muestra en pesos mexicanos (MXN) e incluye el total que pagas al final. El cobro lo procesan Stripe o Mercado Pago; Luis David nunca ve ni guarda los datos de tu tarjeta.',
+        ],
+      },
+      {
+        heading: '3. Entrega',
+        content: [
+          'La guía se entrega por correo electrónico de forma automática en unos minutos después de acreditarse tu pago. El enlace de descarga dura 7 días, por lo que te recomendamos guardarla en tu celular o computadora. Si tienes algún problema para recibirla o descargarla, escríbeme por correo o WhatsApp y te la reenvío.',
+        ],
+      },
+      {
+        heading: '4. Reembolsos',
+        content: [
+          // [POLITICA_REEMBOLSO] Pendiente confirmar por Luis David antes del commit
+          'Si en los primeros 7 días después de tu compra sientes que la guía no te sirvió, escríbeme a yosoy@luisdavidmag.com y te devuelvo tu dinero completo. Sin cuestionarios.',
+        ],
+      },
+      {
+        heading: '5. Resultados',
+        content: [
+          'La guía enseña un método práctico paso a paso. Los resultados dependen de cada negocio y de cómo apliques el contenido; no se garantizan ventas ni ingresos específicos.',
+        ],
+      },
+      {
+        heading: '6. Contacto',
+        content: [
+          'Si tienes dudas sobre tu compra o necesitas soporte, escríbeme a yosoy@luisdavidmag.com o contáctame por WhatsApp.',
         ],
       },
     ],
