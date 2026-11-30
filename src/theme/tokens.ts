@@ -1,15 +1,17 @@
+import { alpha, darken, lighten } from '@mui/material/styles';
+
 /**
  * Design Tokens - Luis David Official Brand Colors
- * 
+ *
  * BRAND COLOR LOCK (Non-Negotiable):
  * The only hex codes allowed in the entire repo are:
  * - #012fd6 (primary/Azul Rey)
  * - #0efff8 (secondary/Cyan)
  * - #F0EEE9 (white)
  * - #000000 (black)
- * 
+ *
  * All other colors MUST be derived using alpha(), lighten(), or darken()
- * applied to these 4 official colors at RUNTIME (in ThemeRegistry).
+ * applied to these 4 official colors.
  */
 
 // ============================================
@@ -23,10 +25,65 @@ export const brandColors = {
   black: '#000000',
 } as const;
 
+export const MONO_FONT_FAMILY =
+  'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace' as const;
+
+export const brandTokens = {
+  colors: brandColors,
+  palette: {
+    light: {
+      primary: {
+        main: brandColors.primary,
+        light: lighten(brandColors.primary, 0.2),
+        dark: darken(brandColors.primary, 0.2),
+        contrastText: brandColors.white,
+      },
+      secondary: {
+        main: brandColors.secondary,
+        light: lighten(brandColors.secondary, 0.1),
+        dark: darken(brandColors.secondary, 0.2),
+        contrastText: brandColors.black,
+      },
+      background: {
+        default: brandColors.white,
+        paper: lighten(brandColors.white, 0.5),
+      },
+      text: {
+        primary: brandColors.black,
+        secondary: alpha(brandColors.black, 0.7),
+        disabled: alpha(brandColors.black, 0.38),
+      },
+      divider: alpha(brandColors.black, 0.12),
+    },
+    dark: {
+      primary: {
+        main: lighten(brandColors.primary, 0.25),
+        light: lighten(brandColors.primary, 0.4),
+        dark: brandColors.primary,
+        contrastText: brandColors.white,
+      },
+      secondary: {
+        main: brandColors.secondary,
+        light: lighten(brandColors.secondary, 0.1),
+        dark: darken(brandColors.secondary, 0.2),
+        contrastText: brandColors.black,
+      },
+      background: {
+        default: brandColors.black,
+        paper: lighten(brandColors.black, 0.08),
+      },
+      text: {
+        primary: brandColors.white,
+        secondary: alpha(brandColors.white, 0.7),
+        disabled: alpha(brandColors.white, 0.38),
+      },
+      divider: alpha(brandColors.white, 0.12),
+    },
+  },
+} as const;
+
 // ============================================
-// ALPHA VALUES FOR TOKENS
-// These define the opacity levels used throughout the app.
-// The actual color computation (alpha()) happens in ThemeRegistry.
+// ALPHA VALUES FOR TOKENS (Legacy consumers)
 // ============================================
 export const alphaLevels = {
   // Background paper/surface levels
@@ -80,4 +137,5 @@ export const alphaLevels = {
 } as const;
 
 export type BrandColors = typeof brandColors;
+export type BrandTokens = typeof brandTokens;
 export type AlphaLevels = typeof alphaLevels;

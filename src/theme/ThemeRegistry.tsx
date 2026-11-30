@@ -1,14 +1,29 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode, useMemo } from 'react';
-import { ThemeProvider, createTheme, alpha } from '@mui/material/styles';
+import {
+  ThemeProvider,
+  createTheme,
+  responsiveFontSizes,
+  alpha,
+  darken,
+} from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import { brandColors, alphaLevels } from './tokens';
+import { brandColors, brandTokens, alphaLevels, MONO_FONT_FAMILY } from './tokens';
+
+declare module '@mui/material/styles' {
+  interface TypographyVariants {
+    monoFontFamily: string;
+  }
+  interface TypographyVariantsOptions {
+    monoFontFamily?: string;
+  }
+}
 
 /**
  * BRAND COLOR LOCK:
- * This file uses ONLY the 4 official hex values from brandColors.
- * All variants are derived using alpha() at runtime.
+ * This file uses ONLY the 4 official hex values from brandColors/brandTokens.
+ * All variants are derived using alpha(), lighten(), or darken().
  */
 
 type ThemeMode = 'light' | 'dark';
@@ -32,209 +47,236 @@ export function useThemeMode(): ThemeContextType {
   return context;
 }
 
-const fontFamily = [
-  'system-ui',
-  '-apple-system',
-  'BlinkMacSystemFont',
-  '"Segoe UI"',
-  'Roboto',
-  'var(--font-inter)',
-  'Helvetica',
-  'Arial',
-  'sans-serif',
-].join(', ');
-
-/**
- * Creates tokens computed at runtime using alpha()
- */
-function createTokens(mode: ThemeMode) {
-  const isLight = mode === 'light';
-
-  return {
-    background: {
-      default: isLight ? brandColors.white : brandColors.black,
-      paper: isLight 
-        ? alpha(brandColors.black, alphaLevels.paperLight)
-        : alpha(brandColors.white, alphaLevels.paperDark),
-      elevated: isLight
-        ? brandColors.white
-        : alpha(brandColors.white, alphaLevels.elevated),
-    },
-    text: {
-      primary: isLight ? brandColors.black : brandColors.white,
-      secondary: isLight 
-        ? alpha(brandColors.black, alphaLevels.textSecondary)
-        : alpha(brandColors.white, alphaLevels.textSecondary),
-      muted: isLight
-        ? alpha(brandColors.black, alphaLevels.textMuted)
-        : alpha(brandColors.white, alphaLevels.textMuted),
-      link: isLight ? brandColors.primary : brandColors.secondary,
-    },
-    border: {
-      default: isLight
-        ? alpha(brandColors.black, alphaLevels.borderLight)
-        : alpha(brandColors.white, alphaLevels.borderDark),
-      light: isLight
-        ? alpha(brandColors.black, alphaLevels.borderSubtle)
-        : alpha(brandColors.white, alphaLevels.borderDarkSubtle),
-    },
-    action: {
-      hover: isLight
-        ? alpha(brandColors.primary, alphaLevels.hoverStrong)
-        : alpha(brandColors.secondary, alphaLevels.selected),
-      selected: isLight
-        ? alpha(brandColors.primary, alphaLevels.selectedStrong)
-        : alpha(brandColors.secondary, alphaLevels.selectedDarkStrong),
-      disabled: isLight
-        ? alpha(brandColors.black, alphaLevels.disabled)
-        : alpha(brandColors.white, alphaLevels.disabledDark),
-      disabledBackground: isLight
-        ? alpha(brandColors.black, alphaLevels.disabledBg)
-        : alpha(brandColors.white, alphaLevels.disabledBg),
-    },
-    shadows: {
-      card: isLight
-        ? `0 4px 6px -1px ${alpha(brandColors.primary, alphaLevels.shadowPrimary)}, 0 2px 4px -1px ${alpha(brandColors.black, alphaLevels.hover)}`
-        : `0 4px 6px -1px ${alpha(brandColors.black, alphaLevels.shadowDark)}, 0 2px 4px -1px ${alpha(brandColors.black, alphaLevels.shadowDarkSecondary)}`,
-      cardHover: isLight
-        ? `0 12px 24px -8px ${alpha(brandColors.primary, alphaLevels.shadowPrimaryHover)}`
-        : `0 12px 24px -8px ${alpha(brandColors.secondary, alphaLevels.shadowSecondaryHover)}`,
-      button: isLight
-        ? `0 4px 14px 0 ${alpha(brandColors.primary, alphaLevels.shadowButton)}`
-        : `0 4px 14px 0 ${alpha(brandColors.secondary, alphaLevels.shadowSecondaryButton)}`,
-    },
-    appBar: {
-      background: isLight
-        ? alpha(brandColors.white, alphaLevels.appBarLight)
-        : alpha(brandColors.black, alphaLevels.appBarDark),
-    },
-    accent: {
-      background: alpha(brandColors.secondary, alphaLevels.accentBg),
-      chip: alpha(brandColors.secondary, alphaLevels.accentChip),
-    },
-  };
-}
+const fontFamily =
+  'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
 function createAppTheme(mode: ThemeMode) {
-  const tokens = createTokens(mode);
+  const isLight = mode === 'light';
+  const modePalette = brandTokens.palette[mode];
+  const focusColor = isLight ? brandColors.primary : brandColors.secondary;
 
-  return createTheme({
+  const hoverBg = isLight
+    ? alpha(brandColors.primary, alphaLevels.hoverStrong)
+    : alpha(brandColors.secondary, alphaLevels.selected);
+  const selectedBg = isLight
+    ? alpha(brandColors.primary, alphaLevels.selectedStrong)
+    : alpha(brandColors.secondary, alphaLevels.selectedDarkStrong);
+
+  const baseTheme = createTheme({
     palette: {
       mode,
-      primary: {
-        main: brandColors.primary,
-        light: brandColors.primary,
-        dark: brandColors.primary,
-        contrastText: brandColors.white,
-      },
-      secondary: {
-        main: brandColors.secondary,
-        light: brandColors.secondary,
-        dark: brandColors.secondary,
-        contrastText: brandColors.black,
-      },
-      background: {
-        default: tokens.background.default,
-        paper: tokens.background.paper,
-      },
-      text: {
-        primary: tokens.text.primary,
-        secondary: tokens.text.secondary,
-      },
-      divider: tokens.border.default,
+      ...modePalette,
       action: {
-        hover: tokens.action.hover,
-        selected: tokens.action.selected,
-        disabled: tokens.action.disabled,
-        disabledBackground: tokens.action.disabledBackground,
+        hover: hoverBg,
+        selected: selectedBg,
+        disabled: modePalette.text.disabled,
+        disabledBackground: isLight
+          ? alpha(brandColors.black, alphaLevels.disabledBg)
+          : alpha(brandColors.white, alphaLevels.disabledBg),
       },
     },
     typography: {
       fontFamily,
-      h1: { fontSize: '3rem', fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.025em' },
-      h2: { fontSize: '2.25rem', fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.02em' },
-      h3: { fontSize: '1.5rem', fontWeight: 600, lineHeight: 1.25, letterSpacing: '-0.015em' },
-      h4: { fontSize: '1.25rem', fontWeight: 600, lineHeight: 1.35, letterSpacing: '-0.01em' },
-      h5: { fontSize: '1.125rem', fontWeight: 600, lineHeight: 1.4, letterSpacing: '-0.005em' },
-      h6: { fontSize: '1rem', fontWeight: 600, lineHeight: 1.45, letterSpacing: '0' },
-      body1: { fontSize: '1.0625rem', lineHeight: 1.65, letterSpacing: '-0.01em', fontWeight: 400 },
-      body2: { fontSize: '0.9375rem', lineHeight: 1.6, letterSpacing: '-0.005em', fontWeight: 400 },
-      button: { textTransform: 'none', fontWeight: 500, letterSpacing: '-0.01em' },
-      caption: { fontSize: '0.8125rem', lineHeight: 1.5, letterSpacing: '0', fontWeight: 400 },
-      overline: { fontSize: '0.75rem', lineHeight: 1.5, letterSpacing: '0.08em', fontWeight: 500, textTransform: 'uppercase' },
+      monoFontFamily: MONO_FONT_FAMILY,
+      h1: {
+        fontSize: '2rem',
+        lineHeight: 1.2,
+        fontWeight: 700,
+        letterSpacing: '-0.02em',
+        textWrap: 'balance',
+      },
+      h2: {
+        fontSize: '1.5rem',
+        lineHeight: 1.25,
+        fontWeight: 700,
+        letterSpacing: '-0.015em',
+        textWrap: 'balance',
+      },
+      h3: {
+        fontSize: '1.25rem',
+        lineHeight: 1.3,
+        fontWeight: 600,
+        letterSpacing: '-0.01em',
+      },
+      h4: {
+        fontSize: '1.125rem',
+        lineHeight: 1.35,
+        fontWeight: 600,
+      },
+      h5: {
+        fontSize: '1rem',
+        lineHeight: 1.4,
+        fontWeight: 600,
+      },
+      h6: {
+        fontSize: '1rem',
+        lineHeight: 1.4,
+        fontWeight: 600,
+      },
+      button: {
+        textTransform: 'none',
+        fontWeight: 600,
+      },
+      overline: {
+        fontFamily: MONO_FONT_FAMILY,
+        textTransform: 'uppercase',
+        letterSpacing: '0.08em',
+        fontWeight: 600,
+      },
+      caption: {
+        letterSpacing: '0.01em',
+      },
     },
-    shape: { borderRadius: 8 },
+    shape: {
+      borderRadius: 10,
+    },
     components: {
       MuiCssBaseline: {
         styleOverrides: {
-          body: { transition: 'background-color 0.3s ease, color 0.3s ease' },
+          body: {
+            backgroundColor: modePalette.background.default,
+            color: modePalette.text.primary,
+          },
         },
       },
       MuiButton: {
         styleOverrides: {
-          root: { borderRadius: 8, padding: '12px 28px', fontSize: '1rem' },
-          sizeLarge: { padding: '14px 32px', fontSize: '1.125rem' },
-          containedPrimary: {
-            boxShadow: tokens.shadows.button,
-            '&:hover': { boxShadow: tokens.shadows.cardHover },
+          root: {
+            borderRadius: 8,
+            boxShadow: 'none',
+            '&:hover': {
+              boxShadow: 'none',
+            },
+            '&.Mui-focusVisible, &:focus-visible': {
+              outline: '2px solid',
+              outlineColor: focusColor,
+              outlineOffset: 2,
+            },
           },
-          outlinedPrimary: {
-            borderWidth: 2,
-            '&:hover': { borderWidth: 2, backgroundColor: tokens.action.hover },
+          containedPrimary: isLight
+            ? {
+                boxShadow: 'none',
+                '&:hover': {
+                  boxShadow: 'none',
+                },
+              }
+            : {
+                backgroundColor: brandColors.primary,
+                color: brandColors.white,
+                boxShadow: 'none',
+                '&:hover': {
+                  boxShadow: 'none',
+                },
+                '@media (hover: hover)': {
+                  '&:hover': {
+                    backgroundColor: darken(brandColors.primary, 0.2),
+                    boxShadow: 'none',
+                  },
+                },
+              },
+          containedSecondary: {
+            color: brandColors.black,
+            boxShadow: 'none',
+            '&:hover': {
+              boxShadow: 'none',
+            },
           },
-          containedSecondary: { color: brandColors.black },
+          outlinedPrimary: isLight
+            ? {}
+            : {
+                color: brandColors.secondary,
+                borderColor: alpha(brandColors.secondary, 0.5),
+                '@media (hover: hover)': {
+                  '&:hover': {
+                    borderColor: brandColors.secondary,
+                    backgroundColor: alpha(brandColors.secondary, alphaLevels.hoverStrong),
+                  },
+                },
+              },
           outlinedSecondary: {
             borderColor: brandColors.secondary,
-            color: mode === 'light' ? brandColors.primary : brandColors.secondary,
-            borderWidth: 2,
-            '&:hover': { borderWidth: 2, backgroundColor: tokens.accent.background },
+            color: isLight ? brandColors.primary : brandColors.secondary,
+            '@media (hover: hover)': {
+              '&:hover': {
+                borderColor: brandColors.secondary,
+                backgroundColor: alpha(brandColors.secondary, alphaLevels.accentBg),
+              },
+            },
           },
+          textSecondary: isLight
+            ? {}
+            : {
+                color: brandColors.secondary,
+              },
         },
       },
       MuiCard: {
         styleOverrides: {
           root: {
-            borderRadius: 12,
-            boxShadow: tokens.shadows.card,
-            backgroundColor: tokens.background.paper,
-            transition: 'transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
-            '&:hover': { transform: 'translateY(-4px)', boxShadow: tokens.shadows.cardHover },
+            borderRadius: 10,
+            boxShadow: 'none',
+            backgroundImage: 'none',
+            backgroundColor: modePalette.background.paper,
+            border: `1px solid ${modePalette.divider}`,
           },
         },
       },
       MuiAppBar: {
         styleOverrides: {
           root: {
-            backgroundColor: tokens.appBar.background,
-            backdropFilter: 'blur(8px)',
-            boxShadow: `0 1px 3px 0 ${alpha(brandColors.black, 0.1)}`,
+            backgroundColor: modePalette.background.default,
+            color: modePalette.text.primary,
+            borderBottom: `1px solid ${modePalette.divider}`,
+            boxShadow: 'none',
+            backgroundImage: 'none',
           },
         },
       },
       MuiLink: {
         styleOverrides: {
           root: {
-            color: tokens.text.link,
+            color: isLight ? brandColors.primary : brandColors.secondary,
             textDecoration: 'none',
-            '&:hover': { textDecoration: 'underline' },
+            '&:hover': {
+              textDecoration: 'underline',
+            },
+            '&.Mui-focusVisible, &:focus-visible': {
+              outline: '2px solid',
+              outlineColor: focusColor,
+              outlineOffset: 2,
+            },
           },
         },
       },
       MuiChip: {
         styleOverrides: {
           root: {
-            backgroundColor: tokens.accent.chip,
-            color: mode === 'light' ? brandColors.primary : brandColors.secondary,
+            backgroundColor: alpha(brandColors.secondary, alphaLevels.accentChip),
+            color: isLight ? brandColors.primary : brandColors.secondary,
             fontWeight: 500,
           },
         },
       },
       MuiIconButton: {
         styleOverrides: {
-          root: { '&:hover': { backgroundColor: tokens.action.hover } },
+          root: {
+            '&:hover': {
+              backgroundColor: hoverBg,
+            },
+            '&.Mui-focusVisible, &:focus-visible': {
+              outline: '2px solid',
+              outlineColor: focusColor,
+              outlineOffset: 2,
+            },
+          },
         },
       },
     },
+  });
+
+  return responsiveFontSizes(baseTheme, {
+    disableAlign: true,
+    variants: ['h1', 'h2', 'h3', 'h4'],
   });
 }
 
@@ -287,5 +329,5 @@ export default function ThemeRegistry({ children }: ThemeRegistryProps) {
   );
 }
 
-// Export helper for components that need to compute colors at runtime
-export { brandColors, alphaLevels } from './tokens';
+// Export helpers for components that need design tokens
+export { brandColors, brandTokens, alphaLevels, MONO_FONT_FAMILY } from './tokens';
