@@ -2,7 +2,6 @@
 
 import { Box, Container, Typography, Stack, IconButton, Link, SvgIcon, SvgIconProps } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import GitHubIcon from '@mui/icons-material/GitHub';
 import EmailIcon from '@mui/icons-material/Email';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import YouTubeIcon from '@mui/icons-material/YouTube';
@@ -32,7 +31,6 @@ export default function Footer() {
 
   const socialLinks = [
     { href: siteContent.social.linkedin, icon: <LinkedInIcon />, label: 'LinkedIn' },
-    { href: siteContent.social.github, icon: <GitHubIcon />, label: 'GitHub' },
     { href: siteContent.social.email, icon: <EmailIcon />, label: 'Email' },
     { href: siteContent.social.instagram, icon: <InstagramIcon />, label: 'Instagram' },
     { href: siteContent.social.youtube, icon: <YouTubeIcon />, label: 'YouTube' },

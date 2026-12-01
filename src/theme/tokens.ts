@@ -4,25 +4,82 @@ import { alpha, darken, lighten } from '@mui/material/styles';
  * Design Tokens - Luis David Official Brand Colors
  *
  * BRAND COLOR LOCK (Non-Negotiable):
- * The only hex codes allowed in the entire repo are:
+ * Official brand colors:
  * - #012fd6 (primary/Azul Rey)
  * - #0efff8 (secondary/Cyan)
  * - #F0EEE9 (white)
  * - #000000 (black)
  *
- * All other colors MUST be derived using alpha(), lighten(), or darken()
- * applied to these 4 official colors.
+ * Modo Contenido support colors (only allowed in `contenidoColors` below):
+ * - #111214 (tinta)
+ * - #16171A (oscuro)
+ * - #0C1944 (azulNoche)
+ * - #E5484D (rojoAlerta)
+ * - #5E5E5E (grisTexto)
+ * - #E1E1E1 (borde)
+ * - #DDDFE7 (consejo)
+ * - #E4E2DC (rejilla)
+ *
+ * All other colors MUST be derived using alpha(), lighten(), or darken().
  */
 
 // ============================================
 // OFFICIAL BRAND COLORS (IMMUTABLE)
-// These are the ONLY hex values allowed in the entire repo.
 // ============================================
 export const brandColors = {
   primary: '#012fd6',
   secondary: '#0efff8',
   white: '#F0EEE9',
   black: '#000000',
+} as const;
+
+// ============================================
+// MODO CONTENIDO SUPPORT COLORS
+// ============================================
+export const contenidoColors = {
+  tinta: '#111214',
+  oscuro: '#16171A',
+  azulNoche: '#0C1944',
+  rojoAlerta: '#E5484D',
+  grisTexto: '#5E5E5E',
+  borde: '#E1E1E1',
+  consejo: '#DDDFE7',
+  rejilla: '#E4E2DC',
+} as const;
+
+export const contenidoTokens = {
+  colors: contenidoColors,
+  derived: {
+    superficieClara: lighten(brandColors.white, 1),
+    pildoraGris: darken(brandColors.white, 0.038),
+    burbujaClienteClara: darken(brandColors.white, 0.017),
+    textoSecundarioOscuro: alpha(brandColors.white, 0.72),
+    bordeOscuroSutil: alpha(brandColors.white, 0.12),
+    rejillaOscura: alpha(brandColors.white, 0.06),
+    burbujaClienteOscura: alpha(brandColors.white, 0.08),
+    pildoraGrisOscura: alpha(brandColors.white, 0.12),
+  },
+  fonts: {
+    display: 'var(--font-anton), Impact, sans-serif',
+    accent: 'var(--font-playfair), Georgia, serif',
+    mono: 'var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+    body: 'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+  },
+  radii: {
+    tarjeta: 20,
+    bloqueOscuro: 20,
+    chat: 18,
+    paso: 16,
+    resaltado: 14,
+    boton: 14,
+    foto: 24,
+    burbuja: 12,
+    pildora: 999,
+  },
+  grid: {
+    size: 64,
+    lineWidth: 1.5,
+  },
 } as const;
 
 export const MONO_FONT_FAMILY =
@@ -139,3 +196,5 @@ export const alphaLevels = {
 export type BrandColors = typeof brandColors;
 export type BrandTokens = typeof brandTokens;
 export type AlphaLevels = typeof alphaLevels;
+export type ContenidoColors = typeof contenidoColors;
+export type ContenidoTokens = typeof contenidoTokens;

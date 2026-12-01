@@ -744,7 +744,6 @@ export const siteContent = {
 
   social: {
     linkedin: 'https://www.linkedin.com/in/luisdavidmag/',
-    github: 'https://github.com/LuisDavid0912',
     email: 'mailto:yosoy@luisdavidmag.com',
     instagram: 'https://www.instagram.com/luisdavid.mag/',
     youtube: 'https://www.youtube.com/channel/UCbIGQZdHSaTeZqt3ZvV1s4A',

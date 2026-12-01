@@ -1,0 +1,95 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import { useTheme, type SxProps, type Theme } from '@mui/material/styles';
+import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
+
+export interface TitularProps {
+  texto: string;
+  acento?: string;
+  variante?: 'claro' | 'oscuro';
+  nivel?: 'hero' | 'seccion';
+  component?: 'h1' | 'h2' | 'h3';
+  children?: ReactNode;
+  sx?: SxProps<Theme>;
+}
+
+/**
+ * Titular de impacto en Anton mayúsculas con palabra de acento opcional.
+ * En claro usa Playfair Display cursiva azul; sobre oscuro o azul usa Anton cian.
+ */
+export default function Titular({
+  texto,
+  acento,
+  variante = 'claro',
+  nivel = 'seccion',
+  component,
+  children,
+  sx,
+}: TitularProps) {
+  const theme = useTheme();
+  const useDarkStyle = variante === 'oscuro' || theme.palette.mode === 'dark';
+  const resolvedComponent = component ?? (nivel === 'hero' ? 'h1' : 'h2');
+
+  return (
+    <Typography
+      component={resolvedComponent}
+      sx={[
+        {
+          fontFamily: contenidoTokens.fonts.display,
+          fontWeight: 400,
+          textTransform: 'uppercase',
+          lineHeight: 1.02,
+          letterSpacing: '0.005em',
+          fontSize:
+            nivel === 'hero'
+              ? 'clamp(3.5rem, 8vw, 6.75rem)'
+              : 'clamp(2.375rem, 5vw, 4rem)',
+          color: useDarkStyle
+            ? contenidoTokens.derived.superficieClara
+            : contenidoColors.tinta,
+          m: 0,
+        },
+        ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
+      ]}
+    >
+      {texto}
+      {acento ? (
+        <>
+          {' '}
+          {useDarkStyle ? (
+            <Box
+              component="span"
+              sx={{
+                fontFamily: contenidoTokens.fonts.display,
+                fontStyle: 'normal',
+                fontWeight: 400,
+                textTransform: 'uppercase',
+                color: brandColors.secondary,
+              }}
+            >
+              {acento}
+            </Box>
+          ) : (
+            <Box
+              component="em"
+              sx={{
+                fontFamily: contenidoTokens.fonts.accent,
+                fontStyle: 'italic',
+                fontWeight: 700,
+                textTransform: 'none',
+                color: brandColors.primary,
+                letterSpacing: '-0.01em',
+              }}
+            >
+              {acento}
+            </Box>
+          )}
+        </>
+      ) : null}
+      {children}
+    </Typography>
+  );
+}
