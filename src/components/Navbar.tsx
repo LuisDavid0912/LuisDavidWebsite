@@ -42,7 +42,7 @@ export default function Navbar() {
     <Tooltip title={mode === 'light' ? 'Modo oscuro' : 'Modo claro'}>
       <IconButton
         onClick={toggleMode}
-        color="primary"
+        color="inherit"
         aria-label={mode === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
         sx={{
           transition: 'transform 0.2s ease',
@@ -57,27 +57,34 @@ export default function Navbar() {
   );
 
   const drawer = (
-    <Box sx={{ width: 280, height: '100%', bgcolor: 'background.default' }}>
+    <Box
+      sx={{
+        width: 280,
+        height: '100%',
+        overflowY: 'auto',
+        bgcolor: 'background.default',
+      }}
+    >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 2 }}>
         <ThemeToggleButton />
-        <IconButton onClick={handleDrawerToggle} aria-label="Cerrar menú">
+        <IconButton onClick={handleDrawerToggle} color="inherit" aria-label="Cerrar menú">
           <CloseIcon />
         </IconButton>
       </Box>
-      <List>
+      <List sx={{ py: 0 }}>
         {siteContent.navbar.links.map((link) => (
           <ListItem key={link.label} disablePadding>
             <ListItemButton
               component={Link}
               href={link.href}
               onClick={handleDrawerToggle}
-              sx={{ py: 2, px: 3 }}
+              sx={{ py: 1.5, px: 3 }}
             >
               <ListItemText
                 primary={link.label}
                 primaryTypographyProps={{
                   fontWeight: 500,
-                  fontSize: '1.1rem',
+                  fontSize: '1.05rem',
                 }}
               />
             </ListItemButton>
@@ -91,7 +98,7 @@ export default function Navbar() {
     <>
       <AppBar position="sticky">
         <Container maxWidth="lg">
-          <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
+          <Toolbar disableGutters sx={{ justifyContent: 'space-between', gap: 1 }}>
             <Box
               component={Link}
               href="/"
@@ -101,6 +108,7 @@ export default function Navbar() {
                 gap: 1.5,
                 textDecoration: 'none',
                 cursor: 'pointer',
+                flexShrink: 0,
               }}
             >
               <Box sx={{ position: 'relative', width: 40, height: 40, borderRadius: '50%', overflow: 'hidden' }}>
@@ -118,16 +126,17 @@ export default function Navbar() {
                 component="span"
                 sx={{
                   fontWeight: 700,
-                  color: 'primary.main',
+                  color: 'text.primary',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {siteContent.navbar.logo}
               </Typography>
             </Box>
 
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, md: 1 } }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, md: 0.5 } }}>
               {!isMobile && (
-                <Box sx={{ display: 'flex', gap: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: { md: 0.25, lg: 0.5 } }}>
                   {siteContent.navbar.links.map((link) => (
                     <Button
                       key={link.label}
@@ -135,6 +144,8 @@ export default function Navbar() {
                       href={link.href}
                       sx={{
                         color: 'text.primary',
+                        px: { md: 1, lg: 1.5 },
+                        whiteSpace: 'nowrap',
                         '&:hover': {
                           bgcolor: 'action.hover',
                         },
@@ -145,12 +156,12 @@ export default function Navbar() {
                   ))}
                 </Box>
               )}
-              
+
               {!isMobile && <ThemeToggleButton />}
-              
+
               {isMobile && (
                 <IconButton
-                  color="primary"
+                  color="inherit"
                   aria-label="Abrir menú de navegación"
                   edge="end"
                   onClick={handleDrawerToggle}
