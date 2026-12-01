@@ -8,12 +8,3 @@ export {
   VizMerge,
   VizGrowth,
 } from './visualizations';
-export {
-  VizLearning,
-  VizStack,
-  VizIntegrate,
-  VizFunnelDrop,
-  VizBroadcast,
-  VizDashboard,
-  VizGears,
-} from './homeVisualizations';

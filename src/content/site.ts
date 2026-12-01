@@ -1,7 +1,8 @@
 export const siteContent = {
   meta: {
-    title: 'Luis David | Data Engineer & AI Automation Specialist',
-    description: 'Especialista en Data Engineering, Automatización con n8n e Inteligencia Artificial. Transformando datos en soluciones inteligentes.',
+    title: 'Luis David · IA para negocios',
+    description:
+      'Ayudo a dueños de negocios tradicionales a recuperar tiempo para vender, automatizando con IA lo que hoy hacen a mano, sin tecnicismos.',
     siteUrl: 'https://luisdavidmag.com',
     ogImage: '/og-image.png',
   },
@@ -10,224 +11,167 @@ export const siteContent = {
     logo: 'LUIS DAVID',
     links: [
       { label: 'Inicio', href: '/' },
-      { label: 'Sobre mí', href: '/about' },
-      { label: 'Mini Apps', href: '/miniapps' },
-      { label: 'Aprende IA', href: '/talento' },
-      { label: 'Recursos', href: '/resources' },
-      { label: 'Contacto', href: '/contact' },
+      { label: 'Diagnóstico gratis', href: '/diagnostico/' },
+      { label: 'Guía', href: '/guia/' },
+      { label: 'Aprende IA', href: '/talento/' },
+      { label: 'Sobre mí', href: '/about/' },
+      { label: 'Contacto', href: '/contact/' },
+      { label: 'Mini Apps', href: '/miniapps/' },
     ],
-  },
-  
-  hero: {
-    preHeadline: 'IA sin tecnicismos, paso a paso',
-    headline: 'De cero a negocio con IA.',
-    // Fragment of `headline` rendered in italic/accent on the home hero.
-    headlineEm: 'con IA',
-    subheadline: 'Soy Luis David, ingeniero en datos en México. Te explico e implemento IA sin tecnicismos, con ejemplos de negocios de aquí: la taquería, la estética, el taller.',
-    // Home hero CTA — scrolls to the "¿Por dónde empiezas?" section.
-    ctaChoosePath: {
-      label: 'Elige tu camino',
-      targetId: 'por-donde-empiezas',
-    },
-    // Legacy CTAs — still consumed by src/components/Hero.tsx.
-    ctaPrimary: {
-      label: 'Quiero implementar IA en mi negocio',
-      href: '/diagnostico',
-    },
-    ctaSecondary: {
-      label: 'Quiero aprender IA',
-      href: 'https://skool.com/@luis-david-7838',
-    },
   },
 
   // =============================================
-  // HOME PAGE SECTIONS
+  // HOME PAGE (/)
   // =============================================
 
-  homePaths: {
-    kicker: 'Elige tu camino',
-    headline: {
-      before: '¿Por dónde ',
-      em: 'empiezas',
-      after: '?',
+  home: {
+    hero: {
+      eyebrow: 'IA para negocios · sin tecnicismos',
+      titleBefore: 'Recupera tu tiempo para ',
+      titleHighlight: 'vender',
+      titleAfter: '.',
+      description:
+        'Soy Luis David. Ayudo a dueños de negocios tradicionales a automatizar con IA lo que hoy hacen a mano: los mensajes, los pendientes, las publicaciones y el seguimiento a clientes.',
+      primaryCta: {
+        label: 'Haz el diagnóstico gratis',
+        href: '/diagnostico/',
+      },
+      secondaryLink: {
+        label: 'Ver la guía',
+        href: '/guia/',
+      },
+      photo: '/images/photos/web/portada-luis-david.jpg',
+      photoAlt: 'Luis David',
     },
-    description: 'Elige la opción que más se parece a ti. Cada camino arranca distinto.',
-    paths: [
-      {
-        tag: 'Para dueños de negocio',
-        title: 'Tengo un negocio',
-        description: 'Implemento IA en tu negocio para quitarte trabajo de encima: un WhatsApp que responde solo, citas que se agendan sin ti y reportes sin pelearte con Excel.',
-        cta: { label: 'Agendar diagnóstico', href: '/diagnostico/' },
-        emphasis: 'primary',
-      },
-      {
-        tag: 'Para emprendedores',
-        title: 'Estoy emprendiendo',
-        description: 'Aprende a usar la IA en tu proyecto: crea contenido para tus redes, responde a tus clientes y organiza tus ventas sin contratar a nadie más.',
-        cta: { label: 'Ver cómo empezar', href: '/talento/' },
-        emphasis: 'secondary',
-      },
-      {
-        tag: 'Desde cero',
-        title: 'Quiero aprender desde cero',
-        description: 'No necesitas saber programar ni tener experiencia. Te llevo paso a paso, desde lo más básico hasta usar la IA en tu día a día.',
-        cta: { label: 'Empezar a aprender', href: '/talento/' },
-        emphasis: 'secondary',
-      },
-    ],
-  },
-  
-  homeContext: {
-    title: 'Los negocios del futuro se construyen con sistemas, no solo con esfuerzo.',
-    kicker: 'El contexto',
-    headline: {
-      before: 'Los negocios del futuro se construyen con ',
-      em: 'sistemas',
-      after: ', no solo con esfuerzo.',
-    },
-    paragraphs: [
-      'La inteligencia artificial y los datos están cambiando la forma en que se construyen los negocios.',
-      'Hoy las empresas más eficientes no trabajan más horas: utilizan tecnología para automatizar procesos, entender a sus clientes y tomar mejores decisiones.',
-      'Sin embargo, muchos negocios todavía operan con procesos manuales, herramientas desconectadas y sin aprovechar la información que generan.',
-      'Implementar Inteligencia Artificial no significa reemplazar personas, sino construir sistemas que permitan trabajar de forma más inteligente.',
-    ],
-    blocks: [
-      {
-        title: 'Automatización de procesos',
-        description: 'La IA permite automatizar tareas repetitivas como seguimiento de clientes, generación de contenido o reportes.',
-      },
-      {
-        title: 'Captación y conversión de clientes',
-        description: 'Los negocios modernos utilizan sistemas que atraen prospectos, capturan sus datos y automatizan el seguimiento comercial.',
-      },
-      {
-        title: 'Decisiones basadas en datos',
-        description: 'Cuando los datos del negocio están organizados, es posible entender qué funciona, qué no y dónde crecer.',
-      },
-    ],
-  },
 
-  homeWhatIDo: {
-    title: 'Cómo ayudo a aplicar inteligencia artificial en los negocios.',
-    kicker: 'Qué hago',
-    headline: {
-      before: 'Cómo ayudo a aplicar ',
-      em: 'inteligencia artificial',
-      after: ' en los negocios.',
+    problem: {
+      eyebrow: 'Te entiendo',
+      title: 'El día no te alcanza, y no es tu culpa.',
+      paragraphs: [
+        'Contestas los mismos mensajes todo el día, anotas pedidos en la libreta, sacas cuentas a mano y las redes se quedan para «cuando haya tiempo».',
+        'Nadie te enseñó otra forma. Hoy la IA puede hacer buena parte de ese trabajo por ti, sin que te vuelvas experto en tecnología.',
+      ],
     },
-    paragraphs: [
-      'Mi trabajo consiste en traducir tecnología compleja en sistemas prácticos que ayudan a los negocios a crecer.',
-      'Lo hago a través de tres áreas principales.',
-    ],
-    areas: [
-      {
-        title: 'Formación en inteligencia artificial',
-        description: 'Creo contenido educativo y programas donde enseño a usar herramientas de inteligencia artificial y automatización.',
-      },
-      {
-        title: 'Arquitectura de negocios digitales',
-        description: 'Ayudo a emprendedores a construir la infraestructura tecnológica que necesitan para crear su negocio digital.',
-      },
-      {
-        title: 'Implementación en empresas',
-        description: 'Diseño e implemento sistemas de inteligencia artificial, automatización y análisis de datos dentro de negocios que quieren escalar.',
-      },
-    ],
-  },
 
-  homeMethodology: {
-    title: 'Un proceso simple para implementar tecnología.',
-    kicker: 'Metodología',
-    headline: {
-      before: 'Un proceso ',
-      em: 'simple',
-      after: ' para implementar tecnología.',
+    howIHelp: {
+      eyebrow: 'Cómo te ayudo',
+      title: 'Lo que la IA puede hacer por tu negocio',
+      items: [
+        {
+          id: 'mensajes',
+          title: 'Mensajes',
+          description: 'Tu WhatsApp contesta las preguntas de siempre, de día y de noche.',
+        },
+        {
+          id: 'contenido',
+          title: 'Contenido',
+          description: 'Tus posts de la semana, listos con tu propio asistente de IA.',
+        },
+        {
+          id: 'seguimiento',
+          title: 'Seguimiento',
+          description: 'Que ningún cliente se quede sin respuesta.',
+        },
+        {
+          id: 'en-linea',
+          title: 'Tu negocio en línea',
+          description: 'Un sitio o tienda donde te encuentren y te compren.',
+        },
+      ],
     },
-    steps: [
-      {
-        step: 'Paso 1',
-        title: 'Diagnóstico',
-        description: 'Analizamos cómo funciona actualmente el negocio y detectamos oportunidades de automatización.',
-      },
-      {
-        step: 'Paso 2',
-        title: 'Diseño del sistema',
-        description: 'Diseñamos la arquitectura tecnológica adecuada para el negocio.',
-      },
-      {
-        step: 'Paso 3',
-        title: 'Implementación',
-        description: 'Construimos e integramos las automatizaciones y sistemas necesarios.',
-      },
-      {
-        step: 'Paso 4',
-        title: 'Optimización',
-        description: 'Medimos resultados y ajustamos el sistema para mejorar su rendimiento.',
-      },
-    ],
-    cta: {
-      label: 'Agendar diagnóstico',
-      href: '/diagnostico',
-    },
-  },
 
-  homeExamples: {
-    title: 'Ejemplos de lo que se puede construir con inteligencia artificial.',
-    kicker: 'Casos de uso',
-    headline: {
-      before: 'Ejemplos de lo que se puede construir con ',
-      em: 'inteligencia artificial',
-      after: '.',
+    myBusiness: {
+      eyebrow: 'Sin cuentos',
+      title: 'Lo que ya funciona en mi negocio',
+      description:
+        'Todavía no te enseño casos de clientes porque estoy empezando. Te enseño lo que ya uso todos los días.',
+      items: [
+        {
+          id: 'sitio',
+          title: 'Mi sitio',
+          description: 'Recibe a quien me busca y me avisa al instante.',
+          imagen: '',
+        },
+        {
+          id: 'crm',
+          title: 'Mi CRM',
+          description: 'Veo a cada cliente y en qué va, en un solo lugar.',
+          imagen: '',
+        },
+        {
+          id: 'instagram',
+          title: 'Mis respuestas de Instagram',
+          description: 'Contestan los mensajes y comentarios solas.',
+          imagen: '',
+        },
+        {
+          id: 'whatsapp',
+          title: 'Mi WhatsApp',
+          description: 'Atiende a mis clientes y me avisa cuando alguien quiere hablar conmigo.',
+          imagen: '',
+        },
+      ],
     },
-    examples: [
-      {
-        title: 'Automatización de captación de clientes',
-        description: 'Sistema que atrae prospectos, captura sus datos y organiza la base de clientes.',
-      },
-      {
-        title: 'Automatización de marketing',
-        description: 'Generación de contenido y seguimiento automático de prospectos.',
-      },
-      {
-        title: 'Dashboards de negocio',
-        description: 'Paneles de control que muestran ventas, clientes y métricas clave.',
-      },
-      {
-        title: 'Automatización de procesos internos',
-        description: 'Integración de herramientas para eliminar tareas manuales.',
-      },
-    ],
-  },
 
-  homeCta: {
-    subtitle: '¿Listo para empezar?',
-    title: 'Llevemos Tu Proyecto al Siguiente Nivel',
-    kicker: 'Oportunidades',
-    headline: {
-      before: 'Llevemos Tu Proyecto al ',
-      em: 'Siguiente Nivel',
-      after: '',
+    start: {
+      eyebrow: 'Por dónde empezar',
+      title: 'Tres pasos, a tu ritmo',
+      step1: {
+        number: '01',
+        title: 'Diagnóstico gratis',
+        description:
+          '6 preguntas, 2 minutos. Te dice en qué se te va el tiempo y qué automatizar primero.',
+        ctaLabel: 'Hacer el diagnóstico',
+        href: '/diagnostico/',
+      },
+      step2: {
+        number: '02',
+        title: 'Guía: tus posts listos con tu propio asistente de IA',
+        linkLabel: 'Ver la guía',
+        href: '/guia/',
+      },
+      step3: {
+        number: '03',
+        title: 'Diagnóstico 1:1',
+        description:
+          '60 minutos para encontrar juntos qué te quita más tiempo y qué automatizar primero.',
+        price: '$1,500 MXN',
+        disponible: false,
+        soonLabel: 'Muy pronto',
+      },
     },
-    description: 'Estoy aquí para ayudarte a transformar tus ideas en soluciones tecnológicas. Ya sea que necesites automatizar procesos, construir pipelines de datos o implementar inteligencia artificial, hablemos sobre cómo puedo aportar valor a tu proyecto.',
-    buttonLabel: 'Contactar Ahora',
-    buttonHref: '/contact',
+
+    aboutShort: {
+      text: 'Nací en Oaxaca y a los 18 me fui a Yucatán a estudiar Ingeniería en Datos. Desde entonces programo y automatizo. Hoy llevo eso a los negocios de toda la vida.',
+      linkLabel: 'Conoce mi historia',
+      href: '/about/',
+      photo: '/images/photos/web/guia-luis-david.jpg',
+      photoAlt: 'Luis David',
+    },
+
+    closing: {
+      title: '¿No sabes por dónde empezar?',
+      description: 'Haz el diagnóstico gratis: son 6 preguntas y te dice qué automatizar primero.',
+      ctaLabel: 'Haz el diagnóstico gratis',
+      href: '/diagnostico/',
+    },
   },
 
   newsletter: {
     subtitle: 'Newsletter',
-    title: 'Mantente al Día con las Últimas Tendencias',
+    title: 'Ideas de IA para tu negocio, en tu correo',
     headline: {
-      before: 'Mantente al día con las últimas ',
-      em: 'tendencias',
-      after: '.',
+      before: 'Ideas de IA para tu negocio, ',
+      em: 'en tu correo',
+      after: '',
     },
-    description: 'Recibe insights sobre Data Engineering, Automatización e IA directamente en tu bandeja de entrada.',
+    description: 'Ejemplos prácticos para ahorrar tiempo, sin tecnicismos.',
     fine: 'Sin spam · darse de baja cuando quieras',
     namePlaceholder: 'Tu nombre',
     nameLabel: 'Nombre',
     emailPlaceholder: 'tu@email.com',
     emailLabel: 'Correo electrónico',
-    buttonLabel: 'Recibir novedades',
+    buttonLabel: 'Quiero recibirlas',
     disclaimer: 'Sin spam. Puedes darte de baja cuando quieras.',
     successMessage: '¡Gracias por suscribirte! Pronto recibirás novedades.',
     errorMessage: 'Hubo un problema al registrarte. Por favor, inténtalo de nuevo.',
