@@ -42,20 +42,42 @@ export const siteContent = {
       },
       photo: '/images/photos/web/portada-luis-david.jpg',
       photoAlt: 'Luis David',
+      badge: '¿Precio?',
+      chat: {
+        header: '🤖 Tu WhatsApp',
+        clientMessage: '¿Abren hoy?',
+        aiReply: 'Sí, de 9 a 7.',
+        badge: '⚡ automático',
+      },
     },
 
     problem: {
       eyebrow: 'Te entiendo',
       title: 'El día no te alcanza, y no es tu culpa.',
+      titleText: 'El día no te',
+      titleAccent: 'alcanza',
       paragraphs: [
         'Contestas los mismos mensajes todo el día, anotas pedidos en la libreta, sacas cuentas a mano y las redes se quedan para «cuando haya tiempo».',
         'Nadie te enseñó otra forma. Hoy la IA puede hacer buena parte de ese trabajo por ti, sin que te vuelvas experto en tecnología.',
       ],
+      comparison: {
+        manual: {
+          etiqueta: '× A mano',
+          texto: 'Respondes uno por uno los mismos mensajes.',
+        },
+        conIA: {
+          etiqueta: '✓ Con IA',
+          texto: 'Precios, horarios y ubicación se contestan al instante.',
+        },
+      },
+      darkBlockLabel: 'No es tu culpa',
     },
 
     howIHelp: {
       eyebrow: 'Cómo te ayudo',
       title: 'Lo que la IA puede hacer por tu negocio',
+      titleText: 'Lo que la IA hace por tu',
+      titleAccent: 'negocio',
       items: [
         {
           id: 'mensajes',
@@ -83,6 +105,9 @@ export const siteContent = {
     myBusiness: {
       eyebrow: 'Sin cuentos',
       title: 'Lo que ya funciona en mi negocio',
+      titleText: 'Lo que ya funciona en mi',
+      titleAccent: 'negocio',
+      rowLabel: 'Hoy',
       description:
         'Todavía no te enseño casos de clientes porque estoy empezando. Te enseño lo que ya uso todos los días.',
       items: [
@@ -116,22 +141,29 @@ export const siteContent = {
     start: {
       eyebrow: 'Por dónde empezar',
       title: 'Tres pasos, a tu ritmo',
+      titleText: 'Tres pasos,',
+      titleAccent: 'a tu ritmo',
       step1: {
         number: '01',
+        displayNumber: '1',
         title: 'Diagnóstico gratis',
         description:
           '6 preguntas, 2 minutos. Te dice en qué se te va el tiempo y qué automatizar primero.',
         ctaLabel: 'Hacer el diagnóstico',
         href: '/diagnostico/',
+        pill: '⏱ 2 min',
       },
       step2: {
         number: '02',
+        displayNumber: '2',
         title: 'Guía: tus posts listos con tu propio asistente de IA',
+        description: 'Tu propio asistente de IA para tus redes, en 5 pasos.',
         linkLabel: 'Ver la guía',
         href: '/guia/',
       },
       step3: {
         number: '03',
+        displayNumber: '3',
         title: 'Diagnóstico 1:1',
         description:
           '60 minutos para encontrar juntos qué te quita más tiempo y qué automatizar primero.',
@@ -143,14 +175,22 @@ export const siteContent = {
 
     aboutShort: {
       text: 'Nací en Oaxaca y a los 18 me fui a Yucatán a estudiar Ingeniería en Datos. Desde entonces programo y automatizo. Hoy llevo eso a los negocios de toda la vida.',
+      signature: 'Luis David',
       linkLabel: 'Conoce mi historia',
       href: '/about/',
       photo: '/images/photos/web/guia-luis-david.jpg',
       photoAlt: 'Luis David',
     },
 
+    newsletter: {
+      titleText: 'Ideas de IA, en tu',
+      titleAccent: 'correo',
+    },
+
     closing: {
       title: '¿No sabes por dónde empezar?',
+      titleText: '¿No sabes por dónde',
+      titleAccent: 'empezar?',
       description: 'Haz el diagnóstico gratis: son 6 preguntas y te dice qué automatizar primero.',
       ctaLabel: 'Haz el diagnóstico gratis',
       href: '/diagnostico/',
@@ -349,7 +389,7 @@ export const siteContent = {
     description: 'Si quieres aprender inteligencia artificial o explorar cómo implementar tecnología en tu negocio, puedes empezar aquí.',
     button1: {
       label: 'Aprender IA',
-      href: 'https://skool.com/@luis-david-7838',
+      href: 'https://www.skool.com/luis-david-6013',
     },
     button2: {
       label: 'Agendar diagnóstico',
@@ -427,7 +467,7 @@ export const siteContent = {
       },
       ctaSecondary: {
         label: 'Únete a la comunidad',
-        href: 'https://skool.com/@luis-david-7838',
+        href: 'https://www.skool.com/luis-david-6013',
       },
     },
     benefits: {
@@ -749,7 +789,7 @@ export const siteContent = {
     youtube: 'https://www.youtube.com/channel/UCbIGQZdHSaTeZqt3ZvV1s4A',
     tiktok: 'https://www.tiktok.com/@luisdavidmag?lang=es-419',
     x: 'https://x.com/LuisDavidMag',
-    skool: 'https://skool.com/@luis-david-7838',
+    skool: 'https://www.skool.com/luis-david-6013',
   },
 
   footer: {
