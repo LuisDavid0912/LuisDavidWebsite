@@ -72,7 +72,7 @@ export default function Home() {
         component="section"
         sx={{
           pt: { xs: 2, sm: 4, md: 5 },
-          pb: { xs: 2.75, sm: 6, md: 9 },
+          pb: { xs: 4, sm: 6, md: 9 },
           overflowX: 'clip',
         }}
       >
@@ -82,7 +82,7 @@ export default function Home() {
               sx={{
                 display: 'grid',
                 gridTemplateColumns: { xs: '1fr', md: '1.1fr 0.9fr' },
-                gap: { xs: 2.25, md: 7 },
+                gap: { xs: 2.5, md: 7 },
                 alignItems: 'center',
               }}
             >
@@ -93,7 +93,7 @@ export default function Home() {
                   texto={home.hero.titleBefore.trim()}
                   nivel="hero"
                   component="h1"
-                  sx={{ mt: { xs: 1, md: 1.75 } }}
+                  sx={{ mt: { xs: 1.5, md: 2 } }}
                 >
                   {' '}
                   <Resaltado texto={home.hero.titleHighlight} conPunto />
@@ -167,62 +167,64 @@ export default function Home() {
               <Box
                 sx={{
                   position: 'relative',
-                  maxWidth: { xs: 244, sm: 380, md: '100%' },
+                  maxWidth: { xs: '100%', sm: 400, md: '100%' },
                   width: '100%',
                   mx: 'auto',
-                  pb: { xs: 1, md: 0 },
+                  pb: 0,
                 }}
               >
-                <Box
-                  component="img"
-                  src={home.hero.photo}
-                  alt={home.hero.photoAlt}
-                  width={1120}
-                  height={1400}
-                  sx={{
-                    width: '100%',
-                    aspectRatio: { xs: '1 / 1', md: '4 / 5' },
-                    height: 'auto',
-                    objectFit: 'cover',
-                    objectPosition: '50% 18%',
-                    borderRadius: `${contenidoTokens.radii.foto}px`,
-                    display: 'block',
-                  }}
-                />
+                <Box sx={{ position: 'relative' }}>
+                  <Box
+                    component="img"
+                    src={home.hero.photo}
+                    alt={home.hero.photoAlt}
+                    width={1120}
+                    height={1400}
+                    sx={{
+                      width: '100%',
+                      aspectRatio: { xs: '4 / 3', sm: '1 / 1', md: '4 / 5' },
+                      height: 'auto',
+                      objectFit: 'cover',
+                      objectPosition: '50% 15%',
+                      borderRadius: `${contenidoTokens.radii.foto}px`,
+                      display: 'block',
+                    }}
+                  />
 
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    top: { xs: 14, md: 28 },
-                    right: { xs: 10, md: -14 },
-                    bgcolor: isDark
-                      ? contenidoColors.oscuro
-                      : contenidoTokens.derived.superficieClara,
-                    color: isDark ? brandColors.white : contenidoColors.tinta,
-                    border: `1px solid ${
-                      isDark
-                        ? contenidoTokens.derived.bordeOscuroSutil
-                        : contenidoColors.borde
-                    }`,
-                    borderRadius: `${contenidoTokens.radii.resaltado}px`,
-                    px: 1.75,
-                    py: 1,
-                    fontWeight: 700,
-                    fontSize: '0.9375rem',
-                    lineHeight: 1.2,
-                    '&::after': {
-                      content: '""',
+                  <Box
+                    sx={{
                       position: 'absolute',
-                      top: -4,
-                      right: -4,
-                      width: 12,
-                      height: 12,
-                      borderRadius: '50%',
-                      bgcolor: contenidoColors.rojoAlerta,
-                    },
-                  }}
-                >
-                  {home.hero.badge}
+                      top: { xs: 12, md: 28 },
+                      right: { xs: 12, md: -14 },
+                      bgcolor: isDark
+                        ? contenidoColors.oscuro
+                        : contenidoTokens.derived.superficieClara,
+                      color: isDark ? brandColors.white : contenidoColors.tinta,
+                      border: `1px solid ${
+                        isDark
+                          ? contenidoTokens.derived.bordeOscuroSutil
+                          : contenidoColors.borde
+                      }`,
+                      borderRadius: `${contenidoTokens.radii.resaltado}px`,
+                      px: { xs: 1.5, md: 1.75 },
+                      py: { xs: 0.75, md: 1 },
+                      fontWeight: 700,
+                      fontSize: { xs: '0.8125rem', md: '0.9375rem' },
+                      lineHeight: 1.2,
+                      '&::after': {
+                        content: '""',
+                        position: 'absolute',
+                        top: -4,
+                        right: -4,
+                        width: 12,
+                        height: 12,
+                        borderRadius: '50%',
+                        bgcolor: contenidoColors.rojoAlerta,
+                      },
+                    }}
+                  >
+                    {home.hero.badge}
+                  </Box>
                 </Box>
 
                 <ChatEjemplo
@@ -231,11 +233,12 @@ export default function Home() {
                   respuestaIA={home.hero.chat.aiReply}
                   insignia={home.hero.chat.badge}
                   sx={{
-                    position: 'absolute',
-                    left: { xs: 8, sm: -8, md: -44 },
-                    bottom: { xs: -4, md: 48 },
-                    width: { xs: 232, sm: 252, md: 270 },
-                    maxWidth: 'calc(100% - 16px)',
+                    position: { xs: 'static', md: 'absolute' },
+                    mt: { xs: 1.5, md: 0 },
+                    left: { md: -44 },
+                    bottom: { md: 48 },
+                    width: { xs: '100%', md: 270 },
+                    maxWidth: { xs: '100%', md: 270 },
                   }}
                 />
               </Box>
@@ -245,13 +248,13 @@ export default function Home() {
       </FondoCuadricula>
 
       {/* 2. TE ENTIENDO */}
-      <Box component="section" sx={{ py: { xs: 2.75, md: 8.5 } }}>
+      <Box component="section" sx={{ pt: { xs: 4, md: 8.5 }, pb: { xs: 2.75, md: 8.5 } }}>
         <Container maxWidth="lg">
           <Etiqueta texto={home.problem.eyebrow} />
           <Titular
             texto={home.problem.titleText}
             acento={home.problem.titleAccent}
-            sx={{ mt: 0.75 }}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
           />
           <Typography
             sx={{
@@ -286,7 +289,7 @@ export default function Home() {
           <Titular
             texto={home.howIHelp.titleText}
             acento={home.howIHelp.titleAccent}
-            sx={{ mt: 0.75 }}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
           />
 
           <Grid
@@ -349,7 +352,7 @@ export default function Home() {
             texto={home.myBusiness.titleText}
             acento={home.myBusiness.titleAccent}
             variante="oscuro"
-            sx={{ mt: 0.75 }}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
           />
           <Typography
             sx={{
@@ -382,7 +385,7 @@ export default function Home() {
                     sx={{
                       fontFamily: contenidoTokens.fonts.display,
                       fontWeight: 400,
-                      fontSize: { xs: '1.25rem', md: '1.625rem' },
+                      fontSize: { xs: '1.125rem', md: '1.625rem' },
                       color: brandColors.secondary,
                       textTransform: 'uppercase',
                       lineHeight: 1.05,
@@ -445,7 +448,7 @@ export default function Home() {
           <Titular
             texto={home.start.titleText}
             acento={home.start.titleAccent}
-            sx={{ mt: 0.75 }}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
           />
 
           <Stack spacing={{ xs: 1, md: 1.75 }} sx={{ mt: { xs: 1.75, md: 3.5 } }}>
@@ -707,7 +710,7 @@ export default function Home() {
           <Titular
             texto={home.newsletter.titleText}
             acento={home.newsletter.titleAccent}
-            sx={{ mt: 0.75 }}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
           />
           <Typography
             sx={{

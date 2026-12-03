@@ -41,12 +41,12 @@ export default function Titular({
           fontFamily: contenidoTokens.fonts.display,
           fontWeight: 400,
           textTransform: 'uppercase',
-          lineHeight: 1.02,
+          lineHeight: { xs: 1.06, md: 1.02 },
           letterSpacing: '0.005em',
           fontSize:
             nivel === 'hero'
-              ? 'clamp(3.5rem, 8vw, 6.75rem)'
-              : 'clamp(2.375rem, 5vw, 4rem)',
+              ? 'clamp(2.75rem, 7.6vw, 6.75rem)'
+              : 'clamp(1.875rem, 4.8vw, 4rem)',
           color: useDarkStyle
             ? contenidoTokens.derived.superficieClara
             : contenidoColors.tinta,

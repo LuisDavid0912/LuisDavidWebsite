@@ -33,8 +33,12 @@ export default function Etiqueta({
           fontFamily: contenidoTokens.fonts.mono,
           fontWeight: 600,
           textTransform: 'uppercase',
-          letterSpacing: '0.16em',
-          fontSize: tamano === 'chica' ? '0.6875rem' : '0.8125rem',
+          letterSpacing:
+            tamano === 'chica' ? '0.16em' : { xs: '0.13em', md: '0.16em' },
+          fontSize:
+            tamano === 'chica'
+              ? '0.6875rem'
+              : { xs: '0.6875rem', md: '0.8125rem' },
           lineHeight: 1.3,
           color: oscuro || isDark ? brandColors.secondary : brandColors.primary,
           m: 0,
