@@ -1,146 +1,392 @@
-import { Grid, Typography, Box, Card, Stack, Chip } from '@mui/material';
-import { Section, PrimaryButton, SecondaryButton } from '@/components';
+'use client';
+
+import NextLink from 'next/link';
+import {
+  Box,
+  Button,
+  Container,
+  Fade,
+  Grid,
+  Link as MuiLink,
+  Stack,
+  Typography,
+} from '@mui/material';
+import { alpha, darken, useTheme } from '@mui/material/styles';
+import {
+  BloqueOscuro,
+  Etiqueta,
+  FondoCuadricula,
+  Pildora,
+  Resaltado,
+  TarjetaContenido,
+  Titular,
+} from '@/components/contenido';
 import { siteContent } from '@/content/site';
-import Link from 'next/link';
+import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
 
 export default function TalentoPage() {
-  const { hero, benefits, programs } = siteContent.talento;
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
+  const { hero, benefits, programs, closing } = siteContent.talento;
+  const secondaryTextColor = isDark
+    ? contenidoTokens.derived.textoSecundarioOscuro
+    : contenidoColors.grisTexto;
+  const accentColor = isDark ? brandColors.secondary : brandColors.primary;
+  const isExternalSecondary = hero.ctaSecondary.href.startsWith('http');
 
   return (
-    <>
-      <Section
-        title={hero.title}
-        subtitle={hero.subtitle}
-        background="paper"
-        centered
+    <Box
+      sx={{
+        bgcolor: isDark ? contenidoColors.tinta : brandColors.white,
+        color: isDark ? brandColors.white : contenidoColors.tinta,
+      }}
+    >
+      {/* 1. HERO (con cuadrícula) */}
+      <FondoCuadricula
+        component="section"
+        sx={{
+          pt: { xs: 2.5, sm: 4, md: 5 },
+          pb: { xs: 4, sm: 6, md: 9 },
+          overflowX: 'clip',
+        }}
       >
-        <Typography
-          variant="body1"
-          sx={{
-            color: 'text.secondary',
-            mb: 5,
-            maxWidth: 800,
-            mx: 'auto',
-            textAlign: { xs: 'left', md: 'center' },
-            fontSize: { xs: '1.125rem', md: '1.25rem' },
-            lineHeight: 1.8,
-          }}
-        >
-          {hero.description}
-        </Typography>
-        
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          spacing={2}
-          justifyContent="center"
-          sx={{ mb: 6 }}
-        >
-          <PrimaryButton component={Link} href={hero.ctaPrimary.href}>
-            {hero.ctaPrimary.label}
-          </PrimaryButton>
-          <SecondaryButton 
-            component={Link} 
-            href={hero.ctaSecondary.href}
-            target={hero.ctaSecondary.href.startsWith('http') ? '_blank' : undefined}
-            rel={hero.ctaSecondary.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-          >
-            {hero.ctaSecondary.label}
-          </SecondaryButton>
-        </Stack>
-      </Section>
+        <Container maxWidth="lg">
+          <Fade in timeout={250}>
+            <Box sx={{ maxWidth: 860 }}>
+              <Etiqueta texto={hero.eyebrow} />
 
-      <Section
-        id="beneficios"
-        title={benefits.title}
-        background="default"
-        centered
-      >
-        <Grid container spacing={4}>
-          {benefits.items.map((benefit, i) => (
-            <Grid item xs={12} md={4} key={i}>
-              <Card
-                sx={{
-                  height: '100%',
-                  backgroundColor: 'background.paper',
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  p: { xs: 3, md: 4 },
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                  '&:hover': {
-                    transform: 'translateY(-4px)',
-                    boxShadow: 2,
-                  },
-                }}
-                elevation={0}
+              <Titular
+                texto={hero.titleBefore}
+                nivel="hero"
+                component="h1"
+                sx={{ mt: { xs: 1.5, md: 2 } }}
               >
-                <Typography
-                  variant="h5"
-                  component="h3"
-                  sx={{ color: 'primary.main', mb: 2, fontWeight: 600 }}
-                >
-                  {benefit.title}
-                </Typography>
-                <Typography
-                  variant="body2"
+                {' '}
+                <Resaltado texto={hero.titleHighlight} conPunto />
+              </Titular>
+
+              <Typography
+                sx={{
+                  fontSize: { xs: '0.96875rem', md: '1.25rem' },
+                  lineHeight: { xs: 1.48, md: 1.5 },
+                  color: secondaryTextColor,
+                  mt: { xs: 1.5, md: 2.25 },
+                  maxWidth: 640,
+                }}
+              >
+                {hero.lead}
+              </Typography>
+
+              <Stack
+                direction={{ xs: 'column', sm: 'row' }}
+                spacing={{ xs: 1.25, sm: 2.75 }}
+                alignItems={{ xs: 'stretch', sm: 'center' }}
+                sx={{ mt: { xs: 2.25, md: 3.5 } }}
+              >
+                <Button
+                  component={NextLink}
+                  href={hero.ctaPrimary.href}
+                  data-testid="talento-primary-cta"
                   sx={{
-                    color: 'text.secondary',
-                    lineHeight: 1.7,
-                    textAlign: { xs: 'left', md: 'justify' },
+                    bgcolor: brandColors.primary,
+                    color: contenidoTokens.derived.superficieClara,
+                    fontWeight: 800,
+                    fontSize: { xs: '1rem', md: '1.0625rem' },
+                    px: 3.25,
+                    py: { xs: 1.4, md: 1.75 },
+                    borderRadius: `${contenidoTokens.radii.boton}px`,
+                    boxShadow: 'none',
+                    textTransform: 'none',
+                    justifyContent: 'center',
+                    '&:hover': {
+                      bgcolor: darken(brandColors.primary, 0.15),
+                      boxShadow: 'none',
+                    },
                   }}
                 >
-                  {benefit.description}
-                </Typography>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      </Section>
+                  {hero.ctaPrimary.label}
+                  <Box
+                    component="span"
+                    aria-hidden="true"
+                    sx={{ color: brandColors.secondary, ml: 1, fontWeight: 800 }}
+                  >
+                    →
+                  </Box>
+                </Button>
 
-      <Section
-        id="programas"
-        title={programs.title}
-        background="paper"
-        centered
+                <MuiLink
+                  component={isExternalSecondary ? 'a' : NextLink}
+                  href={hero.ctaSecondary.href}
+                  target={isExternalSecondary ? '_blank' : undefined}
+                  rel={isExternalSecondary ? 'noopener noreferrer' : undefined}
+                  sx={{
+                    fontWeight: 700,
+                    fontSize: '1rem',
+                    color: accentColor,
+                    py: 0.25,
+                  }}
+                >
+                  {hero.ctaSecondary.label}
+                </MuiLink>
+              </Stack>
+            </Box>
+          </Fade>
+        </Container>
+      </FondoCuadricula>
+
+      {/* 2. CÓMO SE APRENDE */}
+      <Box
+        component="section"
+        id="beneficios"
+        sx={{ pt: { xs: 4, md: 8.5 }, pb: { xs: 3.5, md: 8.5 } }}
       >
-        <Grid container spacing={4} justifyContent="center">
-          {programs.items.map((program, i) => (
-            <Grid item xs={12} md={6} key={i}>
+        <Container maxWidth="lg">
+          <Etiqueta texto={benefits.eyebrow} />
+          <Titular
+            texto={benefits.titleText}
+            acento={benefits.titleAccent}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
+          />
+
+          <Grid
+            container
+            spacing={{ xs: 1.5, md: 2 }}
+            sx={{ mt: { xs: 2, md: 3.5 } }}
+          >
+            {benefits.items.map((benefit, index) => (
+              <Grid item xs={12} md={4} key={benefit.number}>
+                <TarjetaContenido sx={{ height: '100%' }}>
+                  <Pildora
+                    texto={benefit.number}
+                    variante={index % 2 === 0 ? 'azul' : 'negra'}
+                  />
+                  <Typography
+                    component="h3"
+                    sx={{
+                      fontSize: { xs: '1.0625rem', md: '1.1875rem' },
+                      fontWeight: 800,
+                      lineHeight: 1.25,
+                      mt: 1.5,
+                      mb: 0.75,
+                    }}
+                  >
+                    {benefit.title}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: { xs: '0.875rem', md: '0.9375rem' },
+                      lineHeight: 1.5,
+                      color: secondaryTextColor,
+                    }}
+                  >
+                    {benefit.description}
+                  </Typography>
+                </TarjetaContenido>
+              </Grid>
+            ))}
+          </Grid>
+
+          <BloqueOscuro
+            etiqueta={benefits.darkBlockLabel}
+            texto={benefits.darkBlockText}
+            sx={{ mt: { xs: 2, md: 3 } }}
+          />
+        </Container>
+      </Box>
+
+      {/* 3. RUTAS DE APRENDIZAJE (sección oscura completa) */}
+      <Box
+        component="section"
+        id="programas"
+        sx={{
+          bgcolor: contenidoColors.tinta,
+          color: contenidoTokens.derived.superficieClara,
+          py: { xs: 3.5, md: 8.5 },
+          borderTop: isDark
+            ? `1px solid ${contenidoTokens.derived.bordeOscuroSutil}`
+            : 'none',
+          borderBottom: isDark
+            ? `1px solid ${contenidoTokens.derived.bordeOscuroSutil}`
+            : 'none',
+        }}
+      >
+        <Container maxWidth="lg">
+          <Etiqueta texto={programs.eyebrow} oscuro />
+          <Titular
+            texto={programs.titleText}
+            acento={programs.titleAccent}
+            variante="oscuro"
+            sx={{ mt: { xs: 1.75, md: 2 } }}
+          />
+          <Typography
+            sx={{
+              color: contenidoTokens.derived.textoSecundarioOscuro,
+              fontSize: { xs: '0.9375rem', md: '1.1875rem' },
+              lineHeight: 1.5,
+              maxWidth: 640,
+              mt: 1.5,
+            }}
+          >
+            {programs.subtitle}
+          </Typography>
+
+          <Stack
+            spacing={{ xs: 1.5, md: 2 }}
+            sx={{ mt: { xs: 2.25, md: 3.5 } }}
+          >
+            {programs.items.map((program) => (
               <Box
+                key={program.title}
                 sx={{
-                  height: '100%',
-                  p: { xs: 3, md: 4 },
-                  borderRadius: 2,
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  backgroundColor: 'background.default',
-                  textAlign: 'left',
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', md: '260px 1fr' },
+                  gap: { xs: 0.75, md: 2.5 },
+                  alignItems: 'center',
                 }}
               >
-                <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
-                  <Chip label={program.duration} size="small" color="secondary" />
-                  <Chip label={program.level} size="small" variant="outlined" />
-                </Stack>
                 <Typography
-                  variant="h5"
                   component="h3"
-                  sx={{ color: 'text.primary', mb: 2, fontWeight: 600 }}
+                  sx={{
+                    fontFamily: contenidoTokens.fonts.display,
+                    fontWeight: 400,
+                    fontSize: { xs: '1.1875rem', md: '1.625rem' },
+                    color: brandColors.secondary,
+                    textTransform: 'uppercase',
+                    lineHeight: 1.08,
+                  }}
                 >
                   {program.title}
                 </Typography>
-                <Typography
-                  variant="body1"
+
+                <Box
                   sx={{
-                    color: 'text.secondary',
-                    lineHeight: 1.7,
+                    bgcolor: contenidoColors.azulNoche,
+                    border: `2px solid ${brandColors.primary}`,
+                    borderRadius: `${contenidoTokens.radii.paso}px`,
+                    px: { xs: 1.75, md: 2.5 },
+                    py: { xs: 1.5, md: 2 },
                   }}
                 >
-                  {program.description}
-                </Typography>
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    alignItems="center"
+                    flexWrap="wrap"
+                    useFlexGap
+                    sx={{ mb: 1 }}
+                  >
+                    <Pildora texto={program.level} variante="azul" />
+                    <Pildora texto={program.duration} variante="gris" />
+                  </Stack>
+                  <Etiqueta
+                    texto={programs.rowLabel}
+                    oscuro
+                    tamano="chica"
+                    sx={{ mb: 0.5 }}
+                  />
+                  <Typography
+                    sx={{
+                      color: contenidoTokens.derived.superficieClara,
+                      fontSize: { xs: '0.9375rem', md: '1rem' },
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    {program.description}
+                  </Typography>
+                </Box>
               </Box>
-            </Grid>
-          ))}
-        </Grid>
-      </Section>
-    </>
+            ))}
+          </Stack>
+        </Container>
+      </Box>
+
+      {/* 4. CIERRE (sección azul completa) */}
+      <Box
+        component="section"
+        sx={{
+          bgcolor: brandColors.primary,
+          color: contenidoTokens.derived.superficieClara,
+          py: { xs: 4, md: 8.5 },
+          borderBottom: `1px solid ${alpha(brandColors.white, 0.16)}`,
+        }}
+      >
+        <Container maxWidth="lg">
+          <Titular
+            texto={closing.titleText}
+            acento={closing.titleAccent}
+            variante="oscuro"
+          />
+          <Typography
+            sx={{
+              color: contenidoTokens.derived.superficieClara,
+              fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+              lineHeight: 1.5,
+              maxWidth: 560,
+              mt: 1.5,
+            }}
+          >
+            {closing.description}
+          </Typography>
+
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={{ xs: 1.5, sm: 2.75 }}
+            alignItems={{ xs: 'stretch', sm: 'center' }}
+            sx={{ mt: { xs: 2.25, md: 3.5 } }}
+          >
+            <Button
+              component={NextLink}
+              href={closing.primaryCta.href}
+              sx={{
+                bgcolor: contenidoColors.tinta,
+                color: contenidoTokens.derived.superficieClara,
+                fontWeight: 800,
+                fontSize: { xs: '1rem', md: '1.0625rem' },
+                px: 3.25,
+                py: { xs: 1.4, md: 1.75 },
+                borderRadius: `${contenidoTokens.radii.boton}px`,
+                boxShadow: 'none',
+                textTransform: 'none',
+                justifyContent: 'center',
+                '&:hover': {
+                  bgcolor: contenidoColors.oscuro,
+                  boxShadow: 'none',
+                },
+                '&.Mui-focusVisible, &:focus-visible': {
+                  outline: '2px solid',
+                  outlineColor: brandColors.secondary,
+                  outlineOffset: 2,
+                },
+              }}
+            >
+              {closing.primaryCta.label}
+              <Box
+                component="span"
+                aria-hidden="true"
+                sx={{ color: brandColors.secondary, ml: 1, fontWeight: 800 }}
+              >
+                →
+              </Box>
+            </Button>
+
+            <MuiLink
+              component={NextLink}
+              href={closing.secondaryLink.href}
+              sx={{
+                fontWeight: 700,
+                fontSize: '1rem',
+                color: contenidoTokens.derived.superficieClara,
+                textDecoration: 'none',
+                '&:hover': {
+                  textDecoration: 'underline',
+                },
+              }}
+            >
+              {closing.secondaryLink.label}
+            </MuiLink>
+          </Stack>
+        </Container>
+      </Box>
+    </Box>
   );
 }

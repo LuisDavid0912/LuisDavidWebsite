@@ -1,42 +1,35 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import NextLink from 'next/link';
 import {
-  Container,
-  Typography,
   Box,
-  Chip,
-  Stack,
+  Button,
+  Container,
   Dialog,
-  DialogTitle,
   DialogContent,
+  DialogTitle,
+  Fade,
+  Grid,
   IconButton,
-  useTheme,
+  Stack,
+  Typography,
   useMediaQuery,
 } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
-import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
+import { alpha, darken, useTheme } from '@mui/material/styles';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import CloseIcon from '@mui/icons-material/Close';
-import { alpha } from '@mui/material/styles';
-import PrimaryButton from '@/components/PrimaryButton';
-import SecondaryButton from '@/components/SecondaryButton';
-import LeadCaptureForm from '@/components/forms/LeadCaptureForm';
+import { LeadCaptureForm, ResourceCard } from '@/components';
+import {
+  BloqueOscuro,
+  Etiqueta,
+  FondoCuadricula,
+  Pildora,
+  TarjetaContenido,
+  Titular,
+} from '@/components/contenido';
 import { siteContent } from '@/content/site';
-import { brandColors } from '@/theme/tokens';
-
-/* ── Helper: icon by resource type ── */
-function ResourceTypeIcon({ type }: { type: string }) {
-  switch (type) {
-    case 'video':
-      return <OndemandVideoIcon sx={{ fontSize: { xs: 48, md: 64 }, color: 'primary.main' }} />;
-    case 'pdf':
-    default:
-      return <PictureAsPdfIcon sx={{ fontSize: { xs: 48, md: 64 }, color: 'primary.main' }} />;
-  }
-}
+import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
 
 interface ResourceDetailContentProps {
   slug: string;
@@ -48,208 +41,403 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   // Guard: should never happen since generateStaticParams constrains slugs
   if (!resource) return null;
 
-  return (
-    <>
-      {/* Back link */}
-      <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 } }}>
-        <SecondaryButton
-          component={Link}
-          href="/resources/"
-          startIcon={<ArrowBackIcon />}
-          sx={{
-            textTransform: 'none',
-            fontWeight: 600,
-            fontSize: { xs: '0.875rem', md: '1rem' },
-          }}
-        >
-          {resources.backLabel}
-        </SecondaryButton>
-      </Container>
+  const secondaryTextColor = isDark
+    ? contenidoTokens.derived.textoSecundarioOscuro
+    : contenidoColors.grisTexto;
+  const dividerColor = isDark
+    ? contenidoTokens.derived.bordeOscuroSutil
+    : contenidoColors.borde;
+  const accentColor = isDark ? brandColors.secondary : brandColors.primary;
+  const formatLabel =
+    resource.type === 'video'
+      ? resources.detail.formatVideoLabel
+      : resources.detail.formatPdfLabel;
+  const otherResources = resources.items.filter((item) => item.slug !== resource.slug);
 
-      {/* Hero section */}
-      <Box
+  return (
+    <Box
+      sx={{
+        bgcolor: isDark ? contenidoColors.tinta : brandColors.white,
+        color: isDark ? brandColors.white : contenidoColors.tinta,
+      }}
+    >
+      {/* 1. HERO (con cuadrícula) */}
+      <FondoCuadricula
         component="section"
         sx={{
-          py: { xs: 6, md: 10 },
-          backgroundColor: alpha(brandColors.primary, 0.04),
+          pt: { xs: 2.5, sm: 4, md: 5 },
+          pb: { xs: 4, sm: 5.5, md: 8 },
+          overflowX: 'clip',
         }}
       >
         <Container maxWidth="lg">
-          <Stack
-            direction={{ xs: 'column', md: 'row' }}
-            spacing={{ xs: 4, md: 6 }}
-            alignItems={{ md: 'center' }}
-          >
-            {/* Icon bubble */}
-            <Box
-              sx={{
-                width: { xs: 100, md: 140 },
-                height: { xs: 100, md: 140 },
-                minWidth: { xs: 100, md: 140 },
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                backgroundColor: alpha(brandColors.secondary, 0.15),
-                mx: { xs: 'auto', md: 0 },
-              }}
-            >
-              <ResourceTypeIcon type={resource.type} />
-            </Box>
-
-            {/* Title + Tags + short description */}
-            <Box sx={{ flex: 1 }}>
-              <Typography
-                variant="h2"
-                component="h1"
-                sx={{
-                  fontSize: { xs: '1.75rem', sm: '2rem', md: '2.5rem' },
-                  fontWeight: 800,
-                  color: 'text.primary',
-                  mb: 1.5,
-                  textAlign: { xs: 'center', md: 'left' },
-                }}
-              >
-                {resource.title}
-              </Typography>
-
+          <Fade in timeout={250}>
+            <Box sx={{ maxWidth: 920 }} data-testid="resource-detail-hero">
               <Box
+                component={NextLink}
+                href="/resources/"
                 sx={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 1,
-                  mb: 2,
-                  justifyContent: { xs: 'center', md: 'flex-start' },
+                  display: 'inline-block',
+                  fontFamily: contenidoTokens.fonts.mono,
+                  fontSize: '0.8125rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.08em',
+                  color: accentColor,
+                  textDecoration: 'none',
+                  mb: { xs: 2, md: 2.5 },
+                  '&:hover': {
+                    textDecoration: 'underline',
+                  },
+                  '&:focus-visible': {
+                    outline: `2px solid ${accentColor}`,
+                    outlineOffset: 3,
+                    borderRadius: '4px',
+                  },
                 }}
               >
-                {resource.tags.map((tag) => (
-                  <Chip key={tag} label={tag} size="small" />
-                ))}
+                {resources.backLabel}
               </Box>
 
-              <Typography
-                variant="body1"
+              <Box>
+                <Etiqueta texto={`${resources.detail.eyebrowPrefix} · ${formatLabel}`} />
+              </Box>
+
+              <Titular
+                texto={resource.title}
+                nivel="hero"
+                component="h1"
                 sx={{
-                  color: 'text.secondary',
-                  fontSize: { xs: '1rem', md: '1.125rem' },
-                  lineHeight: 1.6,
-                  maxWidth: 720,
-                  textAlign: { xs: 'center', md: 'justify' },
+                  mt: { xs: 1.5, md: 2 },
+                  maxWidth: 900,
+                  fontSize: 'clamp(2.25rem, 5.4vw, 4.75rem)',
+                }}
+              />
+
+              <Typography
+                sx={{
+                  fontSize: { xs: '0.96875rem', md: '1.25rem' },
+                  lineHeight: { xs: 1.48, md: 1.5 },
+                  color: secondaryTextColor,
+                  mt: { xs: 1.5, md: 2.25 },
+                  maxWidth: 660,
                 }}
               >
                 {resource.description}
               </Typography>
+
+              <Stack
+                direction="row"
+                flexWrap="wrap"
+                useFlexGap
+                spacing={1}
+                sx={{ mt: 2 }}
+              >
+                {resource.tags.map((tag) => (
+                  <Pildora key={tag} texto={tag} variante="gris" />
+                ))}
+              </Stack>
+
+              <Box sx={{ mt: { xs: 2.25, md: 3.25 } }}>
+                <Button
+                  type="button"
+                  onClick={() => setDialogOpen(true)}
+                  data-testid="resource-download-cta"
+                  aria-label={`Descargar ${resource.title}`}
+                  sx={{
+                    bgcolor: brandColors.primary,
+                    color: contenidoTokens.derived.superficieClara,
+                    fontWeight: 800,
+                    fontSize: { xs: '1rem', md: '1.0625rem' },
+                    px: 3.25,
+                    py: { xs: 1.4, md: 1.75 },
+                    borderRadius: `${contenidoTokens.radii.boton}px`,
+                    width: { xs: '100%', sm: 'auto' },
+                    boxShadow: 'none',
+                    textTransform: 'none',
+                    justifyContent: 'center',
+                    '&:hover': {
+                      bgcolor: darken(brandColors.primary, 0.15),
+                      boxShadow: 'none',
+                    },
+                    '&:focus-visible': {
+                      outline: `2px solid ${accentColor}`,
+                      outlineOffset: 2,
+                    },
+                  }}
+                >
+                  {resources.form.buttonLabel}
+                  <Box
+                    component="span"
+                    aria-hidden="true"
+                    sx={{ color: brandColors.secondary, ml: 1, fontWeight: 800 }}
+                  >
+                    →
+                  </Box>
+                </Button>
+              </Box>
             </Box>
-          </Stack>
+          </Fade>
+        </Container>
+      </FondoCuadricula>
+
+      {/* 2. CONTENIDO Y ACCESO */}
+      <Box component="section" sx={{ py: { xs: 4, md: 8.5 } }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={{ xs: 3, md: 4 }} alignItems="flex-start">
+            <Grid item xs={12} md={7}>
+              <Etiqueta texto={resources.detail.aboutEyebrow} />
+              <Titular
+                texto={resources.detail.aboutTitleText}
+                acento={resources.detail.aboutTitleAccent}
+                sx={{ mt: { xs: 1.5, md: 1.75 } }}
+              />
+
+              <Typography
+                sx={{
+                  fontSize: { xs: '0.96875rem', md: '1.0625rem' },
+                  lineHeight: 1.7,
+                  color: secondaryTextColor,
+                  mt: 2,
+                  maxWidth: 640,
+                  textAlign: 'left',
+                }}
+              >
+                {resource.longDescription}
+              </Typography>
+
+              <TarjetaContenido
+                sx={{
+                  mt: { xs: 3, md: 4 },
+                  p: { xs: 2.25, md: 3.25 },
+                }}
+              >
+                <Etiqueta texto={resources.detail.includesEyebrow} tamano="chica" />
+                <Typography
+                  component="h3"
+                  sx={{
+                    mt: 1,
+                    mb: 2,
+                    fontSize: { xs: '1.125rem', md: '1.3rem' },
+                    fontWeight: 800,
+                    color: isDark ? brandColors.white : contenidoColors.tinta,
+                  }}
+                >
+                  {resources.detail.includesTitle}
+                </Typography>
+
+                <Stack spacing={1.5}>
+                  {resource.highlights.map((highlight) => (
+                    <Stack
+                      key={highlight}
+                      direction="row"
+                      spacing={1.5}
+                      alignItems="flex-start"
+                    >
+                      <CheckCircleOutlineIcon
+                        aria-hidden="true"
+                        sx={{
+                          color: accentColor,
+                          fontSize: '1.25rem',
+                          mt: 0.2,
+                          flexShrink: 0,
+                        }}
+                      />
+                      <Typography
+                        sx={{
+                          fontSize: { xs: '0.9375rem', md: '1rem' },
+                          lineHeight: 1.55,
+                          color: isDark ? brandColors.white : contenidoColors.tinta,
+                        }}
+                      >
+                        {highlight}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </TarjetaContenido>
+            </Grid>
+
+            <Grid item xs={12} md={5}>
+              <BloqueOscuro
+                etiqueta={resources.detail.accessCardEyebrow}
+                sx={{
+                  p: { xs: 2.5, md: 3.5 },
+                  position: { md: 'sticky' },
+                  top: { md: 96 },
+                }}
+              >
+                <Typography
+                  component="h3"
+                  sx={{
+                    mt: 1.25,
+                    fontSize: { xs: '1.25rem', md: '1.5rem' },
+                    fontWeight: 800,
+                    lineHeight: 1.2,
+                    color: contenidoTokens.derived.superficieClara,
+                  }}
+                >
+                  {resources.detail.accessCardTitle}
+                </Typography>
+
+                <Typography
+                  sx={{
+                    mt: 1.25,
+                    fontSize: '0.9375rem',
+                    lineHeight: 1.55,
+                    color: contenidoTokens.derived.textoSecundarioOscuro,
+                  }}
+                >
+                  {resource.ctaText}
+                </Typography>
+
+                <Box sx={{ mt: 2 }}>
+                  <Pildora texto={formatLabel} variante="azul" />
+                </Box>
+
+                <Button
+                  type="button"
+                  variant="outlined"
+                  fullWidth
+                  onClick={() => setDialogOpen(true)}
+                  aria-label={`Abrir formulario para descargar ${resource.title}`}
+                  sx={{
+                    mt: 2.5,
+                    py: 1.35,
+                    borderRadius: `${contenidoTokens.radii.boton}px`,
+                    borderColor: brandColors.secondary,
+                    color: brandColors.secondary,
+                    fontWeight: 800,
+                    fontSize: '0.96875rem',
+                    textTransform: 'none',
+                    '&:hover': {
+                      borderColor: brandColors.secondary,
+                      bgcolor: alpha(brandColors.secondary, 0.12),
+                    },
+                    '&:focus-visible': {
+                      outline: `2px solid ${brandColors.secondary}`,
+                      outlineOffset: 2,
+                    },
+                  }}
+                >
+                  {resources.form.buttonLabel}
+                </Button>
+              </BloqueOscuro>
+            </Grid>
+          </Grid>
         </Container>
       </Box>
 
-      {/* Detail content */}
-      <Box component="section" sx={{ py: { xs: 6, md: 10 } }}>
-        <Container maxWidth="md">
-          {/* Long description */}
+      {/* 3. MÁS RECURSOS */}
+      {otherResources.length > 0 ? (
+        <Box
+          component="section"
+          sx={{
+            py: { xs: 4, md: 7.5 },
+            borderTop: `1px solid ${dividerColor}`,
+          }}
+        >
+          <Container maxWidth="lg">
+            <Etiqueta texto={resources.detail.moreEyebrow} />
+            <Titular
+              texto={resources.detail.moreTitleText}
+              acento={resources.detail.moreTitleAccent}
+              sx={{ mt: { xs: 1.5, md: 1.75 } }}
+            />
+
+            <Grid
+              container
+              spacing={{ xs: 2, md: 2.5 }}
+              sx={{ mt: { xs: 2, md: 3 } }}
+            >
+              {otherResources.map((item) => (
+                <Grid item xs={12} sm={6} key={item.slug}>
+                  <ResourceCard
+                    slug={item.slug}
+                    title={item.title}
+                    description={item.description}
+                    type={item.type}
+                    tags={item.tags}
+                  />
+                </Grid>
+              ))}
+            </Grid>
+          </Container>
+        </Box>
+      ) : null}
+
+      {/* 4. CIERRE (sección azul completa) */}
+      <Box
+        component="section"
+        sx={{
+          bgcolor: brandColors.primary,
+          color: contenidoTokens.derived.superficieClara,
+          py: { xs: 4, md: 8.5 },
+          borderBottom: `1px solid ${alpha(brandColors.white, 0.16)}`,
+        }}
+      >
+        <Container maxWidth="lg">
+          <Titular
+            texto={resources.detail.closing.titleText}
+            acento={resources.detail.closing.titleAccent}
+            variante="oscuro"
+          />
           <Typography
-            variant="body1"
             sx={{
-              color: 'text.primary',
-              fontSize: { xs: '1rem', md: '1.125rem' },
-              lineHeight: 1.8,
-              mb: { xs: 4, md: 5 },
-              textAlign: 'justify',
+              color: contenidoTokens.derived.superficieClara,
+              fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+              lineHeight: 1.5,
+              maxWidth: 560,
+              mt: 1.5,
             }}
           >
-            {resource.longDescription}
+            {resources.detail.closing.description}
           </Typography>
 
-          {/* Highlights */}
-          <Box
+          <Button
+            component={NextLink}
+            href={resources.detail.closing.href}
             sx={{
-              backgroundColor: alpha(brandColors.primary, 0.04),
-              borderRadius: 3,
-              p: { xs: 3, md: 4 },
-              mb: { xs: 4, md: 5 },
+              bgcolor: contenidoColors.tinta,
+              color: contenidoTokens.derived.superficieClara,
+              fontWeight: 800,
+              fontSize: { xs: '1rem', md: '1.0625rem' },
+              px: 3.25,
+              py: { xs: 1.4, md: 1.75 },
+              borderRadius: `${contenidoTokens.radii.boton}px`,
+              mt: { xs: 2.25, md: 3.5 },
+              width: { xs: '100%', sm: 'auto' },
+              boxShadow: 'none',
+              textTransform: 'none',
+              '&:hover': {
+                bgcolor: contenidoColors.oscuro,
+                boxShadow: 'none',
+              },
+              '&.Mui-focusVisible, &:focus-visible': {
+                outline: '2px solid',
+                outlineColor: brandColors.secondary,
+                outlineOffset: 2,
+              },
             }}
           >
-            <Typography
-              variant="h5"
-              component="h2"
-              sx={{
-                fontWeight: 700,
-                mb: 2.5,
-                fontSize: { xs: '1.15rem', md: '1.35rem' },
-                color: 'text.primary',
-              }}
+            {resources.detail.closing.ctaLabel}
+            <Box
+              component="span"
+              aria-hidden="true"
+              sx={{ color: brandColors.secondary, ml: 1, fontWeight: 800 }}
             >
-              ¿Qué incluye?
-            </Typography>
-            <Stack spacing={1.5}>
-              {resource.highlights.map((highlight) => (
-                <Stack key={highlight} direction="row" spacing={1.5} alignItems="flex-start">
-                  <CheckCircleOutlineIcon
-                    sx={{
-                      color: 'primary.main',
-                      fontSize: { xs: 20, md: 22 },
-                      mt: 0.2,
-                      flexShrink: 0,
-                    }}
-                  />
-                  <Typography
-                    variant="body1"
-                    sx={{
-                      color: 'text.secondary',
-                      fontSize: { xs: '0.95rem', md: '1.05rem' },
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {highlight}
-                  </Typography>
-                </Stack>
-              ))}
-            </Stack>
-          </Box>
-
-          {/* CTA section */}
-          <Box
-            sx={{
-              textAlign: 'center',
-              py: { xs: 3, md: 4 },
-            }}
-          >
-            <Typography
-              variant="body1"
-              sx={{
-                color: 'text.secondary',
-                fontSize: { xs: '1rem', md: '1.1rem' },
-                lineHeight: 1.6,
-                mb: 3,
-                maxWidth: 600,
-                mx: 'auto',
-              }}
-            >
-              {resource.ctaText}
-            </Typography>
-            <PrimaryButton
-              size="large"
-              onClick={() => setDialogOpen(true)}
-              aria-label={`Descargar ${resource.title}`}
-              sx={{
-                px: { xs: 4, md: 5 },
-                py: { xs: 1.5, md: 1.75 },
-                fontSize: { xs: '1rem', md: '1.1rem' },
-              }}
-            >
-              {resources.form.buttonLabel}
-            </PrimaryButton>
-          </Box>
+              →
+            </Box>
+          </Button>
         </Container>
       </Box>
 
-      {/* Lead gate dialog — reuses existing LeadCaptureForm */}
+      {/* MODAL DE DESCARGA */}
       <Dialog
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
@@ -260,16 +448,20 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
         slotProps={{
           backdrop: {
             sx: {
-              backgroundColor: alpha(brandColors.black, 0.6),
-              backdropFilter: 'blur(4px)',
+              backgroundColor: alpha(contenidoColors.tinta, 0.72),
             },
           },
         }}
         PaperProps={{
           sx: {
-            borderRadius: fullScreen ? 0 : 3,
-            boxShadow: `0 24px 48px ${alpha(brandColors.black, 0.25)}`,
-            backgroundColor: 'background.default',
+            borderRadius: fullScreen ? 0 : `${contenidoTokens.radii.tarjeta}px`,
+            boxShadow: 'none',
+            backgroundImage: 'none',
+            border: fullScreen ? 'none' : `1px solid ${dividerColor}`,
+            bgcolor: isDark
+              ? contenidoColors.oscuro
+              : contenidoTokens.derived.superficieClara,
+            color: isDark ? brandColors.white : contenidoColors.tinta,
             maxHeight: fullScreen ? '100%' : '90vh',
           },
         }}
@@ -282,18 +474,20 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
             justifyContent: 'space-between',
             gap: 2,
             px: { xs: 2.5, sm: 3 },
-            pt: { xs: 2, sm: 2.5 },
+            pt: { xs: 2.25, sm: 2.75 },
             pb: 0,
           }}
         >
           <Box sx={{ minWidth: 0 }}>
+            <Etiqueta texto={resources.detail.eyebrowPrefix} tamano="chica" />
             <Typography
-              variant="h6"
               component="span"
               sx={{
-                fontWeight: 700,
+                fontWeight: 800,
                 display: 'block',
-                fontSize: { xs: '1.1rem', sm: '1.25rem' },
+                mt: 0.75,
+                fontSize: { xs: '1.15rem', sm: '1.3rem' },
+                color: isDark ? brandColors.white : contenidoColors.tinta,
               }}
             >
               {resources.form.dialogTitle}
@@ -301,9 +495,9 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
             <Typography
               variant="body2"
               sx={{
-                color: 'primary.main',
+                color: accentColor,
                 mt: 0.5,
-                fontWeight: 500,
+                fontWeight: 600,
               }}
             >
               {resource.title}
@@ -311,9 +505,12 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
           </Box>
           <IconButton
             onClick={() => setDialogOpen(false)}
-            aria-label="Cerrar"
+            aria-label={resources.detail.closeLabel}
             edge="end"
-            sx={{ mt: -0.5 }}
+            sx={{
+              mt: -0.5,
+              color: isDark ? brandColors.white : contenidoColors.tinta,
+            }}
           >
             <CloseIcon />
           </IconButton>
@@ -328,7 +525,11 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
         >
           <Typography
             variant="body2"
-            sx={{ color: 'text.secondary', mb: 3 }}
+            sx={{
+              color: secondaryTextColor,
+              mb: 3,
+              lineHeight: 1.55,
+            }}
           >
             {resources.form.dialogDescription}
           </Typography>
@@ -341,6 +542,6 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
           />
         </DialogContent>
       </Dialog>
-    </>
+    </Box>
   );
 }

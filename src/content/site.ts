@@ -227,6 +227,133 @@ export const siteContent = {
   // ABOUT PAGE SECTIONS
   // =============================================
 
+  about: {
+    hero: {
+      eyebrow: 'Sobre mí · Oaxaca → Yucatán',
+      titleBefore: 'Ingeniero de datos, para negocios',
+      titleHighlight: 'reales',
+      description:
+        'Soy Luis David. Nací en Oaxaca y a los 18 me fui a Yucatán a estudiar Ingeniería en Datos. Hoy uso lo que sé de programación, datos e IA para ayudar a dueños de negocios de toda la vida a recuperar su tiempo, sin tecnicismos.',
+      pills: ['Oaxaca → Yucatán', 'Ingeniero en Datos', 'IA sin tecnicismos'],
+      primaryCta: {
+        label: 'Haz el diagnóstico gratis',
+        href: '/diagnostico/',
+      },
+      secondaryLink: {
+        label: 'Ver la guía',
+        href: '/guia/',
+      },
+      photo: '/images/photos/web/guia-luis-david.jpg',
+      photoAlt: 'Luis David',
+    },
+
+    story: {
+      eyebrow: 'Mi historia',
+      titleText: 'De programar sistemas a',
+      titleAccent: 'ayudar negocios',
+      paragraphs: [
+        'Crecí viendo de cerca cómo funciona un negocio tradicional: abrir temprano, contestar los mismos mensajes todo el día, anotar pedidos a mano y quedarse sin tiempo para lo que de verdad hace crecer las ventas.',
+        'Cuando estudié Ingeniería en Datos aprendí a armar sistemas que organizan información y automatizan tareas repetitivas. Me di cuenta de que casi toda la gente que explica IA habla con palabras de programador y deja fuera a quienes más tiempo necesitan recuperar.',
+      ],
+      darkBlockLabel: 'Por qué hago esto',
+      darkBlockText:
+        'La tecnología por sí sola no sirve de nada si nadie la entiende. Mi trabajo es traducir la IA y la automatización a pasos sencillos que puedas usar hoy en tu negocio, aunque no sepas programar.',
+    },
+
+    approach: {
+      eyebrow: 'Mi enfoque',
+      titleText: 'Tecnología práctica,',
+      titleAccent: 'sin rodeos',
+      comparison: {
+        manual: {
+          etiqueta: '× Lo que no hago',
+          texto:
+            'Venderte herramientas complicadas, palabras en inglés ni promesas mágicas de resultados de la noche a la mañana.',
+        },
+        conIA: {
+          etiqueta: '✓ Lo que sí hago',
+          texto:
+            'Encontrar qué tareas te quitan más horas hoy y armar sistemas sencillos que puedas entender y controlar tú mismo.',
+        },
+      },
+      principles: [
+        {
+          id: 'orden',
+          number: '01',
+          title: 'Primero el orden',
+          description:
+            'Antes de meter IA, vemos dónde se te va el tiempo y qué conviene automatizar primero.',
+        },
+        {
+          id: 'espanol',
+          number: '02',
+          title: 'Español sencillo',
+          description:
+            'Cada paso, guía o sistema va explicado claro, con ejemplos de negocios reales y sin jerga técnica.',
+        },
+        {
+          id: 'casa',
+          number: '03',
+          title: 'Probado en casa',
+          description:
+            'Todo lo que enseño lo uso primero en mi propio negocio todos los días: mensajes, contenido y seguimiento.',
+        },
+      ],
+    },
+
+    areas: {
+      eyebrow: 'Lo que hago',
+      titleText: 'Tres áreas donde aplico',
+      titleAccent: 'IA y datos',
+      description:
+        'Todo apunta al mismo objetivo: que tu negocio trabaje con más orden y menos horas pegado al celular.',
+      rowLabel: 'Cómo ayuda',
+      items: [
+        {
+          id: 'mensajes',
+          title: 'Mensajes y atención',
+          description:
+            'WhatsApp e Instagram contestan precios, horarios y dudas repetidas al instante, y te avisan cuando alguien quiere cerrar.',
+        },
+        {
+          id: 'contenido',
+          title: 'Contenido con IA',
+          description:
+            'Tu propio asistente entrenado con la voz de tu negocio para sacar tus posts y carruseles de la semana en minutos.',
+        },
+        {
+          id: 'datos',
+          title: 'Datos y seguimiento',
+          description:
+            'Dejar la libreta atrás: ver tus clientes, pedidos y números clave en un solo lugar para decidir con claridad.',
+        },
+      ],
+    },
+
+    commitment: {
+      eyebrow: 'Mi compromiso',
+      quote:
+        'No te voy a prometer ventas automáticas ni seguidores de la noche a la mañana. Te ayudo a recuperar horas cada semana con herramientas reales que ya funcionan hoy, explicadas paso a paso.',
+      signature: 'Luis David',
+      role: 'Ingeniero en Datos · IA para negocios',
+    },
+
+    closing: {
+      titleText: '¿Quieres saber por dónde',
+      titleAccent: 'empezar?',
+      description:
+        'Haz el diagnóstico gratis en 2 minutos o escríbeme directamente si tienes un proyecto en mente.',
+      primaryCta: {
+        label: 'Haz el diagnóstico gratis',
+        href: '/diagnostico/',
+      },
+      secondaryLink: {
+        label: 'Escríbeme',
+        href: '/contact/',
+      },
+    },
+  },
+
   aboutHero: {
     subtitle: 'Ingeniería de datos aplicada a negocios',
     title: 'Sobre mí',
@@ -459,8 +586,12 @@ export const siteContent = {
   talento: {
     hero: {
       subtitle: 'Para Estudiantes',
+      eyebrow: 'Aprende IA · Sin teoría de relleno',
       title: 'Acelera tu carrera en Datos e Inteligencia Artificial',
+      titleBefore: 'Aprende IA y datos',
+      titleHighlight: 'en la práctica',
       description: 'Programas de formación, mentoría y recursos diseñados exclusivamente para estudiantes y profesionales que buscan destacar en el ecosistema tecnológico actual.',
+      lead: 'Guías, rutas y comunidad para estudiantes y curiosos que quieren construir proyectos reales con inteligencia artificial y datos, explicados en español sencillo.',
       ctaPrimary: {
         label: 'Ver programas',
         href: '#programas',
@@ -471,24 +602,39 @@ export const siteContent = {
       },
     },
     benefits: {
+      eyebrow: 'Cómo se aprende',
       title: '¿Por qué capacitarte conmigo?',
+      titleText: 'Menos teoría,',
+      titleAccent: 'más sistemas reales',
+      darkBlockLabel: 'Para quién es',
+      darkBlockText:
+        'Para estudiantes, profesionistas curiosos y futuros emprendedores que quieren entender cómo funcionan los datos y la IA en el mundo real, no solo ver videos de teoría.',
       items: [
         {
+          number: '01',
           title: 'Aprendizaje Práctico',
           description: 'No más teoría sin aplicación. Construirás proyectos reales que enriquecerán tu portafolio desde el primer día.',
         },
         {
+          number: '02',
           title: 'Mentoría Directa',
           description: 'Recibe feedback sobre tu código y decisiones para evitar los errores más comunes de la industria.',
         },
         {
-          title: 'Hardware de Oportunidades',
+          number: '03',
+          title: 'Comunidad activa',
           description: 'Conéctate con otros estudiantes y profesionales apasionados. Comparte dudas y colabora en grupo.',
         },
       ],
     },
     programs: {
+      eyebrow: 'Rutas de aprendizaje',
       title: 'Rutas de Aprendizaje',
+      titleText: 'Por dónde empezar a',
+      titleAccent: 'aprender',
+      subtitle:
+        'Estoy armando rutas paso a paso. Mientras salen, puedes entrar a la comunidad gratuita.',
+      rowLabel: 'Qué aprenderás',
       items: [
         {
           title: 'Fundamentos de Inteligencia Artificial',
@@ -504,6 +650,20 @@ export const siteContent = {
         },
       ],
     },
+    closing: {
+      titleText: '¿Tienes un negocio y quieres',
+      titleAccent: 'empezar hoy?',
+      description:
+        'Haz el diagnóstico gratis en 2 minutos o revisa la guía paso a paso para tus redes.',
+      primaryCta: {
+        label: 'Haz el diagnóstico gratis',
+        href: '/diagnostico/',
+      },
+      secondaryLink: {
+        label: 'Ver la guía',
+        href: '/guia/',
+      },
+    },
   },
 
   // =============================================
@@ -512,7 +672,10 @@ export const siteContent = {
 
   resources: {
     subtitle: 'Recursos',
+    eyebrow: 'Recursos gratis',
     title: 'Aprende con Materiales Gratuitos',
+    titleBefore: 'Guías y plantillas',
+    titleHighlight: 'gratuitas',
     headline: {
       before: 'Guías, plantillas y herramientas ',
       em: 'gratuitas',
@@ -520,6 +683,11 @@ export const siteContent = {
     },
     lead: 'Material práctico para empezar a implementar IA y automatización en tu negocio sin costo — el mismo que uso en mis consultorías.',
     description: 'Guías, plantillas y recursos prácticos sobre Data Engineering, Automatización e IA. Solo necesitas tu nombre y correo para descargarlos.',
+    catalogEyebrow: 'Descargas',
+    catalogTitleText: 'Material práctico para tu',
+    catalogTitleAccent: 'negocio',
+    newsletterTitleText: 'Ideas de IA, en tu',
+    newsletterTitleAccent: 'correo',
     emptyMessage: 'Próximamente habrá recursos disponibles. ¡Vuelve pronto!',
     form: {
       viewButtonLabel: 'Ver recurso',
@@ -530,6 +698,30 @@ export const siteContent = {
       downloadButtonLabel: 'Descargar ahora',
     },
     backLabel: '← Volver a Recursos',
+    detail: {
+      eyebrowPrefix: 'Recurso gratis',
+      aboutEyebrow: 'De qué trata',
+      aboutTitleText: 'Qué vas a',
+      aboutTitleAccent: 'encontrar',
+      includesEyebrow: 'Incluye',
+      includesTitle: 'Lo que trae esta descarga',
+      accessCardEyebrow: 'Acceso gratuito',
+      accessCardTitle: 'Descárgalo sin costo',
+      formatPdfLabel: 'PDF · gratis',
+      formatVideoLabel: 'Video · gratis',
+      closeLabel: 'Cerrar',
+      moreEyebrow: 'Más recursos',
+      moreTitleText: 'Sigue con estos',
+      moreTitleAccent: 'materiales',
+      closing: {
+        titleText: '¿Quieres saber qué automatizar',
+        titleAccent: 'primero?',
+        description:
+          'Haz el diagnóstico gratis: son 6 preguntas y en 2 minutos te dice por dónde empezar en tu negocio.',
+        ctaLabel: 'Haz el diagnóstico gratis',
+        href: '/diagnostico/',
+      },
+    },
     items: [
       {
         slug: 'guia-data-engineering',
@@ -587,15 +779,40 @@ export const siteContent = {
 
   contact: {
     title: 'Contacto',
+    eyebrow: 'Contacto · Respuesta en menos de 24 h',
     subtitle: '¿Tienes un proyecto en mente?',
     description: 'Estoy disponible para proyectos freelance, consultoría o colaboraciones. ¡Hablemos sobre cómo puedo ayudarte!',
     email: 'yosoy@luisdavidmag.com',
     ctaLabel: 'Enviar email',
+    directEmailLabel: '¿Prefieres correo directo?',
+    formEyebrow: 'Escríbeme',
+    formTitleText: 'Cuéntame de tu',
+    formTitleAccent: 'negocio',
+    formDescription: 'Déjame tus datos y en qué te gustaría ahorrar tiempo o automatizar.',
+    qualificationLabel: 'Escríbeme si...',
+    qualificationPlainItems: [
+      'Quieres que tu WhatsApp o Instagram respondan sin que estés pegado al celular',
+      'Necesitas sacar tus posts y contenido de la semana con un asistente de IA',
+      'Quieres dejar la libreta atrás y tener orden con tus clientes y pedidos',
+      'Buscas tener presencia en línea clara donde te encuentren y te contacten',
+      'Tienes tareas que repites todos los días y quieres automatizarlas paso a paso',
+    ],
 
     hero: {
       title: '¿Cómo puedo ayudarte?',
+      titleBefore: '¿Cómo te puedo',
+      titleHighlight: 'ayudar?',
       subtitle: 'Cuéntame sobre tu proyecto o idea. Respondo en menos de 24 horas con una propuesta clara y sin compromiso.',
+      lead: 'Cuéntame brevemente qué hace tu negocio o qué idea tienes en mente. Te respondo en menos de 24 horas, claro y sin compromiso.',
       ctaLabel: 'Ir al formulario',
+    },
+
+    closing: {
+      titleText: '¿Prefieres empezar en',
+      titleAccent: '2 minutos?',
+      description: 'Haz el diagnóstico gratis: son 6 preguntas y te dice qué automatizar primero.',
+      ctaLabel: 'Haz el diagnóstico gratis',
+      href: '/diagnostico/',
     },
 
     qualification: {

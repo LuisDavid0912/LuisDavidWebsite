@@ -12,9 +12,11 @@ import {
   Button,
 } from '@mui/material';
 import DownloadIcon from '@mui/icons-material/Download';
+import { useTheme } from '@mui/material/styles';
 import PrimaryButton from '@/components/PrimaryButton';
 import { siteContent } from '@/content/site';
 import { submitLead } from '@/services/leadCapture';
+import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
 
@@ -52,7 +54,46 @@ export default function LeadCaptureForm({
   successMessage,
   onSuccess,
 }: LeadCaptureFormProps) {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const { newsletter, resources, contact } = siteContent;
+
+  const inputBg = isDark
+    ? contenidoColors.oscuro
+    : contenidoTokens.derived.superficieClara;
+  const inputText = isDark ? brandColors.white : contenidoColors.tinta;
+  const inputBorder = isDark
+    ? contenidoTokens.derived.bordeOscuroSutil
+    : contenidoColors.borde;
+  const focusBorder = isDark ? brandColors.secondary : brandColors.primary;
+  const labelColor = isDark ? brandColors.white : contenidoColors.tinta;
+
+  const fieldSx = {
+    '& .MuiOutlinedInput-root': {
+      bgcolor: inputBg,
+      color: inputText,
+      borderRadius: '12px',
+      '& fieldset': {
+        borderColor: inputBorder,
+      },
+      '&:hover fieldset': {
+        borderColor: focusBorder,
+      },
+      '&.Mui-focused fieldset': {
+        borderColor: focusBorder,
+        borderWidth: 2,
+      },
+    },
+    '& input:-webkit-autofill, & input:-webkit-autofill:hover, & input:-webkit-autofill:focus, & textarea:-webkit-autofill':
+      {
+        WebkitBoxShadow: `0 0 0 100px ${inputBg} inset`,
+        boxShadow: `0 0 0 100px ${inputBg} inset`,
+        WebkitTextFillColor: inputText,
+        caretColor: inputText,
+        borderRadius: '12px',
+        transition: 'background-color 9999s ease-out 0s',
+      },
+  } as const;
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -198,6 +239,10 @@ export default function LeadCaptureForm({
     );
   }
 
+  const nameId = `lead-name${resourceSlug ? `-${resourceSlug}` : ''}${isContact ? '-contact' : ''}`;
+  const emailId = `lead-email${resourceSlug ? `-${resourceSlug}` : ''}${isContact ? '-contact' : ''}`;
+  const messageId = 'lead-message-contact';
+
   const ariaLabel = isContact
     ? 'Formulario de contacto'
     : isResource
@@ -261,74 +306,123 @@ export default function LeadCaptureForm({
         spacing={2}
         alignItems={isCompact ? { md: 'flex-start' } : undefined}
       >
-        <TextField
-          id={`lead-name${resourceSlug ? `-${resourceSlug}` : ''}${isContact ? '-contact' : ''}`}
-          name="name"
-          label={nameLabel}
-          placeholder={namePlaceholder}
-          value={name}
-          onChange={(e) => {
-            setName(e.target.value);
-            if (fieldErrors.name) {
-              setFieldErrors((prev) => ({ ...prev, name: undefined }));
-            }
-          }}
-          error={Boolean(fieldErrors.name)}
-          helperText={fieldErrors.name}
-          disabled={status === 'loading'}
-          fullWidth
-          size="medium"
-          inputProps={{
-            'aria-describedby': fieldErrors.name ? `lead-name-error${resourceSlug ? `-${resourceSlug}` : ''}` : undefined,
-            autoComplete: 'given-name',
-          }}
-          sx={{ flex: isCompact ? 1 : undefined }}
-        />
+        <Box sx={{ flex: isCompact ? 1 : undefined, width: '100%' }}>
+          <Typography
+            component="label"
+            htmlFor={nameId}
+            sx={{
+              display: 'block',
+              mb: 0.75,
+              fontSize: '0.875rem',
+              fontWeight: 600,
+              lineHeight: 1.3,
+              color: fieldErrors.name ? contenidoColors.rojoAlerta : labelColor,
+            }}
+          >
+            {nameLabel}
+          </Typography>
+          <TextField
+            id={nameId}
+            name="name"
+            hiddenLabel
+            placeholder={namePlaceholder}
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              if (fieldErrors.name) {
+                setFieldErrors((prev) => ({ ...prev, name: undefined }));
+              }
+            }}
+            error={Boolean(fieldErrors.name)}
+            helperText={fieldErrors.name}
+            disabled={status === 'loading'}
+            fullWidth
+            size="medium"
+            inputProps={{
+              'aria-describedby': fieldErrors.name ? `lead-name-error${resourceSlug ? `-${resourceSlug}` : ''}` : undefined,
+              autoComplete: 'given-name',
+            }}
+            sx={fieldSx}
+          />
+        </Box>
 
-        <TextField
-          id={`lead-email${resourceSlug ? `-${resourceSlug}` : ''}${isContact ? '-contact' : ''}`}
-          name="email"
-          type="email"
-          label={emailLabel}
-          placeholder={emailPlaceholder}
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (fieldErrors.email) {
-              setFieldErrors((prev) => ({ ...prev, email: undefined }));
-            }
-          }}
-          error={Boolean(fieldErrors.email)}
-          helperText={fieldErrors.email}
-          disabled={status === 'loading'}
-          fullWidth
-          size="medium"
-          inputProps={{
-            'aria-describedby': fieldErrors.email ? `lead-email-error${resourceSlug ? `-${resourceSlug}` : ''}` : undefined,
-            autoComplete: 'email',
-          }}
-          sx={{ flex: isCompact ? 1 : undefined }}
-        />
+        <Box sx={{ flex: isCompact ? 1 : undefined, width: '100%' }}>
+          <Typography
+            component="label"
+            htmlFor={emailId}
+            sx={{
+              display: 'block',
+              mb: 0.75,
+              fontSize: '0.875rem',
+              fontWeight: 600,
+              lineHeight: 1.3,
+              color: fieldErrors.email ? contenidoColors.rojoAlerta : labelColor,
+            }}
+          >
+            {emailLabel}
+          </Typography>
+          <TextField
+            id={emailId}
+            name="email"
+            type="email"
+            hiddenLabel
+            placeholder={emailPlaceholder}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) {
+                setFieldErrors((prev) => ({ ...prev, email: undefined }));
+              }
+            }}
+            error={Boolean(fieldErrors.email)}
+            helperText={fieldErrors.email}
+            disabled={status === 'loading'}
+            fullWidth
+            size="medium"
+            inputProps={{
+              'aria-describedby': fieldErrors.email ? `lead-email-error${resourceSlug ? `-${resourceSlug}` : ''}` : undefined,
+              autoComplete: 'email',
+            }}
+            sx={fieldSx}
+          />
+        </Box>
 
         {/* Message field for contact variant */}
         {isContact && (
-          <TextField
-            id="lead-message-contact"
-            name="message"
-            label={contact.form.messageLabel}
-            placeholder={contact.form.messagePlaceholder}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            disabled={status === 'loading'}
-            fullWidth
-            multiline
-            minRows={4}
-            maxRows={8}
-            size="medium"
-            inputProps={{
-              autoComplete: 'off',
-            }}
-          />
+          <Box sx={{ width: '100%' }}>
+            <Typography
+              component="label"
+              htmlFor={messageId}
+              sx={{
+                display: 'block',
+                mb: 0.75,
+                fontSize: '0.875rem',
+                fontWeight: 600,
+                lineHeight: 1.3,
+                color: labelColor,
+              }}
+            >
+              {contact.form.messageLabel}
+            </Typography>
+            <TextField
+              id={messageId}
+              name="message"
+              hiddenLabel
+              placeholder={contact.form.messagePlaceholder}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              disabled={status === 'loading'}
+              fullWidth
+              multiline
+              minRows={4}
+              maxRows={8}
+              size="medium"
+              inputProps={{
+                autoComplete: 'off',
+              }}
+              sx={fieldSx}
+            />
+          </Box>
         )}
 
         <PrimaryButton
@@ -336,6 +430,7 @@ export default function LeadCaptureForm({
           disabled={status === 'loading'}
           fullWidth={!isCompact}
           sx={{
+            mt: isCompact ? { xs: 0.5, md: '25px' } : undefined,
             minWidth: isCompact ? { xs: '100%', md: 200 } : undefined,
             height: { md: isCompact ? 56 : undefined },
           }}

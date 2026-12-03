@@ -1,140 +1,113 @@
 'use client';
 
+import { Box, Container, Fade, Grid, Typography } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import { GuidePromoBanner, LeadCaptureForm, ResourceCard } from '@/components';
 import {
-  Box,
-  Container,
-  Grid,
-  Typography,
-  useTheme,
-} from '@mui/material';
-import { alpha } from '@mui/material/styles';
-import { ResourceCard, LeadCaptureForm, GuidePromoBanner } from '@/components';
+  Etiqueta,
+  FondoCuadricula,
+  Resaltado,
+  Titular,
+} from '@/components/contenido';
 import { siteContent } from '@/content/site';
-import { brandColors, alphaLevels } from '@/theme/tokens';
+import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
 
 export default function ResourcesPage() {
   const theme = useTheme();
-  const isLight = theme.palette.mode === 'light';
-
+  const isDark = theme.palette.mode === 'dark';
   const { resources, newsletter } = siteContent;
-
-  const accentColor = isLight ? brandColors.primary : brandColors.secondary;
-  const dividerColor = isLight
-    ? alpha(brandColors.black, alphaLevels.borderLight)
-    : alpha(brandColors.white, alphaLevels.borderDark);
-  const elevatedBg = isLight
-    ? alpha(brandColors.black, alphaLevels.paperLight)
-    : alpha(brandColors.white, alphaLevels.paperDark);
-  const mutedText = isLight
-    ? alpha(brandColors.black, alphaLevels.textMuted)
-    : alpha(brandColors.white, alphaLevels.textMuted);
+  const secondaryTextColor = isDark
+    ? contenidoTokens.derived.textoSecundarioOscuro
+    : contenidoColors.grisTexto;
+  const dividerColor = isDark
+    ? contenidoTokens.derived.bordeOscuroSutil
+    : contenidoColors.borde;
 
   return (
-    <>
-      {/* ============= HERO ============= */}
-      <Box
+    <Box
+      sx={{
+        bgcolor: isDark ? contenidoColors.tinta : brandColors.white,
+        color: isDark ? brandColors.white : contenidoColors.tinta,
+      }}
+    >
+      {/* 1. HERO (con cuadrícula) */}
+      <FondoCuadricula
         component="section"
         sx={{
-          pt: { xs: 14, md: 18 },
-          pb: { xs: 6, md: 8 },
-          px: { xs: 3, md: 6 },
+          pt: { xs: 2.5, sm: 4, md: 5 },
+          pb: { xs: 4, sm: 5.5, md: 8 },
+          overflowX: 'clip',
         }}
       >
         <Container maxWidth="lg">
-          <Typography
-            component="span"
-            sx={{
-              display: 'block',
-              color: accentColor,
-              fontSize: '0.78125rem',
-              fontWeight: 500,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {resources.subtitle}
-          </Typography>
-          <Typography
-            variant="h1"
-            component="h1"
-            sx={{
-              mt: 3,
-              fontSize: { xs: '2.5rem', sm: '3.25rem', md: '4.5rem', lg: '5.5rem' },
-              fontWeight: 600,
-              letterSpacing: '-0.045em',
-              lineHeight: 1.04,
-              maxWidth: '20ch',
-              color: 'text.primary',
-              textWrap: 'balance',
-            }}
-          >
-            {resources.headline.before}
-            <Box
-              component="em"
-              sx={{
-                fontStyle: 'italic',
-                fontWeight: 400,
-                color: accentColor,
-              }}
-            >
-              {resources.headline.em}
-            </Box>
-            {resources.headline.after}
-          </Typography>
-          <Typography
-            sx={{
-              mt: 3,
-              maxWidth: 720,
-              fontSize: { xs: '1rem', md: '1.125rem' },
-              lineHeight: 1.6,
-              color: 'text.secondary',
-              textWrap: 'pretty',
-            }}
-          >
-            {resources.lead}
-          </Typography>
-        </Container>
-      </Box>
+          <Fade in timeout={250}>
+            <Box sx={{ maxWidth: 820 }} data-testid="resources-hero">
+              <Etiqueta texto={resources.eyebrow} />
 
-      {/* ============= FEATURED GUIDE BANNER ============= */}
-      {siteContent.guia.visible && (
-        <Box
-          component="section"
-          sx={{
-            pt: { xs: 2, md: 3 },
-            pb: { xs: 2, md: 3 },
-            px: { xs: 3, md: 6 },
-          }}
-        >
+              <Titular
+                texto={resources.titleBefore}
+                nivel="hero"
+                component="h1"
+                sx={{ mt: { xs: 1.5, md: 2 } }}
+              >
+                {' '}
+                <Resaltado texto={resources.titleHighlight} conPunto />
+              </Titular>
+
+              <Typography
+                sx={{
+                  fontSize: { xs: '0.96875rem', md: '1.25rem' },
+                  lineHeight: { xs: 1.48, md: 1.5 },
+                  color: secondaryTextColor,
+                  mt: { xs: 1.5, md: 2.25 },
+                  maxWidth: 640,
+                }}
+              >
+                {resources.lead}
+              </Typography>
+            </Box>
+          </Fade>
+        </Container>
+      </FondoCuadricula>
+
+      {/* 2. BANNER DE GUÍA DESTACADA */}
+      {siteContent.guia.visible ? (
+        <Box component="section" sx={{ pt: { xs: 3.5, md: 6 } }}>
           <Container maxWidth="lg">
             <GuidePromoBanner />
           </Container>
         </Box>
-      )}
+      ) : null}
 
-      {/* ============= RESOURCES GRID ============= */}
+      {/* 3. CATÁLOGO DE RECURSOS */}
       <Box
         component="section"
-        sx={{
-          pt: { xs: 4, md: 6 },
-          pb: { xs: 10, md: 15 },
-          px: { xs: 3, md: 6 },
-        }}
+        sx={{ pt: { xs: 3.5, md: 7 }, pb: { xs: 4.5, md: 8.5 } }}
       >
         <Container maxWidth="lg">
+          <Etiqueta texto={resources.catalogEyebrow} />
+          <Titular
+            texto={resources.catalogTitleText}
+            acento={resources.catalogTitleAccent}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
+          />
+
           {resources.items.length === 0 ? (
-            <Box sx={{ textAlign: 'center', py: 8 }}>
-              <Typography
-                sx={{
-                  fontSize: '1.0625rem',
-                  color: 'text.secondary',
-                }}
-              >
-                {resources.emptyMessage}
-              </Typography>
-            </Box>
+            <Typography
+              sx={{
+                mt: 3,
+                fontSize: '1rem',
+                color: secondaryTextColor,
+              }}
+            >
+              {resources.emptyMessage}
+            </Typography>
           ) : (
-            <Grid container spacing={2.5}>
+            <Grid
+              container
+              spacing={{ xs: 2, md: 2.5 }}
+              sx={{ mt: { xs: 2, md: 3.5 } }}
+            >
               {resources.items.map((resource) => (
                 <Grid item xs={12} sm={6} lg={4} key={resource.slug}>
                   <ResourceCard
@@ -151,89 +124,38 @@ export default function ResourcesPage() {
         </Container>
       </Box>
 
-      {/* ============= NEWSLETTER ============= */}
+      {/* 4. NEWSLETTER */}
       <Box
         component="section"
         id="newsletter"
         sx={{
-          py: { xs: 12, md: 18 },
-          px: { xs: 3, md: 6 },
-          backgroundColor: elevatedBg,
+          py: { xs: 4, md: 8 },
           borderTop: `1px solid ${dividerColor}`,
-          borderBottom: `1px solid ${dividerColor}`,
         }}
       >
-        <Container maxWidth="sm" sx={{ textAlign: 'center' }}>
-          <Typography
-            component="span"
-            sx={{
-              display: 'block',
-              color: accentColor,
-              fontSize: '0.78125rem',
-              fontWeight: 500,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {newsletter.subtitle}
-          </Typography>
-          <Typography
-            variant="h2"
-            component="h2"
-            sx={{
-              mt: 3,
-              fontSize: { xs: '2rem', sm: '2.5rem', md: '3.25rem', lg: '3.75rem' },
-              fontWeight: 500,
-              letterSpacing: '-0.035em',
-              lineHeight: 1.1,
-              color: 'text.primary',
-              textWrap: 'balance',
-            }}
-          >
-            {newsletter.headline.before}
-            <Box
-              component="em"
-              sx={{
-                fontStyle: 'italic',
-                fontWeight: 400,
-                color: accentColor,
-              }}
-            >
-              {newsletter.headline.em}
-            </Box>
-            {newsletter.headline.after}
-          </Typography>
+        <Container maxWidth="lg">
+          <Etiqueta texto={newsletter.subtitle} />
+          <Titular
+            texto={resources.newsletterTitleText}
+            acento={resources.newsletterTitleAccent}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
+          />
           <Typography
             sx={{
-              mt: 2.5,
-              mx: 'auto',
-              maxWidth: 520,
-              fontSize: { xs: '1rem', md: '1.0625rem' },
-              lineHeight: 1.6,
-              color: 'text.secondary',
+              fontSize: { xs: '0.9375rem', md: '1.125rem' },
+              color: secondaryTextColor,
+              mt: 1.25,
+              maxWidth: 600,
             }}
           >
             {newsletter.description}
           </Typography>
 
-          <Box sx={{ mt: 5 }}>
-            <LeadCaptureForm />
+          <Box sx={{ mt: { xs: 2.25, md: 3 }, maxWidth: 720 }}>
+            <LeadCaptureForm variant="compact" />
           </Box>
-
-          <Typography
-            sx={{
-              mt: 2.5,
-              fontSize: '0.6875rem',
-              color: mutedText,
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              fontWeight: 500,
-            }}
-          >
-            {newsletter.fine}
-          </Typography>
         </Container>
       </Box>
-    </>
+    </Box>
   );
 }
