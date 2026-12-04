@@ -2,7 +2,7 @@
 
 import { Box, Container, Fade, Grid, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { GuidePromoBanner, LeadCaptureForm, ResourceCard } from '@/components';
+import { LeadCaptureForm, ResourceProductCard } from '@/components';
 import {
   Etiqueta,
   FondoCuadricula,
@@ -15,13 +15,20 @@ import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
 export default function ResourcesPage() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
-  const { resources, newsletter } = siteContent;
+  const { resources, newsletter, guia } = siteContent;
+  const { hub } = resources;
+
   const secondaryTextColor = isDark
     ? contenidoTokens.derived.textoSecundarioOscuro
     : contenidoColors.grisTexto;
   const dividerColor = isDark
     ? contenidoTokens.derived.bordeOscuroSutil
     : contenidoColors.borde;
+
+  const visibleProducts = hub.products.filter(
+    (product) =>
+      product.visible && (product.id !== 'guia-posts-ia' || guia.visible)
+  );
 
   return (
     <Box
@@ -42,16 +49,16 @@ export default function ResourcesPage() {
         <Container maxWidth="lg">
           <Fade in timeout={250}>
             <Box sx={{ maxWidth: 820 }} data-testid="resources-hero">
-              <Etiqueta texto={resources.eyebrow} />
+              <Etiqueta texto={hub.eyebrow} />
 
               <Titular
-                texto={resources.titleBefore}
+                texto={hub.titleBefore}
                 nivel="hero"
                 component="h1"
                 sx={{ mt: { xs: 1.5, md: 2 } }}
               >
                 {' '}
-                <Resaltado texto={resources.titleHighlight} conPunto />
+                <Resaltado texto={hub.titleHighlight} conPunto />
               </Titular>
 
               <Typography
@@ -63,36 +70,41 @@ export default function ResourcesPage() {
                   maxWidth: 640,
                 }}
               >
-                {resources.lead}
+                {hub.lead}
               </Typography>
             </Box>
           </Fade>
         </Container>
       </FondoCuadricula>
 
-      {/* 2. BANNER DE GUÍA DESTACADA */}
-      {siteContent.guia.visible ? (
-        <Box component="section" sx={{ pt: { xs: 3.5, md: 6 } }}>
-          <Container maxWidth="lg">
-            <GuidePromoBanner />
-          </Container>
-        </Box>
-      ) : null}
-
-      {/* 3. CATÁLOGO DE RECURSOS */}
+      {/* 2. CATÁLOGO DE PRODUCTOS Y RECURSOS */}
       <Box
         component="section"
-        sx={{ pt: { xs: 3.5, md: 7 }, pb: { xs: 4.5, md: 8.5 } }}
+        sx={{
+          py: { xs: 4, md: 8.5 },
+          borderTop: `1px solid ${dividerColor}`,
+        }}
       >
         <Container maxWidth="lg">
-          <Etiqueta texto={resources.catalogEyebrow} />
+          <Etiqueta texto={hub.catalogEyebrow} />
           <Titular
-            texto={resources.catalogTitleText}
-            acento={resources.catalogTitleAccent}
+            texto={hub.catalogTitleText}
+            acento={hub.catalogTitleAccent}
             sx={{ mt: { xs: 1.75, md: 2 } }}
           />
+          <Typography
+            sx={{
+              fontSize: { xs: '0.96875rem', md: '1.125rem' },
+              lineHeight: 1.5,
+              color: secondaryTextColor,
+              mt: 1.25,
+              maxWidth: 620,
+            }}
+          >
+            {hub.catalogDescription}
+          </Typography>
 
-          {resources.items.length === 0 ? (
+          {visibleProducts.length === 0 ? (
             <Typography
               sx={{
                 mt: 3,
@@ -100,23 +112,17 @@ export default function ResourcesPage() {
                 color: secondaryTextColor,
               }}
             >
-              {resources.emptyMessage}
+              {hub.emptyMessage}
             </Typography>
           ) : (
             <Grid
               container
-              spacing={{ xs: 2, md: 2.5 }}
+              spacing={{ xs: 2.5, md: 3 }}
               sx={{ mt: { xs: 2, md: 3.5 } }}
             >
-              {resources.items.map((resource) => (
-                <Grid item xs={12} sm={6} lg={4} key={resource.slug}>
-                  <ResourceCard
-                    slug={resource.slug}
-                    title={resource.title}
-                    description={resource.description}
-                    type={resource.type}
-                    tags={resource.tags}
-                  />
+              {visibleProducts.map((product) => (
+                <Grid item xs={12} md={6} key={product.id}>
+                  <ResourceProductCard product={product} />
                 </Grid>
               ))}
             </Grid>
@@ -124,7 +130,7 @@ export default function ResourcesPage() {
         </Container>
       </Box>
 
-      {/* 4. NEWSLETTER */}
+      {/* 3. NEWSLETTER */}
       <Box
         component="section"
         id="newsletter"

@@ -621,10 +621,27 @@ export default function Home() {
                   >
                     {home.start.step3.description}
                   </Typography>
+                  {home.start.step3.disponible ? (
+                    <MuiLink
+                      component={NextLink}
+                      href={home.start.step3.href}
+                      sx={{
+                        display: 'inline-block',
+                        mt: 0.5,
+                        fontWeight: 700,
+                        fontSize: '0.875rem',
+                        color: accentColor,
+                      }}
+                    >
+                      {home.start.step3.linkLabel} →
+                    </MuiLink>
+                  ) : null}
                 </Box>
-                {!home.start.step3.disponible ? (
+                {home.start.step3.disponible ? (
+                  <Pildora texto={home.start.step3.price} variante="azul" />
+                ) : (
                   <Pildora texto={home.start.step3.soonLabel} variante="gris" />
-                ) : null}
+                )}
               </TarjetaContenido>
             </Box>
           </Stack>

@@ -1,3 +1,25 @@
+export type SessionStatus = 'waitlist' | 'open' | 'sold_out';
+
+export interface ResourceProductItem {
+  readonly id: string;
+  readonly visible: boolean;
+  readonly featured?: boolean;
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly description: string;
+  readonly priceLabel: string;
+  readonly formatPill: string;
+  readonly statusPill: string;
+  readonly statusVariant: 'azul' | 'gris' | 'negra';
+  readonly statusSync?: 'sesion';
+  readonly highlights: readonly string[];
+  readonly ctaLabel: string;
+  readonly href: string;
+  readonly image: string;
+  readonly imageAlt: string;
+  readonly imageFit: 'contain' | 'cover';
+}
+
 export const siteContent = {
   meta: {
     title: 'Luis David · IA para negocios',
@@ -12,7 +34,7 @@ export const siteContent = {
     links: [
       { label: 'Inicio', href: '/' },
       { label: 'Diagnóstico gratis', href: '/diagnostico/' },
-      { label: 'Guía', href: '/guia/' },
+      { label: 'Recursos', href: '/resources/' },
       { label: 'Aprende IA', href: '/talento/' },
       { label: 'Sobre mí', href: '/about/' },
       { label: 'Contacto', href: '/contact/' },
@@ -170,6 +192,8 @@ export const siteContent = {
         price: '$1,500 MXN',
         disponible: false,
         soonLabel: 'Muy pronto',
+        linkLabel: 'Ver el diagnóstico 1:1',
+        href: '/sesion/',
       },
     },
 
@@ -743,6 +767,85 @@ export const siteContent = {
         href: '/diagnostico/',
       },
     },
+    hub: {
+      eyebrow: 'Recursos y productos',
+      titleBefore: 'Herramientas prácticas para tu',
+      titleHighlight: 'negocio',
+      lead: 'Guías paso a paso y sesiones 1 a 1 para recuperar tiempo en tu negocio usando IA, sin tecnicismos.',
+      catalogEyebrow: 'Disponibles ahora',
+      catalogTitleText: 'Elige cómo empezar',
+      catalogTitleAccent: 'hoy',
+      catalogDescription:
+        'Aquí iré sumando mis guías, sesiones y futuros productos para negocios.',
+      emptyMessage: 'Muy pronto habrá nuevos recursos disponibles aquí.',
+      sessionStatusOverrides: {
+        waitlist: {
+          statusPill: 'Lista de espera',
+          statusVariant: 'gris' as const,
+          ctaLabel: 'Ver lista de espera',
+        },
+        open: {
+          statusPill: 'Disponible · 8 plazas',
+          statusVariant: 'azul' as const,
+          ctaLabel: 'Ver diagnóstico 1:1',
+        },
+        sold_out: {
+          statusPill: 'Plazas agotadas',
+          statusVariant: 'gris' as const,
+          ctaLabel: 'Apuntarme a la lista',
+        },
+      },
+      products: [
+        {
+          id: 'guia-posts-ia',
+          visible: true,
+          featured: true,
+          eyebrow: 'Guía digital · PDF',
+          title: 'Tus posts listos con tu propio asistente de IA',
+          description:
+            'Crea tus posts de Instagram y LinkedIn con IA, en 5 pasos, sin hacerlo todo a mano.',
+          priceLabel: '$549 MXN',
+          formatPill: 'PDF · 5 pasos',
+          statusPill: 'Disponible',
+          statusVariant: 'azul',
+          highlights: [
+            '45 páginas prácticas con plantillas listas para usar',
+            'Un video corto por paso, sin tecnicismos',
+            'Descarga inmediata en tu correo',
+          ],
+          ctaLabel: 'Ver la guía',
+          href: '/guia/',
+          image: '/images/guia/portada-guia.png',
+          imageAlt:
+            'Portada de la guía Tus posts listos con tu propio asistente de IA',
+          imageFit: 'contain',
+        },
+        {
+          id: 'diagnostico-1-1',
+          visible: true,
+          featured: true,
+          eyebrow: 'Diagnóstico 1:1 · 60 min',
+          title: '¿En qué se te va el tiempo?',
+          description:
+            'En 60 minutos revisamos juntos tu negocio para que sepas qué te quita más tiempo y qué automatizar primero.',
+          priceLabel: '$1,500 MXN',
+          formatPill: 'Google Meet · 60 min',
+          statusPill: 'Lista de espera',
+          statusVariant: 'gris',
+          statusSync: 'sesion',
+          highlights: [
+            'Formulario previo + videollamada de 60 min por Google Meet',
+            'Plan escrito en 48 horas con tus 3 prioridades en orden',
+            '7 días para escribirme tus dudas por WhatsApp',
+          ],
+          ctaLabel: 'Ver diagnóstico 1:1',
+          href: '/sesion/',
+          image: '/images/photos/web/portada-luis-david.jpg',
+          imageAlt: 'Luis David',
+          imageFit: 'cover',
+        },
+      ] satisfies readonly ResourceProductItem[],
+    },
     items: [
       {
         slug: 'guia-data-engineering',
@@ -1233,6 +1336,207 @@ export const siteContent = {
       whatsappCta: 'Escríbeme por WhatsApp',
       homeLabel: 'Volver al inicio',
       homeHref: '/',
+    },
+  },
+
+  // =============================================
+  // DIAGNÓSTICO 1:1 (/sesion/)
+  // =============================================
+
+  sesion: {
+    estado: 'waitlist' as SessionStatus,
+    precio: 1500,
+    moneda: 'MXN',
+    calUrl: 'https://cal.com/luisdavidmag/diagnostico-1-1',
+    waitlistSource: 'waitlist-diagnostico-1-1',
+    whatsapp: 'https://wa.me/529511685129',
+    meta: {
+      title: 'Diagnóstico 1:1: ¿en qué se te va el tiempo? · Luis David',
+      description:
+        'En 60 minutos revisamos juntos tu negocio para que sepas qué te quita más tiempo y qué automatizar primero.',
+    },
+    hero: {
+      eyebrowByStatus: {
+        waitlist: 'Diagnóstico 1:1 · Lista de espera',
+        open: 'Diagnóstico 1:1 · 60 minutos',
+        sold_out: 'Diagnóstico 1:1 · Plazas agotadas',
+      },
+      titleBefore: '¿En qué se te va',
+      titleHighlight: 'el tiempo?',
+      lead: 'En 60 minutos revisamos juntos tu negocio para que sepas qué te quita más tiempo y qué automatizar primero.',
+      priceLine:
+        '$1,500 MXN · Pago único · Solo 8 plazas fundadoras (2 por semana, lunes y jueves).',
+      pills: ['60 minutos', 'Google Meet', 'Solo 8 plazas'],
+      ctaByStatus: {
+        waitlist: 'Apuntarme a la lista',
+        open: 'RESERVA TU DIAGNÓSTICO',
+        sold_out: 'Apuntarme a la lista',
+      },
+      photo: '/images/photos/web/portada-luis-david.jpg',
+      photoAlt: 'Luis David',
+      photoCaptionEyebrow: 'Sesión 1 a 1 con Luis David',
+      photoCaptionText: '60 minutos en vivo · Plan escrito en 48 h',
+    },
+    problem: {
+      eyebrow: 'El problema',
+      titleText: '¿Sientes que el día no te',
+      titleAccent: 'alcanza?',
+      description: '¿Sientes que el día no te alcanza para atender tu negocio?',
+      highlightEyebrow: 'Te entiendo',
+      highlightQuote:
+        '“Te entiendo: hacer todo a mano no te deja atender a tus clientes.”',
+      highlightNote:
+        'Solo 8 plazas fundadoras (2 por semana, lunes y jueves) para revisar tu negocio con calma y entregarte tu plan escrito en 48 horas.',
+    },
+    included: {
+      eyebrow: 'Qué incluye',
+      titleText: 'Lo que te llevas en',
+      titleAccent: '4 piezas',
+      description:
+        'Todo está pensado para que salgas con claridad real sobre tu negocio, sin tecnicismos.',
+      items: [
+        {
+          number: 1,
+          title: 'Formulario previo',
+          description:
+            'Formulario previo para conocer tu negocio antes de entrar.',
+        },
+        {
+          number: 2,
+          title: 'Videollamada de 60 minutos',
+          description: 'Videollamada de 60 minutos por Google Meet.',
+        },
+        {
+          number: 3,
+          title: 'Plan escrito en 48 horas',
+          description:
+            'Tu plan escrito en 48 horas con tus 3 prioridades en orden.',
+        },
+        {
+          number: 4,
+          title: 'Seguimiento por WhatsApp',
+          description: '7 días para escribirme tus dudas por WhatsApp.',
+        },
+      ],
+    },
+    fit: {
+      eyebrow: 'Antes de reservar',
+      titleText: '¿Esta sesión es',
+      titleAccent: 'para ti?',
+      description:
+        'Prefiero ser claro desde antes para que solo reserves si de verdad te va a servir.',
+      yesLabel: '✓ Es para ti si',
+      yesItems: [
+        'Tienes un negocio abierto, o estás por abrirlo, y sientes que el día no te va a alcanzar.',
+        'Haces casi todo a mano: libretas, mensajes y pendientes.',
+        'Quieres aprender a usar la IA en tu negocio, aunque no sepas ni por dónde empezar.',
+      ],
+      noLabel: '× No es para ti si',
+      noItems: [
+        'Esperas salir de la sesión con todo ya automatizado: aquí encontramos qué automatizar y en qué orden.',
+        'Buscas que te garantice ventas o ingresos: eso depende de muchas cosas que no controlo.',
+      ],
+    },
+    action: {
+      policyNote:
+        'Pago seguro con Stripe. Si te surge algo, avísame con 24 horas de anticipación y movemos tu sesión.',
+      waitlist: {
+        eyebrow: 'Lista de espera',
+        titleText: 'Entérate antes que',
+        titleAccent: 'nadie',
+        subtitle:
+          'Descubre qué te quita más tiempo y qué automatizar primero. Abro solo 8 plazas el sábado 26 de diciembre a las 10:00 h (centro de México). Quien está en la lista se entera antes que nadie y elige primero su día y su hora.',
+        buttonLabel: 'Apuntarme a la lista',
+        successMessage:
+          '¡Listo! Ya estás en la lista de espera. Te aviso antes que nadie cuando abran las 8 plazas.',
+        disclaimer:
+          'Sin spam. Solo te escribo para avisarte cuando abra la agenda del Diagnóstico 1:1.',
+        formAriaLabel: 'Formulario de lista de espera para Diagnóstico 1:1',
+      },
+      open: {
+        eyebrow: 'Reserva tu lugar',
+        titleText: 'Elige tu día y',
+        titleAccent: 'tu hora',
+        description:
+          '$1,500 MXN · Pago único · Solo 8 plazas fundadoras (2 por semana, lunes y jueves).',
+        iframeTitle:
+          'Calendario de reserva para Diagnóstico 1:1 con Luis David',
+        fallbackPrompt: '¿No carga el calendario aquí?',
+        fallbackCtaLabel: 'Abrir calendario en una pestaña nueva',
+      },
+      soldOut: {
+        eyebrow: 'Plazas agotadas',
+        titleText: 'Se llenaron las',
+        titleAccent: '8 plazas',
+        alertMessage:
+          'Se llenaron las 8 plazas. Gracias por la confianza. Te aviso primero cuando vuelva a abrir.',
+        buttonLabel: 'Apuntarme a la lista',
+        successMessage:
+          '¡Listo! Ya estás en la lista. Te aviso primero cuando vuelva a abrir plazas.',
+        disclaimer:
+          'Sin spam. Solo te aviso cuando vuelvan a abrir lugares para el Diagnóstico 1:1.',
+        formAriaLabel:
+          'Formulario de lista de espera para próximas plazas de Diagnóstico 1:1',
+      },
+    },
+    faq: {
+      eyebrow: 'Dudas comunes',
+      titleText: 'Preguntas',
+      titleAccent: 'frecuentes',
+      description:
+        'Respuestas claras antes de apartar tu lugar. Sin letras chiquitas.',
+      helpEyebrow: '¿Otra duda?',
+      helpText:
+        'Si tienes alguna pregunta sobre el Diagnóstico 1:1 o quieres saber si encaja con tu negocio, escríbeme directo y te respondo yo.',
+      helpCtaLabel: 'Escríbeme por WhatsApp',
+      items: [
+        {
+          question: '¿Cómo funciona el pago y cuánto cuesta?',
+          answer:
+            'El Diagnóstico 1:1 cuesta $1,500 MXN en pago único. El pago se procesa de forma segura con Stripe al reservar tu horario.',
+        },
+        {
+          question: '¿Qué pasa si me surge algo y no puedo asistir?',
+          answer:
+            'Si te surge algo, avísame con 24 horas de anticipación y movemos tu sesión a otro horario disponible sin problema.',
+        },
+        {
+          question: '¿Necesito saber de tecnología o de IA?',
+          answer:
+            'No. La sesión es en español sencillo, pensada justo para quienes hoy hacen casi todo a mano y quieren empezar con IA desde cero.',
+        },
+        {
+          question: '¿Salgo de la sesión con todo ya automatizado?',
+          answer:
+            'No: aquí encontramos qué te quita más tiempo, qué automatizar primero y en qué orden. No automatizamos todo en la llamada; en 48 horas recibes tu plan escrito con tus 3 prioridades.',
+        },
+        {
+          question: '¿Qué pasa después de la videollamada?',
+          answer:
+            'En un máximo de 48 horas te entrego tu plan escrito con tus 3 prioridades en orden, y tienes 7 días para escribirme tus dudas por WhatsApp.',
+        },
+      ],
+    },
+    closing: {
+      titleTextByStatus: {
+        waitlist: '¿Quieres elegir primero tu',
+        open: '¿Listo para saber qué automatizar',
+        sold_out: '¿Quieres enterarte cuando',
+      },
+      titleAccentByStatus: {
+        waitlist: 'horario?',
+        open: 'primero?',
+        sold_out: 'vuelva a abrir?',
+      },
+      descriptionByStatus: {
+        waitlist:
+          'Apúntate a la lista de espera y te aviso antes que nadie cuando abran las 8 plazas el sábado 26 de diciembre a las 10:00 h.',
+        open: 'Aparta tu sesión de 60 minutos por Google Meet y recibe tu plan escrito con tus 3 prioridades en 48 horas.',
+        sold_out:
+          'Déjame tu nombre y correo para avisarte primero en cuanto vuelvan a abrir plazas.',
+      },
+      termsLabel: 'Términos de compra y reembolsos',
+      termsHref: '/terminos-de-compra/',
     },
   },
 };

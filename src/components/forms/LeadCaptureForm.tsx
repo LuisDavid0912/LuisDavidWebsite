@@ -42,6 +42,12 @@ interface LeadCaptureFormProps {
   buttonLabel?: string;
   /** Override success message */
   successMessage?: string;
+  /** Override lead source sent to webhook */
+  source?: string;
+  /** Override form aria-label */
+  ariaLabel?: string;
+  /** Override disclaimer below submit button */
+  disclaimer?: string;
   /** Callback fired when form succeeds (for closing dialogs, etc.) */
   onSuccess?: () => void;
 }
@@ -52,6 +58,9 @@ export default function LeadCaptureForm({
   downloadUrl,
   buttonLabel,
   successMessage,
+  source,
+  ariaLabel: customAriaLabel,
+  disclaimer: customDisclaimer,
   onSuccess,
 }: LeadCaptureFormProps) {
   const theme = useTheme();
@@ -117,7 +126,8 @@ export default function LeadCaptureForm({
   const namePlaceholder = isContact ? contact.form.namePlaceholder : newsletter.namePlaceholder;
   const emailLabel = isContact ? contact.form.emailLabel : newsletter.emailLabel;
   const emailPlaceholder = isContact ? contact.form.emailPlaceholder : newsletter.emailPlaceholder;
-  const disclaimer = isContact ? contact.form.disclaimer : newsletter.disclaimer;
+  const disclaimer =
+    customDisclaimer ?? (isContact ? contact.form.disclaimer : newsletter.disclaimer);
 
   const validationMessages = isContact ? contact.form.validation : newsletter.validation;
 
@@ -153,8 +163,8 @@ export default function LeadCaptureForm({
       return;
     }
 
-    // Anti-duplicate guard for the same session (per email + variant).
-    const sessionKey = `${SESSION_SUBMIT_KEY}:${variant}:${(resourceSlug ?? '')}:${email.trim().toLowerCase()}`;
+    // Anti-duplicate guard for the same session (per email + variant + source).
+    const sessionKey = `${SESSION_SUBMIT_KEY}:${variant}:${resourceSlug ?? ''}:${source ?? ''}:${email.trim().toLowerCase()}`;
     if (typeof window !== 'undefined') {
       try {
         if (window.sessionStorage.getItem(sessionKey)) {
@@ -175,6 +185,7 @@ export default function LeadCaptureForm({
       name: name.trim(),
       email: email.trim(),
       hp,
+      ...(source ? { source } : {}),
       ...(resourceSlug ? { resource: resourceSlug } : {}),
       ...(isContact && message.trim() ? { message: message.trim() } : {}),
     });
@@ -239,15 +250,22 @@ export default function LeadCaptureForm({
     );
   }
 
-  const nameId = `lead-name${resourceSlug ? `-${resourceSlug}` : ''}${isContact ? '-contact' : ''}`;
-  const emailId = `lead-email${resourceSlug ? `-${resourceSlug}` : ''}${isContact ? '-contact' : ''}`;
+  const idSuffix = [
+    resourceSlug ? `-${resourceSlug}` : '',
+    isContact ? '-contact' : '',
+    source ? `-${source}` : '',
+  ].join('');
+  const nameId = `lead-name${idSuffix}`;
+  const emailId = `lead-email${idSuffix}`;
   const messageId = 'lead-message-contact';
 
-  const ariaLabel = isContact
-    ? 'Formulario de contacto'
-    : isResource
-      ? 'Formulario para descargar recurso'
-      : 'Formulario de suscripción a newsletter';
+  const ariaLabel =
+    customAriaLabel ??
+    (isContact
+      ? 'Formulario de contacto'
+      : isResource
+        ? 'Formulario para descargar recurso'
+        : 'Formulario de suscripción a newsletter');
 
   return (
     <Box
@@ -339,7 +357,7 @@ export default function LeadCaptureForm({
             fullWidth
             size="medium"
             inputProps={{
-              'aria-describedby': fieldErrors.name ? `lead-name-error${resourceSlug ? `-${resourceSlug}` : ''}` : undefined,
+              'aria-describedby': fieldErrors.name ? `lead-name-error${idSuffix}` : undefined,
               autoComplete: 'given-name',
             }}
             sx={fieldSx}
@@ -380,7 +398,7 @@ export default function LeadCaptureForm({
             fullWidth
             size="medium"
             inputProps={{
-              'aria-describedby': fieldErrors.email ? `lead-email-error${resourceSlug ? `-${resourceSlug}` : ''}` : undefined,
+              'aria-describedby': fieldErrors.email ? `lead-email-error${idSuffix}` : undefined,
               autoComplete: 'email',
             }}
             sx={fieldSx}
