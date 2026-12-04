@@ -516,7 +516,7 @@ export const siteContent = {
     description: 'Si quieres aprender inteligencia artificial o explorar cómo implementar tecnología en tu negocio, puedes empezar aquí.',
     button1: {
       label: 'Aprender IA',
-      href: 'https://www.skool.com/luis-david-6013',
+      href: 'https://www.skool.com/luis-david-6013/about',
     },
     button2: {
       label: 'Agendar diagnóstico',
@@ -585,30 +585,50 @@ export const siteContent = {
 
   talento: {
     hero: {
-      subtitle: 'Para Estudiantes',
-      eyebrow: 'Aprende IA · Sin teoría de relleno',
+      subtitle: 'Comunidad en Skool',
+      eyebrow: 'Aprende IA · Comunidad en Skool',
       title: 'Acelera tu carrera en Datos e Inteligencia Artificial',
       titleBefore: 'Aprende IA y datos',
       titleHighlight: 'en la práctica',
       description: 'Programas de formación, mentoría y recursos diseñados exclusivamente para estudiantes y profesionales que buscan destacar en el ecosistema tecnológico actual.',
-      lead: 'Guías, rutas y comunidad para estudiantes y curiosos que quieren construir proyectos reales con inteligencia artificial y datos, explicados en español sencillo.',
+      lead: 'Únete a mi comunidad en Skool para aprender inteligencia artificial, datos y automatización con proyectos reales, guías prácticas y dudas resueltas en español sencillo.',
       ctaPrimary: {
-        label: 'Ver programas',
-        href: '#programas',
+        label: 'Entrar a la comunidad en Skool',
+        href: 'https://www.skool.com/luis-david-6013/about',
       },
       ctaSecondary: {
-        label: 'Únete a la comunidad',
-        href: 'https://www.skool.com/luis-david-6013',
+        label: 'Ver qué incluye',
+        href: '#beneficios',
       },
     },
+    skoolCard: {
+      eyebrow: 'Comunidad abierta',
+      badge: 'Gratis',
+      title: 'Luis David · Comunidad en Skool',
+      subtitle: 'Un espacio práctico para aprender IA y datos sin teoría de relleno.',
+      highlights: [
+        'Guías y flujos reales explicados paso a paso',
+        'Respuestas directas a tus dudas sobre IA y automatización',
+        'Comunidad activa de estudiantes, curiosos y emprendedores',
+      ],
+      // Sube tu banner horizontal de Skool (1084x576 / 16:9) a public/images/photos/web/banner-skool.jpg y pon la ruta aquí
+      bannerImage: '',
+      bannerAlt: 'Banner de la comunidad de Luis David en Skool',
+      bannerPlaceholderLabel: 'Banner de Skool · 16:9',
+      urlLabel: 'skool.com/luis-david-6013',
+      ctaLabel: 'Ir al perfil en Skool',
+      logo: '/images/photos/skoollogo.png',
+      logoAlt: 'Logo de Skool',
+    },
     benefits: {
-      eyebrow: 'Cómo se aprende',
+      eyebrow: 'Qué hay en Skool',
       title: '¿Por qué capacitarte conmigo?',
       titleText: 'Menos teoría,',
       titleAccent: 'más sistemas reales',
-      darkBlockLabel: 'Para quién es',
+      darkBlockLabel: 'Para quién es esta comunidad',
       darkBlockText:
         'Para estudiantes, profesionistas curiosos y futuros emprendedores que quieren entender cómo funcionan los datos y la IA en el mundo real, no solo ver videos de teoría.',
+      ctaLabel: 'Unirme a Skool',
       items: [
         {
           number: '01',
@@ -628,13 +648,14 @@ export const siteContent = {
       ],
     },
     programs: {
-      eyebrow: 'Rutas de aprendizaje',
+      eyebrow: 'Dentro de la comunidad',
       title: 'Rutas de Aprendizaje',
-      titleText: 'Por dónde empezar a',
-      titleAccent: 'aprender',
+      titleText: 'Lo que estamos armando',
+      titleAccent: 'dentro de Skool',
       subtitle:
-        'Estoy armando rutas paso a paso. Mientras salen, puedes entrar a la comunidad gratuita.',
+        'Estoy publicando rutas paso a paso dentro de la comunidad. Entra hoy a Skool para empezar con los recursos disponibles y enterarte primero cuando salga cada módulo.',
       rowLabel: 'Qué aprenderás',
+      ctaLabel: 'Entrar a Skool para acceder',
       items: [
         {
           title: 'Fundamentos de Inteligencia Artificial',
@@ -651,17 +672,17 @@ export const siteContent = {
       ],
     },
     closing: {
-      titleText: '¿Tienes un negocio y quieres',
-      titleAccent: 'empezar hoy?',
+      titleText: '¿Listo para aprender IA',
+      titleAccent: 'en comunidad?',
       description:
-        'Haz el diagnóstico gratis en 2 minutos o revisa la guía paso a paso para tus redes.',
+        'Entra a mi perfil de Skool, revisa lo que estamos construyendo y únete gratis para empezar hoy.',
       primaryCta: {
-        label: 'Haz el diagnóstico gratis',
-        href: '/diagnostico/',
+        label: 'Entrar gratis a Skool',
+        href: 'https://www.skool.com/luis-david-6013/about',
       },
       secondaryLink: {
-        label: 'Ver la guía',
-        href: '/guia/',
+        label: '¿Tienes negocio? Haz el diagnóstico',
+        href: '/diagnostico/',
       },
     },
   },
@@ -1006,7 +1027,7 @@ export const siteContent = {
     youtube: 'https://www.youtube.com/channel/UCbIGQZdHSaTeZqt3ZvV1s4A',
     tiktok: 'https://www.tiktok.com/@luisdavidmag?lang=es-419',
     x: 'https://x.com/LuisDavidMag',
-    skool: 'https://www.skool.com/luis-david-6013',
+    skool: 'https://www.skool.com/luis-david-6013/about',
   },
 
   footer: {
