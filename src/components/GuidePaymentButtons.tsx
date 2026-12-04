@@ -1,32 +1,54 @@
 'use client';
 
-import { Box, Stack, Typography, useTheme } from '@mui/material';
-import { alpha } from '@mui/material/styles';
-import PrimaryButton from '@/components/PrimaryButton';
-import SecondaryButton from '@/components/SecondaryButton';
+import { Box, Button, Stack, Typography } from '@mui/material';
+import { alpha, darken, useTheme } from '@mui/material/styles';
 import { siteContent } from '@/content/site';
 import { formatGuidePrice, isPaymentMethodAvailable } from '@/lib/guidePayments';
-import { alphaLevels, brandColors } from '@/theme/tokens';
+import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
 
 interface GuidePaymentButtonsProps {
   align?: 'left' | 'center';
+  surface?: 'default' | 'blue';
 }
 
-export default function GuidePaymentButtons({ align = 'left' }: GuidePaymentButtonsProps) {
+export default function GuidePaymentButtons({
+  align = 'left',
+  surface = 'default',
+}: GuidePaymentButtonsProps) {
   const theme = useTheme();
-  const isLight = theme.palette.mode === 'light';
+  const isDark = theme.palette.mode === 'dark';
   const { guia } = siteContent;
 
   const stripeEnabled = isPaymentMethodAvailable(guia.pagos.stripe);
   const mercadoPagoEnabled = isPaymentMethodAvailable(guia.pagos.mercadoPago);
   const hasAnyPayment = stripeEnabled || mercadoPagoEnabled;
 
-  const priceColor = isLight ? brandColors.primary : brandColors.secondary;
-  const noteColor = isLight
-    ? alpha(brandColors.black, alphaLevels.textSecondary)
-    : alpha(brandColors.white, alphaLevels.textSecondary);
-
+  const isBlue = surface === 'blue';
   const isCentered = align === 'center';
+
+  const priceColor = isBlue
+    ? brandColors.secondary
+    : isDark
+      ? brandColors.secondary
+      : brandColors.primary;
+
+  const noteColor = isBlue
+    ? alpha(brandColors.white, 0.86)
+    : isDark
+      ? contenidoTokens.derived.textoSecundarioOscuro
+      : contenidoColors.grisTexto;
+
+  const outlineColor = isBlue
+    ? alpha(brandColors.white, 0.55)
+    : isDark
+      ? brandColors.secondary
+      : brandColors.primary;
+
+  const outlineTextColor = isBlue
+    ? contenidoTokens.derived.superficieClara
+    : isDark
+      ? brandColors.secondary
+      : brandColors.primary;
 
   return (
     <Box
@@ -40,12 +62,12 @@ export default function GuidePaymentButtons({ align = 'left' }: GuidePaymentButt
       <Typography
         component="p"
         sx={{
-          fontSize: { xs: '2rem', sm: '2.25rem', md: '2.5rem' },
-          fontWeight: 700,
-          letterSpacing: '-0.03em',
-          lineHeight: 1.1,
+          fontFamily: contenidoTokens.fonts.display,
+          fontSize: { xs: '2.25rem', md: '2.75rem' },
+          lineHeight: 1.05,
+          letterSpacing: '0.01em',
           color: priceColor,
-          mb: 2.5,
+          mb: 2,
         }}
       >
         {formatGuidePrice(guia.precio, guia.moneda)}
@@ -60,29 +82,73 @@ export default function GuidePaymentButtons({ align = 'left' }: GuidePaymentButt
           sx={{ width: '100%' }}
         >
           {stripeEnabled && (
-            <PrimaryButton
+            <Button
               component="a"
               href={guia.pagos.stripe.url}
               sx={{
+                bgcolor: isBlue ? contenidoColors.tinta : brandColors.primary,
+                color: contenidoTokens.derived.superficieClara,
+                fontWeight: 800,
+                fontSize: { xs: '1rem', md: '1.0625rem' },
+                px: 3.25,
+                py: { xs: 1.4, md: 1.65 },
+                borderRadius: `${contenidoTokens.radii.boton}px`,
                 width: { xs: '100%', sm: 'auto' },
                 minWidth: { sm: 220 },
+                boxShadow: 'none',
+                textTransform: 'none',
+                justifyContent: 'center',
+                '&:hover': {
+                  bgcolor: isBlue
+                    ? contenidoColors.oscuro
+                    : darken(brandColors.primary, 0.15),
+                  boxShadow: 'none',
+                },
+                '&:focus-visible': {
+                  outline: `2px solid ${
+                    isBlue || isDark ? brandColors.secondary : brandColors.primary
+                  }`,
+                  outlineOffset: 2,
+                },
               }}
             >
               {guia.header.primaryCta}
-            </PrimaryButton>
+              <Box
+                component="span"
+                aria-hidden="true"
+                sx={{ color: brandColors.secondary, ml: 1, fontWeight: 800 }}
+              >
+                →
+              </Box>
+            </Button>
           )}
 
           {mercadoPagoEnabled && (
-            <SecondaryButton
+            <Button
               component="a"
               href={guia.pagos.mercadoPago.url}
-              color={isLight ? 'primary' : 'secondary'}
+              variant="outlined"
               sx={{
+                borderColor: outlineColor,
+                color: outlineTextColor,
+                fontWeight: 700,
+                fontSize: { xs: '0.96875rem', md: '1rem' },
+                px: 2.75,
+                py: { xs: 1.35, md: 1.6 },
+                borderRadius: `${contenidoTokens.radii.boton}px`,
                 width: { xs: '100%', sm: 'auto' },
+                textTransform: 'none',
+                '&:hover': {
+                  borderColor: isBlue ? brandColors.white : outlineColor,
+                  bgcolor: alpha(
+                    isBlue ? brandColors.white : outlineColor,
+                    0.08
+                  ),
+                },
               }}
             >
               {guia.header.mercadoPagoCta}
-            </SecondaryButton>
+            </Button>
           )}
         </Stack>
       )}
@@ -93,7 +159,7 @@ export default function GuidePaymentButtons({ align = 'left' }: GuidePaymentButt
           sx={{
             mt: 1.5,
             color: noteColor,
-            fontSize: '0.8125rem',
+            fontSize: '0.84375rem',
             lineHeight: 1.5,
             maxWidth: 420,
           }}

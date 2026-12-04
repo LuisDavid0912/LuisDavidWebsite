@@ -10,40 +10,155 @@ import {
   Fade,
   Grid,
   Link,
-  Paper,
   Stack,
   Typography,
-  useTheme,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { alpha } from '@mui/material/styles';
+import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import { alpha, useTheme } from '@mui/material/styles';
 import GuidePaymentButtons from '@/components/GuidePaymentButtons';
-import { Kicker } from '@/components/editorial/primitives';
+import {
+  BloqueOscuro,
+  Etiqueta,
+  FondoCuadricula,
+  NumeroPaso,
+  Pildora,
+  Resaltado,
+  TarjetaContenido,
+  Titular,
+} from '@/components/contenido';
 import { siteContent } from '@/content/site';
 import { isStripeTestUrl } from '@/lib/guidePayments';
-import { alphaLevels, brandColors } from '@/theme/tokens';
+import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
+
+function renderVideoContent(
+  rawUrl: string,
+  title: string,
+  durationLabel: string,
+  placeholderTitle: string,
+  placeholderSubtitle: string
+) {
+  const url = rawUrl.trim();
+  const isDirectFile = /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
+
+  if (url && isDirectFile) {
+    return (
+      <Box
+        component="video"
+        src={url}
+        controls
+        playsInline
+        preload="metadata"
+        sx={{
+          width: '100%',
+          height: '100%',
+          display: 'block',
+          objectFit: 'cover',
+          bgcolor: contenidoColors.tinta,
+        }}
+      />
+    );
+  }
+
+  if (url) {
+    return (
+      <Box
+        component="iframe"
+        src={url}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        sx={{
+          width: '100%',
+          height: '100%',
+          border: 0,
+          display: 'block',
+        }}
+      />
+    );
+  }
+
+  return (
+    <Box
+      sx={{
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        p: { xs: 1.5, sm: 4, md: 5 },
+        bgcolor: contenidoColors.tinta,
+        color: contenidoTokens.derived.superficieClara,
+      }}
+    >
+      <Pildora texto={durationLabel} variante="azul" />
+
+      <Box
+        data-testid="guia-video-play-badge"
+        aria-hidden="true"
+        sx={{
+          width: { xs: 42, sm: 64 },
+          height: { xs: 42, sm: 64 },
+          aspectRatio: '1 / 1',
+          flexShrink: 0,
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          bgcolor: brandColors.primary,
+          border: `2px solid ${brandColors.secondary}`,
+          color: brandColors.secondary,
+          mt: { xs: 1, sm: 2.25 },
+        }}
+      >
+        <PlayArrowRoundedIcon sx={{ fontSize: { xs: 24, sm: 36 } }} />
+      </Box>
+
+      <Typography
+        component="p"
+        sx={{
+          fontSize: { xs: '0.9375rem', sm: '1.25rem' },
+          fontWeight: 800,
+          lineHeight: 1.25,
+          color: contenidoTokens.derived.superficieClara,
+          mt: { xs: 1, sm: 2 },
+          maxWidth: 460,
+        }}
+      >
+        {placeholderTitle}
+      </Typography>
+
+      <Typography
+        sx={{
+          fontSize: { xs: '0.78125rem', sm: '0.96875rem' },
+          lineHeight: 1.4,
+          color: contenidoTokens.derived.textoSecundarioOscuro,
+          mt: { xs: 0.5, sm: 0.75 },
+          maxWidth: 480,
+        }}
+      >
+        {placeholderSubtitle}
+      </Typography>
+    </Box>
+  );
+}
 
 export default function GuideSalesPage() {
   const theme = useTheme();
-  const isLight = theme.palette.mode === 'light';
+  const isDark = theme.palette.mode === 'dark';
   const { guia, social } = siteContent;
 
-  const accentColor = isLight ? brandColors.primary : brandColors.secondary;
-  const mutedText = isLight
-    ? alpha(brandColors.black, alphaLevels.textSecondary)
-    : alpha(brandColors.white, alphaLevels.textSecondary);
-  const borderColor = isLight
-    ? alpha(brandColors.black, alphaLevels.borderLight)
-    : alpha(brandColors.white, alphaLevels.borderDark);
-  const cardBg = isLight
-    ? alpha(brandColors.black, alphaLevels.paperLight)
-    : alpha(brandColors.white, alphaLevels.paperDark);
-  const highlightBg = alpha(brandColors.primary, isLight ? 0.08 : 0.22);
-  const highlightBorder = alpha(accentColor, isLight ? 0.22 : 0.35);
-  const photoBg = alpha(brandColors.primary, isLight ? 0.07 : 0.16);
+  const secondaryTextColor = isDark
+    ? contenidoTokens.derived.textoSecundarioOscuro
+    : contenidoColors.grisTexto;
+  const dividerColor = isDark
+    ? contenidoTokens.derived.bordeOscuroSutil
+    : contenidoColors.borde;
+  const accentColor = isDark ? brandColors.secondary : brandColors.primary;
   const showTestNotice =
     process.env.NODE_ENV !== 'production' && isStripeTestUrl(guia.pagos.stripe.url);
-  const encodedPhotoSrc = encodeURI(guia.header.photo);
 
   if (!guia.visible) {
     return (
@@ -52,38 +167,31 @@ export default function GuideSalesPage() {
           minHeight: '65vh',
           display: 'flex',
           alignItems: 'center',
-          py: { xs: 10, md: 14 },
-          px: { xs: 2.5, md: 4 },
+          py: { xs: 8, md: 12 },
+          bgcolor: isDark ? contenidoColors.tinta : brandColors.white,
+          color: isDark ? brandColors.white : contenidoColors.tinta,
         }}
       >
         <Container maxWidth="sm">
-          <Fade in timeout={400}>
-            <Paper
-              elevation={0}
-              sx={{
-                p: { xs: 4, md: 5 },
-                textAlign: 'center',
-                borderRadius: 3,
-                bgcolor: cardBg,
-                border: 1,
-                borderColor,
-              }}
-            >
+          <Fade in timeout={250}>
+            <TarjetaContenido sx={{ p: { xs: 3.5, md: 5 }, textAlign: 'center' }}>
               <Typography
-                variant="body1"
                 sx={{
-                  fontSize: { xs: '1.125rem', md: '1.25rem' },
+                  fontSize: { xs: '1.0625rem', md: '1.25rem' },
                   lineHeight: 1.6,
-                  color: 'text.primary',
+                  color: isDark ? brandColors.white : contenidoColors.tinta,
                 }}
               >
                 {guia.hiddenState.beforeLink}
-                <Link href={social.instagram} sx={{ fontWeight: 600, color: accentColor }}>
+                <Link
+                  href={social.instagram}
+                  sx={{ fontWeight: 700, color: accentColor }}
+                >
                   {guia.hiddenState.linkLabel}
                 </Link>
                 {guia.hiddenState.afterLink}
               </Typography>
-            </Paper>
+            </TarjetaContenido>
           </Fade>
         </Container>
       </Box>
@@ -91,13 +199,17 @@ export default function GuideSalesPage() {
   }
 
   return (
-    <Box sx={{ pb: { xs: 8, md: 12 } }}>
+    <Box
+      sx={{
+        bgcolor: isDark ? contenidoColors.tinta : brandColors.white,
+        color: isDark ? brandColors.white : contenidoColors.tinta,
+      }}
+    >
       {showTestNotice && (
         <Box
           sx={{
-            bgcolor: alpha(brandColors.primary, isLight ? 0.1 : 0.28),
-            borderBottom: 1,
-            borderColor: alpha(accentColor, 0.25),
+            bgcolor: isDark ? contenidoColors.azulNoche : alpha(brandColors.primary, 0.08),
+            borderBottom: `1px solid ${dividerColor}`,
             py: 1,
             px: 2,
             textAlign: 'center',
@@ -106,9 +218,10 @@ export default function GuideSalesPage() {
           <Typography
             variant="caption"
             sx={{
-              color: isLight ? brandColors.primary : brandColors.secondary,
+              fontFamily: contenidoTokens.fonts.mono,
+              color: accentColor,
               fontWeight: 600,
-              fontSize: '0.8125rem',
+              fontSize: '0.78125rem',
             }}
           >
             {guia.testModeNotice}
@@ -116,304 +229,302 @@ export default function GuideSalesPage() {
         </Box>
       )}
 
-      {/* 1. CABECERA */}
-      <Box
+      {/* 1. HERO (con cuadrícula, portada 3D del producto y sin foto personal) */}
+      <FondoCuadricula
         component="section"
         sx={{
-          pt: { xs: 4, sm: 6, md: 9 },
-          pb: { xs: 6, md: 9 },
-          px: { xs: 2, sm: 3, md: 4 },
+          pt: { xs: 2.5, sm: 4, md: 5 },
+          pb: { xs: 4, sm: 6, md: 8.5 },
+          overflowX: 'clip',
         }}
       >
-        <Container maxWidth="md">
-          <Fade in timeout={400}>
-            <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
-              <Grid item xs={12} md={7}>
-                {/* Mobile author badge + eyebrow to keep CTA above the fold at 375px */}
-                <Stack
-                  direction="row"
-                  spacing={1.5}
-                  alignItems="center"
-                  sx={{ mb: { xs: 2, md: 2.5 } }}
-                >
-                  <Box
-                    sx={{
-                      display: { xs: 'block', md: 'none' },
-                      width: 56,
-                      height: 56,
-                      borderRadius: '50%',
-                      overflow: 'hidden',
-                      bgcolor: photoBg,
-                      border: 1,
-                      borderColor: alpha(accentColor, 0.25),
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Box
-                      component="img"
-                      src={encodedPhotoSrc}
-                      alt={guia.header.photoAlt}
-                      sx={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        objectPosition: '50% 10%',
-                        transform: 'scale(1.35)',
-                        display: 'block',
-                      }}
-                    />
-                  </Box>
+        <Container maxWidth="lg">
+          <Fade in timeout={250}>
+            <Box
+              data-testid="guia-hero"
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: { xs: '1fr', md: '1.1fr 0.9fr' },
+                gap: { xs: 3, md: 6 },
+                alignItems: 'center',
+              }}
+            >
+              <Box sx={{ minWidth: 0 }}>
+                <Etiqueta texto={guia.hero.eyebrow} />
 
-                  <Box>
-                    <Kicker color={accentColor} mono>
-                      {guia.header.eyebrow}
-                    </Kicker>
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        display: { xs: 'block', md: 'none' },
-                        color: mutedText,
-                        fontSize: '0.75rem',
-                        mt: 0.25,
-                      }}
-                    >
-                      {guia.header.authorCaption}
-                    </Typography>
-                  </Box>
-                </Stack>
-
-                <Typography
-                  variant="h1"
+                <Titular
+                  texto={guia.hero.titleBefore}
+                  nivel="hero"
                   component="h1"
                   sx={{
-                    fontSize: { xs: '1.875rem', sm: '2.5rem', md: '3rem' },
-                    fontWeight: 700,
-                    lineHeight: 1.12,
-                    letterSpacing: '-0.03em',
-                    color: 'text.primary',
-                    mb: 2,
-                    textWrap: 'balance',
+                    mt: { xs: 1.5, md: 2 },
+                    fontSize: 'clamp(2.2rem, 5vw, 4.35rem)',
                   }}
                 >
-                  {guia.header.title}
-                </Typography>
+                  {' '}
+                  <Resaltado texto={guia.hero.titleHighlight} conPunto />{' '}
+                  {guia.hero.titleAfter}
+                </Titular>
 
                 <Typography
-                  variant="body1"
                   sx={{
-                    fontSize: { xs: '1rem', md: '1.125rem' },
-                    lineHeight: 1.55,
-                    color: mutedText,
+                    fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+                    lineHeight: { xs: 1.48, md: 1.5 },
+                    color: secondaryTextColor,
+                    mt: { xs: 1.5, md: 2.25 },
                     maxWidth: 560,
-                    mb: { xs: 2.5, md: 3.5 },
                   }}
                 >
                   {guia.header.subtitle}
                 </Typography>
 
-                <GuidePaymentButtons align="left" />
-              </Grid>
-
-              {/* Desktop portrait */}
-              <Grid item xs={12} md={5} sx={{ display: { xs: 'none', md: 'block' } }}>
                 <Box
-                  sx={{
-                    borderRadius: 4,
-                    overflow: 'hidden',
-                    bgcolor: photoBg,
-                    border: 1,
-                    borderColor: alpha(accentColor, 0.2),
-                    aspectRatio: '4 / 5',
-                    display: 'flex',
-                    alignItems: 'flex-end',
-                    justifyContent: 'center',
-                  }}
+                  sx={{ mt: { xs: 2, md: 3 } }}
+                  data-testid="guia-hero-cta"
                 >
-                  <Box
-                    component="img"
-                    src={encodedPhotoSrc}
-                    alt={guia.header.photoAlt}
-                    sx={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: '50% 8%',
-                      display: 'block',
-                    }}
-                  />
+                  <GuidePaymentButtons align="left" />
                 </Box>
-              </Grid>
-            </Grid>
+              </Box>
+
+              <Box sx={{ minWidth: 0 }}>
+                <Box
+                  component="img"
+                  src={guia.coverImage}
+                  alt={guia.coverAlt}
+                  sx={{
+                    width: '100%',
+                    maxWidth: { xs: 280, sm: 360, md: 440 },
+                    height: 'auto',
+                    mx: 'auto',
+                    display: 'block',
+                  }}
+                />
+              </Box>
+            </Box>
           </Fade>
         </Container>
-      </Box>
+      </FondoCuadricula>
 
-      {/* 2. EL PROBLEMA */}
+      {/* 2. PROBLEMA + LO QUE TE LLEVAS */}
       <Box
         component="section"
         sx={{
-          py: { xs: 5, md: 7 },
-          px: { xs: 2, sm: 3, md: 4 },
-          borderTop: 1,
-          borderColor,
+          py: { xs: 4, md: 8.5 },
+          borderTop: `1px solid ${dividerColor}`,
         }}
       >
-        <Container maxWidth="md">
+        <Container maxWidth="lg">
+          <Etiqueta texto={guia.problemEditorial.eyebrow} />
+          <Titular
+            texto={guia.problemEditorial.titleText}
+            acento={guia.problemEditorial.titleAccent}
+            sx={{ mt: { xs: 1.5, md: 1.75 } }}
+          />
           <Typography
-            variant="h2"
-            component="h2"
             sx={{
-              fontSize: { xs: '1.5rem', sm: '1.875rem', md: '2.25rem' },
-              fontWeight: 700,
-              lineHeight: 1.2,
-              letterSpacing: '-0.02em',
-              color: 'text.primary',
-              mb: 2,
-              maxWidth: 680,
-            }}
-          >
-            {guia.problem.title}
-          </Typography>
-          <Typography
-            variant="body1"
-            sx={{
-              fontSize: { xs: '1rem', md: '1.125rem' },
-              lineHeight: 1.65,
-              color: mutedText,
-              maxWidth: 680,
+              fontSize: { xs: '0.96875rem', md: '1.125rem' },
+              lineHeight: 1.55,
+              color: secondaryTextColor,
+              mt: 1.25,
+              maxWidth: 640,
             }}
           >
             {guia.problem.description}
           </Typography>
+
+          <Box sx={{ mt: { xs: 3.5, md: 4.5 } }}>
+            <Etiqueta texto={guia.includedEditorial.eyebrow} tamano="chica" />
+          </Box>
+
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+              gap: { xs: 2, md: 2.5 },
+              mt: { xs: 2.5, md: 3 },
+            }}
+          >
+            {guia.includedEditorial.cards.map((card) => (
+              <TarjetaContenido
+                key={card.number}
+                sx={{
+                  height: '100%',
+                  p: { xs: 2.25, md: 3 },
+                }}
+              >
+                <Etiqueta texto={card.number} tamano="chica" />
+                <Typography
+                  component="h3"
+                  sx={{
+                    mt: 1.25,
+                    fontSize: { xs: '1.125rem', md: '1.25rem' },
+                    fontWeight: 800,
+                    lineHeight: 1.25,
+                    color: isDark ? brandColors.white : contenidoColors.tinta,
+                  }}
+                >
+                  {card.title}
+                </Typography>
+                <Typography
+                  sx={{
+                    mt: 1,
+                    fontSize: { xs: '0.9375rem', md: '0.96875rem' },
+                    lineHeight: 1.55,
+                    color: secondaryTextColor,
+                  }}
+                >
+                  {card.description}
+                </Typography>
+              </TarjetaContenido>
+            ))}
+          </Box>
+
+          <BloqueOscuro
+            etiqueta={guia.includedEditorial.highlightEyebrow}
+            sx={{ mt: { xs: 2.5, md: 3.5 } }}
+          >
+            <Typography
+              sx={{
+                fontSize: { xs: '1.0625rem', md: '1.3125rem' },
+                fontWeight: 700,
+                lineHeight: 1.4,
+                color: contenidoTokens.derived.superficieClara,
+                maxWidth: 720,
+              }}
+            >
+              {guia.includedEditorial.highlightText}
+            </Typography>
+            <Typography
+              sx={{
+                mt: 1.25,
+                fontSize: { xs: '0.875rem', md: '0.96875rem' },
+                lineHeight: 1.55,
+                color: contenidoTokens.derived.textoSecundarioOscuro,
+                maxWidth: 640,
+              }}
+            >
+              {guia.included.formatNote}
+            </Typography>
+          </BloqueOscuro>
         </Container>
       </Box>
 
-      {/* 3. LO QUE VAS A TENER */}
-      <Box
+      {/* 4. POR DENTRO DE LA GUÍA + LOS 5 PASOS (con cuadrícula) */}
+      <FondoCuadricula
         component="section"
         sx={{
-          py: { xs: 5, md: 7 },
-          px: { xs: 2, sm: 3, md: 4 },
+          py: { xs: 4.5, md: 8.5 },
+          borderTop: `1px solid ${dividerColor}`,
         }}
       >
-        <Container maxWidth="md">
+        <Container maxWidth="lg">
+          <Etiqueta texto={guia.preview.eyebrow} />
+          <Titular
+            texto={guia.preview.titleText}
+            acento={guia.preview.titleAccent}
+            sx={{ mt: { xs: 1.5, md: 1.75 } }}
+          />
           <Typography
-            variant="h2"
-            component="h2"
             sx={{
-              fontSize: { xs: '1.5rem', sm: '1.75rem', md: '2rem' },
-              fontWeight: 700,
-              letterSpacing: '-0.02em',
-              color: 'text.primary',
-              mb: 3,
+              fontSize: { xs: '0.96875rem', md: '1.125rem' },
+              lineHeight: 1.55,
+              color: secondaryTextColor,
+              mt: 1.25,
+              maxWidth: 660,
             }}
           >
-            {guia.included.title}
+            {guia.preview.description}
           </Typography>
 
-          <Stack spacing={1.5} sx={{ mb: 3 }}>
-            {guia.included.items.map((item) => (
-              <Paper
-                key={item}
-                elevation={0}
-                sx={{
-                  p: { xs: 2, sm: 2.5 },
-                  borderRadius: 2.5,
-                  bgcolor: cardBg,
-                  border: 1,
-                  borderColor,
-                }}
-              >
-                <Typography
-                  variant="body1"
-                  sx={{
-                    fontSize: { xs: '1rem', md: '1.0625rem' },
-                    fontWeight: 500,
-                    color: 'text.primary',
-                  }}
-                >
-                  {item}
-                </Typography>
-              </Paper>
+          <TarjetaContenido
+            sx={{
+              p: { xs: 1.25, sm: 2 },
+              mt: { xs: 2.5, md: 3.5 },
+            }}
+          >
+            <Box
+              component="img"
+              src={guia.preview.image}
+              alt={guia.preview.imageAlt}
+              sx={{
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                borderRadius: `${contenidoTokens.radii.burbuja}px`,
+              }}
+            />
+          </TarjetaContenido>
+
+          <Stack
+            direction="row"
+            flexWrap="wrap"
+            useFlexGap
+            spacing={1}
+            sx={{ mt: { xs: 2, md: 2.5 } }}
+          >
+            {guia.preview.pills.map((pill) => (
+              <Pildora key={pill} texto={pill} variante="gris" />
             ))}
           </Stack>
 
-          <Typography
-            variant="body2"
-            sx={{
-              color: mutedText,
-              fontSize: { xs: '0.9375rem', md: '1rem' },
-              lineHeight: 1.6,
-              maxWidth: 640,
-            }}
+          <Grid
+            container
+            spacing={{ xs: 1.75, md: 2.25 }}
+            sx={{ mt: { xs: 2, md: 3 } }}
           >
-            {guia.included.formatNote}
-          </Typography>
+            {guia.preview.steps.map((step) => (
+              <Grid item xs={12} sm={6} md={4} key={step.number}>
+                <TarjetaContenido
+                  sx={{
+                    height: '100%',
+                    p: { xs: 2, md: 2.5 },
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 2,
+                  }}
+                >
+                  <NumeroPaso
+                    numero={step.number}
+                    variante={step.number % 2 === 1 ? 'azul' : 'tinta'}
+                  />
+                  <Typography
+                    component="h3"
+                    sx={{
+                      fontSize: { xs: '1rem', md: '1.0625rem' },
+                      fontWeight: 800,
+                      lineHeight: 1.3,
+                      color: isDark ? brandColors.white : contenidoColors.tinta,
+                    }}
+                  >
+                    {step.title}
+                  </Typography>
+                </TarjetaContenido>
+              </Grid>
+            ))}
+          </Grid>
         </Container>
-      </Box>
-
-      {/* 4. RESALTADO */}
-      <Box
-        component="section"
-        sx={{
-          py: { xs: 3, md: 4 },
-          px: { xs: 2, sm: 3, md: 4 },
-        }}
-      >
-        <Container maxWidth="md">
-          <Paper
-            elevation={0}
-            sx={{
-              p: { xs: 3, sm: 4 },
-              borderRadius: 3,
-              bgcolor: highlightBg,
-              border: 1,
-              borderColor: highlightBorder,
-              textAlign: { xs: 'left', sm: 'center' },
-            }}
-          >
-            <Typography
-              variant="h3"
-              component="p"
-              sx={{
-                fontSize: { xs: '1.1875rem', sm: '1.375rem', md: '1.5rem' },
-                fontWeight: 600,
-                lineHeight: 1.4,
-                color: 'text.primary',
-                maxWidth: 680,
-                mx: { sm: 'auto' },
-              }}
-            >
-              {guia.highlight}
-            </Typography>
-          </Paper>
-        </Container>
-      </Box>
+      </FondoCuadricula>
 
       {/* 5. PREGUNTAS FRECUENTES */}
       <Box
         component="section"
         sx={{
-          py: { xs: 5, md: 7 },
-          px: { xs: 2, sm: 3, md: 4 },
+          py: { xs: 4, md: 8 },
+          borderTop: `1px solid ${dividerColor}`,
         }}
       >
-        <Container maxWidth="md">
-          <Typography
-            variant="h2"
-            component="h2"
-            sx={{
-              fontSize: { xs: '1.5rem', sm: '1.75rem', md: '2rem' },
-              fontWeight: 700,
-              letterSpacing: '-0.02em',
-              color: 'text.primary',
-              mb: 3,
-            }}
-          >
-            {guia.faq.title}
-          </Typography>
+        <Container maxWidth="lg">
+          <Etiqueta texto={guia.faqEditorial.eyebrow} />
+          <Titular
+            texto={guia.faqEditorial.titleText}
+            acento={guia.faqEditorial.titleAccent}
+            sx={{ mt: { xs: 1.5, md: 1.75 } }}
+          />
 
-          <Stack spacing={1.5}>
+          <Stack
+            spacing={1.5}
+            sx={{ mt: { xs: 2.5, md: 3.5 }, maxWidth: 820 }}
+          >
             {guia.faq.items.map((item, index) => {
               const panelId = `guia-faq-panel-${index}`;
               const headerId = `guia-faq-header-${index}`;
@@ -425,10 +536,12 @@ export default function GuideSalesPage() {
                   elevation={0}
                   slotProps={{ heading: { component: 'h3' } }}
                   sx={{
-                    bgcolor: cardBg,
-                    border: 1,
-                    borderColor,
-                    borderRadius: 2,
+                    bgcolor: isDark
+                      ? contenidoColors.oscuro
+                      : contenidoTokens.derived.superficieClara,
+                    backgroundImage: 'none',
+                    border: `1px solid ${dividerColor}`,
+                    borderRadius: `${contenidoTokens.radii.paso}px`,
                     overflow: 'hidden',
                     '&::before': { display: 'none' },
                   }}
@@ -437,23 +550,24 @@ export default function GuideSalesPage() {
                     expandIcon={<ExpandMoreIcon sx={{ color: accentColor }} />}
                     aria-controls={panelId}
                     id={headerId}
-                    sx={{ px: { xs: 2, sm: 2.5 }, py: 0.5 }}
+                    sx={{ px: { xs: 2, sm: 2.5 }, py: 0.75 }}
                   >
                     <Typography
                       sx={{
-                        fontWeight: 600,
-                        fontSize: { xs: '0.975rem', md: '1.05rem' },
-                        color: 'text.primary',
+                        fontWeight: 700,
+                        fontSize: { xs: '0.96875rem', md: '1.0625rem' },
+                        color: isDark ? brandColors.white : contenidoColors.tinta,
                       }}
                     >
                       {item.question}
                     </Typography>
                   </AccordionSummary>
-                  <AccordionDetails sx={{ px: { xs: 2, sm: 2.5 }, pt: 0, pb: 2.5 }}>
+                  <AccordionDetails
+                    sx={{ px: { xs: 2, sm: 2.5 }, pt: 0, pb: 2.5 }}
+                  >
                     <Typography
-                      variant="body2"
                       sx={{
-                        color: mutedText,
+                        color: secondaryTextColor,
                         fontSize: { xs: '0.9375rem', md: '1rem' },
                         lineHeight: 1.65,
                       }}
@@ -468,7 +582,7 @@ export default function GuideSalesPage() {
                               href={guia.whatsapp}
                               target="_blank"
                               rel="noopener noreferrer"
-                              sx={{ color: accentColor, fontWeight: 600 }}
+                              sx={{ color: accentColor, fontWeight: 700 }}
                             >
                               {item.linkLabel}
                             </Link>
@@ -476,7 +590,7 @@ export default function GuideSalesPage() {
                             <Link
                               component={NextLink}
                               href={item.linkHref ?? '/terminos-de-compra/'}
-                              sx={{ color: accentColor, fontWeight: 600 }}
+                              sx={{ color: accentColor, fontWeight: 700 }}
                             >
                               {item.linkLabel}
                             </Link>
@@ -493,61 +607,108 @@ export default function GuideSalesPage() {
         </Container>
       </Box>
 
-      {/* 6. CIERRE */}
+      {/* 5. VIDEO HORIZONTAL (16:9) */}
       <Box
         component="section"
         sx={{
-          pt: { xs: 3, md: 5 },
-          px: { xs: 2, sm: 3, md: 4 },
+          py: { xs: 4, md: 8 },
+          borderTop: `1px solid ${dividerColor}`,
         }}
       >
-        <Container maxWidth="md">
-          <Paper
-            elevation={0}
+        <Container maxWidth="lg">
+          <Etiqueta texto={guia.video.eyebrow} />
+          <Titular
+            texto={guia.video.titleText}
+            acento={guia.video.titleAccent}
+            sx={{ mt: { xs: 1.5, md: 1.75 } }}
+          />
+          <Typography
             sx={{
-              p: { xs: 3.5, sm: 5 },
-              borderRadius: 3,
-              bgcolor: cardBg,
-              border: 1,
-              borderColor,
-              textAlign: 'center',
+              fontSize: { xs: '0.96875rem', md: '1.125rem' },
+              lineHeight: 1.55,
+              color: secondaryTextColor,
+              mt: 1.25,
+              maxWidth: 640,
             }}
           >
-            <Typography
-              variant="h2"
-              component="h2"
+            {guia.video.description}
+          </Typography>
+
+          <Box
+            data-testid="guia-video-slot"
+            sx={{
+              mt: { xs: 2.5, md: 3.5 },
+              maxWidth: 880,
+              aspectRatio: '16 / 9',
+              borderRadius: `${contenidoTokens.radii.tarjeta}px`,
+              overflow: 'hidden',
+              border: `1px solid ${
+                isDark
+                  ? contenidoTokens.derived.bordeOscuroSutil
+                  : alpha(contenidoColors.tinta, 0.14)
+              }`,
+              bgcolor: contenidoColors.tinta,
+            }}
+          >
+            {renderVideoContent(
+              guia.video.url,
+              guia.video.titleText,
+              guia.video.durationLabel,
+              guia.video.placeholderTitle,
+              guia.video.placeholderSubtitle
+            )}
+          </Box>
+        </Container>
+      </Box>
+
+      {/* 6. CIERRE (sección azul completa) */}
+      <Box
+        component="section"
+        sx={{
+          bgcolor: brandColors.primary,
+          color: contenidoTokens.derived.superficieClara,
+          py: { xs: 4.5, md: 8.5 },
+          borderBottom: `1px solid ${alpha(brandColors.white, 0.16)}`,
+        }}
+      >
+        <Container maxWidth="lg">
+          <Titular
+            texto={guia.closingEditorial.titleText}
+            acento={guia.closingEditorial.titleAccent}
+            variante="oscuro"
+          />
+          <Typography
+            sx={{
+              color: contenidoTokens.derived.superficieClara,
+              fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+              lineHeight: 1.5,
+              maxWidth: 560,
+              mt: 1.5,
+            }}
+          >
+            {guia.closingEditorial.description}
+          </Typography>
+
+          <Box sx={{ mt: { xs: 2.5, md: 3.5 } }}>
+            <GuidePaymentButtons align="left" surface="blue" />
+          </Box>
+
+          <Box sx={{ mt: 3 }}>
+            <Link
+              component={NextLink}
+              href={guia.closing.termsHref}
               sx={{
-                fontSize: { xs: '1.625rem', sm: '2rem', md: '2.25rem' },
-                fontWeight: 700,
-                letterSpacing: '-0.02em',
-                color: 'text.primary',
-                mb: 2,
-                textWrap: 'balance',
+                color: alpha(brandColors.white, 0.82),
+                fontSize: '0.84375rem',
+                textDecoration: 'underline',
+                '&:hover': {
+                  color: contenidoTokens.derived.superficieClara,
+                },
               }}
             >
-              {guia.closing.title}
-            </Typography>
-
-            <GuidePaymentButtons align="center" />
-
-            <Box sx={{ mt: 3 }}>
-              <Link
-                component={NextLink}
-                href={guia.closing.termsHref}
-                variant="caption"
-                sx={{
-                  color: mutedText,
-                  fontSize: '0.8125rem',
-                  textDecoration: 'underline',
-                  '&:hover': {
-                    color: accentColor,
-                  },
-                }}
-              >
-                {guia.closing.termsLabel}
-              </Link>
-            </Box>
-          </Paper>
+              {guia.closing.termsLabel}
+            </Link>
+          </Box>
         </Container>
       </Box>
     </Box>

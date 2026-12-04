@@ -1024,8 +1024,7 @@ export const siteContent = {
     pagos: {
       stripe: {
         activo: true,
-        // Enlace de PRUEBA: cambiar por el enlace real antes de producción
-        url: 'https://buy.stripe.com/test_7sY6oJ78EguCeWu7PK1ZS00',
+        url: 'https://buy.stripe.com/aFa5kF4ZT6TgbNp39O1ck00',
       },
       mercadoPago: {
         // Se enciende cuando Mercado Pago esté verificado
@@ -1062,6 +1061,85 @@ export const siteContent = {
       photo: '/images/photos/web/guia-luis-david.jpg',
       photoAlt: 'Luis David',
       authorCaption: 'Por Luis David',
+    },
+    coverImage: '/images/guia/portada-guia.png',
+    coverAlt: 'Portada de la guía Tus posts listos con tu propio asistente de IA',
+    hero: {
+      eyebrow: 'Guía práctica · 5 pasos · PDF',
+      titleBefore: 'Tus posts',
+      titleHighlight: 'listos',
+      titleAfter: 'con tu propio asistente de IA',
+    },
+    video: {
+      eyebrow: 'Video · 1 a 2 minutos',
+      titleText: 'Mira la guía',
+      titleAccent: 'en 2 minutos',
+      description:
+        'Un recorrido rápido donde te enseño qué trae por dentro, cómo armas tu asistente y cómo sales con tu semana de publicaciones lista.',
+      url: '', // Pegar aquí la URL de YouTube/Vimeo o archivo MP4 cuando el video esté listo
+      durationLabel: '1–2 min · horizontal',
+      placeholderTitle: 'Video de presentación próximamente',
+      placeholderSubtitle:
+        'Espacio horizontal (16:9) listo para el video explicando la guía en 1 o 2 minutos.',
+    },
+    problemEditorial: {
+      eyebrow: 'El problema',
+      titleText: '¿No te da el tiempo para',
+      titleAccent: 'publicar?',
+    },
+    includedEditorial: {
+      eyebrow: 'Lo que te llevas',
+      cards: [
+        {
+          number: '01',
+          title: 'Tu asistente de IA',
+          description:
+            'Configurado paso a paso con lo que vendes, tu tono y tus clientes para que escriba como tú.',
+        },
+        {
+          number: '02',
+          title: 'Tu primer post y carrusel',
+          description:
+            'De la idea al carrusel listo para publicar, con guías claras y ejemplos reales.',
+        },
+        {
+          number: '03',
+          title: 'Tu semana de contenido',
+          description:
+            'Un sistema simple para dejar tus publicaciones de la semana listas en minutos, no en horas.',
+        },
+      ],
+      highlightEyebrow: 'Sin tecnicismos',
+      highlightText:
+        'Tú le cuentas qué vendes y tu propio asistente de IA te ayuda a escribirlo, sin programar y sin palabras raras.',
+    },
+    preview: {
+      eyebrow: 'Por dentro de la guía',
+      titleText: 'Así se ve',
+      titleAccent: 'por dentro',
+      description:
+        '45 páginas prácticas en 5 pasos con ejercicios, plantillas listas para usar y un plan de acción para aplicar desde hoy.',
+      image: '/images/guia/interior-guia.jpg',
+      imageAlt: 'Vista previa del índice de 21 secciones y la carta de bienvenida de la guía',
+      pills: ['45 páginas', '5 pasos guiados', 'Plantillas incluidas'],
+      steps: [
+        { number: 1, title: 'Crea tu asistente' },
+        { number: 2, title: 'Cuéntale de tu negocio' },
+        { number: 3, title: 'Tu tono, tu estilo y tus clientes' },
+        { number: 4, title: 'Tu primer post y tu carrusel' },
+        { number: 5, title: 'Tu semana de publicaciones' },
+      ],
+    },
+    faqEditorial: {
+      eyebrow: 'Dudas comunes',
+      titleText: 'Preguntas',
+      titleAccent: 'frecuentes',
+    },
+    closingEditorial: {
+      titleText: '¿Listo para recuperar',
+      titleAccent: 'tu tiempo?',
+      description:
+        'Descarga la guía, sigue los 5 pasos a tu ritmo y deja listas las publicaciones de tu negocio.',
     },
     problem: {
       title: '¿NO TE DA EL TIEMPO PARA PUBLICAR EN TUS REDES? 👀',
