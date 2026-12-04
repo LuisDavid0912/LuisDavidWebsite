@@ -45,7 +45,7 @@ export default function TalentoPage() {
       <FondoCuadricula
         component="section"
         sx={{
-          pt: { xs: 2.5, sm: 4, md: 5 },
+          pt: { xs: 2, sm: 4, md: 5 },
           pb: { xs: 4, sm: 6, md: 9 },
           overflowX: 'clip',
         }}

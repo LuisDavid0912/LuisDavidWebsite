@@ -71,8 +71,8 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
       <FondoCuadricula
         component="section"
         sx={{
-          pt: { xs: 2.5, sm: 4, md: 5 },
-          pb: { xs: 4, sm: 5.5, md: 8 },
+          pt: { xs: 2, sm: 4, md: 5 },
+          pb: { xs: 4, sm: 6, md: 9 },
           overflowX: 'clip',
         }}
       >
@@ -114,8 +114,7 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
                 component="h1"
                 sx={{
                   mt: { xs: 1.5, md: 2 },
-                  maxWidth: 900,
-                  fontSize: 'clamp(2.25rem, 5.4vw, 4.75rem)',
+                  maxWidth: 960,
                 }}
               />
 
@@ -195,7 +194,7 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
               <Titular
                 texto={resources.detail.aboutTitleText}
                 acento={resources.detail.aboutTitleAccent}
-                sx={{ mt: { xs: 1.5, md: 1.75 } }}
+                sx={{ mt: { xs: 1.75, md: 2 } }}
               />
 
               <Typography
@@ -338,7 +337,7 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
         <Box
           component="section"
           sx={{
-            py: { xs: 4, md: 7.5 },
+            py: { xs: 4, md: 8.5 },
             borderTop: `1px solid ${dividerColor}`,
           }}
         >
@@ -347,7 +346,7 @@ export default function ResourceDetailContent({ slug }: ResourceDetailContentPro
             <Titular
               texto={resources.detail.moreTitleText}
               acento={resources.detail.moreTitleAccent}
-              sx={{ mt: { xs: 1.5, md: 1.75 } }}
+              sx={{ mt: { xs: 1.75, md: 2 } }}
             />
 
             <Grid

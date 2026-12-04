@@ -1066,9 +1066,10 @@ export const siteContent = {
     coverAlt: 'Portada de la guía Tus posts listos con tu propio asistente de IA',
     hero: {
       eyebrow: 'Guía práctica · 5 pasos · PDF',
-      titleBefore: 'Tus posts',
-      titleHighlight: 'listos',
-      titleAfter: 'con tu propio asistente de IA',
+      titleBefore: 'Tus posts listos',
+      titleHighlight: 'con IA',
+      titleAfter: '',
+      lead: 'Con tu propio asistente de IA. Crea tus posts de Instagram y LinkedIn en 5 pasos, sin hacerlo todo a mano.',
     },
     video: {
       eyebrow: 'Video · 1 a 2 minutos',
@@ -1134,6 +1135,10 @@ export const siteContent = {
       eyebrow: 'Dudas comunes',
       titleText: 'Preguntas',
       titleAccent: 'frecuentes',
+      description: 'Las respuestas claras antes de descargar tu guía. Sin letras chiquitas.',
+      helpEyebrow: '¿Otra duda?',
+      helpText: 'Si tienes alguna pregunta sobre la guía o el pago, escríbeme directo y te respondo yo.',
+      helpCtaLabel: 'Escríbeme por WhatsApp',
     },
     closingEditorial: {
       titleText: '¿Listo para recuperar',

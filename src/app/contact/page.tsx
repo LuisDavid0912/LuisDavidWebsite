@@ -52,7 +52,7 @@ export default function ContactPage() {
       <FondoCuadricula
         component="section"
         sx={{
-          pt: { xs: 2.5, sm: 4, md: 5 },
+          pt: { xs: 2, sm: 4, md: 5 },
           pb: { xs: 4, sm: 6, md: 9 },
           overflowX: 'clip',
         }}
@@ -142,7 +142,7 @@ export default function ContactPage() {
       <Box
         component="section"
         id="contacto"
-        sx={{ pt: { xs: 4, md: 8.5 }, pb: { xs: 4.5, md: 9 } }}
+        sx={{ py: { xs: 4, md: 8.5 } }}
       >
         <Container maxWidth="lg">
           <Grid container spacing={{ xs: 3, md: 4 }} alignItems="flex-start">
@@ -152,7 +152,7 @@ export default function ContactPage() {
                 <Titular
                   texto={contact.formTitleText}
                   acento={contact.formTitleAccent}
-                  sx={{ mt: { xs: 1.5, md: 1.75 } }}
+                  sx={{ mt: { xs: 1.75, md: 2 } }}
                 />
                 <Typography
                   sx={{

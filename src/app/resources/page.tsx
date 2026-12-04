@@ -34,8 +34,8 @@ export default function ResourcesPage() {
       <FondoCuadricula
         component="section"
         sx={{
-          pt: { xs: 2.5, sm: 4, md: 5 },
-          pb: { xs: 4, sm: 5.5, md: 8 },
+          pt: { xs: 2, sm: 4, md: 5 },
+          pb: { xs: 4, sm: 6, md: 9 },
           overflowX: 'clip',
         }}
       >
@@ -129,7 +129,7 @@ export default function ResourcesPage() {
         component="section"
         id="newsletter"
         sx={{
-          py: { xs: 4, md: 8 },
+          py: { xs: 4, md: 8.5 },
           borderTop: `1px solid ${dividerColor}`,
         }}
       >

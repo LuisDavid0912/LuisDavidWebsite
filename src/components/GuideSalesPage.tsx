@@ -6,6 +6,7 @@ import {
   AccordionDetails,
   AccordionSummary,
   Box,
+  Button,
   Container,
   Fade,
   Grid,
@@ -233,8 +234,8 @@ export default function GuideSalesPage() {
       <FondoCuadricula
         component="section"
         sx={{
-          pt: { xs: 2.5, sm: 4, md: 5 },
-          pb: { xs: 4, sm: 6, md: 8.5 },
+          pt: { xs: 2, sm: 4, md: 5 },
+          pb: { xs: 4, sm: 6, md: 9 },
           overflowX: 'clip',
         }}
       >
@@ -256,26 +257,22 @@ export default function GuideSalesPage() {
                   texto={guia.hero.titleBefore}
                   nivel="hero"
                   component="h1"
-                  sx={{
-                    mt: { xs: 1.5, md: 2 },
-                    fontSize: 'clamp(2.2rem, 5vw, 4.35rem)',
-                  }}
+                  sx={{ mt: { xs: 1.5, md: 2 } }}
                 >
                   {' '}
-                  <Resaltado texto={guia.hero.titleHighlight} conPunto />{' '}
-                  {guia.hero.titleAfter}
+                  <Resaltado texto={guia.hero.titleHighlight} conPunto />
                 </Titular>
 
                 <Typography
                   sx={{
-                    fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+                    fontSize: { xs: '0.96875rem', md: '1.25rem' },
                     lineHeight: { xs: 1.48, md: 1.5 },
                     color: secondaryTextColor,
                     mt: { xs: 1.5, md: 2.25 },
                     maxWidth: 560,
                   }}
                 >
-                  {guia.header.subtitle}
+                  {guia.hero.lead}
                 </Typography>
 
                 <Box
@@ -318,12 +315,12 @@ export default function GuideSalesPage() {
           <Titular
             texto={guia.problemEditorial.titleText}
             acento={guia.problemEditorial.titleAccent}
-            sx={{ mt: { xs: 1.5, md: 1.75 } }}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
           />
           <Typography
             sx={{
-              fontSize: { xs: '0.96875rem', md: '1.125rem' },
-              lineHeight: 1.55,
+              fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+              lineHeight: 1.5,
               color: secondaryTextColor,
               mt: 1.25,
               maxWidth: 640,
@@ -413,7 +410,7 @@ export default function GuideSalesPage() {
       <FondoCuadricula
         component="section"
         sx={{
-          py: { xs: 4.5, md: 8.5 },
+          py: { xs: 4, md: 8.5 },
           borderTop: `1px solid ${dividerColor}`,
         }}
       >
@@ -422,12 +419,12 @@ export default function GuideSalesPage() {
           <Titular
             texto={guia.preview.titleText}
             acento={guia.preview.titleAccent}
-            sx={{ mt: { xs: 1.5, md: 1.75 } }}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
           />
           <Typography
             sx={{
-              fontSize: { xs: '0.96875rem', md: '1.125rem' },
-              lineHeight: 1.55,
+              fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+              lineHeight: 1.5,
               color: secondaryTextColor,
               mt: 1.25,
               maxWidth: 660,
@@ -505,105 +502,235 @@ export default function GuideSalesPage() {
         </Container>
       </FondoCuadricula>
 
-      {/* 5. PREGUNTAS FRECUENTES */}
+      {/* 4. PREGUNTAS FRECUENTES */}
       <Box
         component="section"
+        data-testid="guia-faq-section"
         sx={{
-          py: { xs: 4, md: 8 },
+          py: { xs: 4, md: 8.5 },
           borderTop: `1px solid ${dividerColor}`,
         }}
       >
         <Container maxWidth="lg">
-          <Etiqueta texto={guia.faqEditorial.eyebrow} />
-          <Titular
-            texto={guia.faqEditorial.titleText}
-            acento={guia.faqEditorial.titleAccent}
-            sx={{ mt: { xs: 1.5, md: 1.75 } }}
-          />
-
-          <Stack
-            spacing={1.5}
-            sx={{ mt: { xs: 2.5, md: 3.5 }, maxWidth: 820 }}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '5fr 7fr' },
+              gridTemplateRows: { md: 'auto 1fr' },
+              gridTemplateAreas: {
+                xs: "'header' 'list' 'help'",
+                md: "'header list' 'help list'",
+              },
+              columnGap: { xs: 0, md: 6 },
+              rowGap: { xs: 3, md: 3.5 },
+              alignItems: 'start',
+            }}
           >
-            {guia.faq.items.map((item, index) => {
-              const panelId = `guia-faq-panel-${index}`;
-              const headerId = `guia-faq-header-${index}`;
+            <Box sx={{ gridArea: 'header', minWidth: 0 }}>
+              <Etiqueta texto={guia.faqEditorial.eyebrow} />
+              <Titular
+                texto={guia.faqEditorial.titleText}
+                acento={guia.faqEditorial.titleAccent}
+                sx={{ mt: { xs: 1.75, md: 2 } }}
+              />
+              <Typography
+                sx={{
+                  fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+                  lineHeight: 1.5,
+                  color: secondaryTextColor,
+                  mt: 1.25,
+                  maxWidth: 420,
+                }}
+              >
+                {guia.faqEditorial.description}
+              </Typography>
+            </Box>
 
-              return (
-                <Accordion
-                  key={item.question}
-                  disableGutters
-                  elevation={0}
-                  slotProps={{ heading: { component: 'h3' } }}
+            <Box sx={{ gridArea: 'list', minWidth: 0 }}>
+              <Stack spacing={1.75}>
+                {guia.faq.items.map((item, index) => {
+                  const panelId = `guia-faq-panel-${index}`;
+                  const headerId = `guia-faq-header-${index}`;
+                  const itemNumber = String(index + 1).padStart(2, '0');
+
+                  return (
+                    <Accordion
+                      key={item.question}
+                      defaultExpanded={index === 0}
+                      disableGutters
+                      elevation={0}
+                      slotProps={{ heading: { component: 'h3' } }}
+                      sx={{
+                        bgcolor: isDark
+                          ? contenidoColors.oscuro
+                          : contenidoTokens.derived.superficieClara,
+                        backgroundImage: 'none',
+                        border: `1px solid ${dividerColor}`,
+                        borderRadius: `${contenidoTokens.radii.tarjeta}px`,
+                        overflow: 'hidden',
+                        transition: 'border-color 0.2s ease',
+                        '&::before': { display: 'none' },
+                        '&:hover, &.Mui-expanded': {
+                          borderColor: accentColor,
+                        },
+                      }}
+                    >
+                      <AccordionSummary
+                        expandIcon={
+                          <Box
+                            aria-hidden="true"
+                            sx={{
+                              width: 34,
+                              height: 34,
+                              borderRadius: '50%',
+                              border: `1px solid ${dividerColor}`,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: accentColor,
+                              flexShrink: 0,
+                            }}
+                          >
+                            <ExpandMoreIcon fontSize="small" />
+                          </Box>
+                        }
+                        aria-controls={panelId}
+                        id={headerId}
+                        sx={{
+                          px: { xs: 2.25, sm: 3, md: 3.5 },
+                          py: { xs: 1.35, md: 1.85 },
+                        }}
+                      >
+                        <Stack
+                          direction="row"
+                          spacing={1.75}
+                          alignItems="center"
+                          sx={{ pr: 1.5, minWidth: 0 }}
+                        >
+                          <Typography
+                            component="span"
+                            aria-hidden="true"
+                            sx={{
+                              fontFamily: contenidoTokens.fonts.mono,
+                              fontSize: '0.8125rem',
+                              fontWeight: 700,
+                              color: accentColor,
+                              minWidth: 26,
+                              flexShrink: 0,
+                            }}
+                          >
+                            {itemNumber}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontWeight: 700,
+                              fontSize: { xs: '1.03125rem', md: '1.15rem' },
+                              lineHeight: 1.35,
+                              color: isDark
+                                ? brandColors.white
+                                : contenidoColors.tinta,
+                            }}
+                          >
+                            {item.question}
+                          </Typography>
+                        </Stack>
+                      </AccordionSummary>
+                      <AccordionDetails
+                        sx={{
+                          px: { xs: 2.25, sm: 3, md: 3.5 },
+                          pl: { xs: 2.25, sm: '66px', md: '70px' },
+                          pt: 0,
+                          pb: { xs: 2.5, md: 3 },
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            color: secondaryTextColor,
+                            fontSize: { xs: '0.96875rem', md: '1.03125rem' },
+                            lineHeight: 1.7,
+                          }}
+                        >
+                          {'answer' in item ? (
+                            item.answer
+                          ) : (
+                            <>
+                              {item.answerBeforeLink}
+                              {item.linkType === 'whatsapp' ? (
+                                <Link
+                                  href={guia.whatsapp}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  sx={{ color: accentColor, fontWeight: 700 }}
+                                >
+                                  {item.linkLabel}
+                                </Link>
+                              ) : (
+                                <Link
+                                  component={NextLink}
+                                  href={item.linkHref ?? '/terminos-de-compra/'}
+                                  sx={{ color: accentColor, fontWeight: 700 }}
+                                >
+                                  {item.linkLabel}
+                                </Link>
+                              )}
+                              {item.answerAfterLink}
+                            </>
+                          )}
+                        </Typography>
+                      </AccordionDetails>
+                    </Accordion>
+                  );
+                })}
+              </Stack>
+            </Box>
+
+            <Box sx={{ gridArea: 'help', minWidth: 0, alignSelf: 'start' }}>
+              <BloqueOscuro etiqueta={guia.faqEditorial.helpEyebrow}>
+                <Typography
                   sx={{
-                    bgcolor: isDark
-                      ? contenidoColors.oscuro
-                      : contenidoTokens.derived.superficieClara,
-                    backgroundImage: 'none',
-                    border: `1px solid ${dividerColor}`,
-                    borderRadius: `${contenidoTokens.radii.paso}px`,
-                    overflow: 'hidden',
-                    '&::before': { display: 'none' },
+                    fontSize: { xs: '0.96875rem', md: '1.03125rem' },
+                    lineHeight: 1.55,
+                    color: contenidoTokens.derived.textoSecundarioOscuro,
                   }}
                 >
-                  <AccordionSummary
-                    expandIcon={<ExpandMoreIcon sx={{ color: accentColor }} />}
-                    aria-controls={panelId}
-                    id={headerId}
-                    sx={{ px: { xs: 2, sm: 2.5 }, py: 0.75 }}
-                  >
-                    <Typography
-                      sx={{
-                        fontWeight: 700,
-                        fontSize: { xs: '0.96875rem', md: '1.0625rem' },
-                        color: isDark ? brandColors.white : contenidoColors.tinta,
-                      }}
-                    >
-                      {item.question}
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails
-                    sx={{ px: { xs: 2, sm: 2.5 }, pt: 0, pb: 2.5 }}
-                  >
-                    <Typography
-                      sx={{
-                        color: secondaryTextColor,
-                        fontSize: { xs: '0.9375rem', md: '1rem' },
-                        lineHeight: 1.65,
-                      }}
-                    >
-                      {'answer' in item ? (
-                        item.answer
-                      ) : (
-                        <>
-                          {item.answerBeforeLink}
-                          {item.linkType === 'whatsapp' ? (
-                            <Link
-                              href={guia.whatsapp}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              sx={{ color: accentColor, fontWeight: 700 }}
-                            >
-                              {item.linkLabel}
-                            </Link>
-                          ) : (
-                            <Link
-                              component={NextLink}
-                              href={item.linkHref ?? '/terminos-de-compra/'}
-                              sx={{ color: accentColor, fontWeight: 700 }}
-                            >
-                              {item.linkLabel}
-                            </Link>
-                          )}
-                          {item.answerAfterLink}
-                        </>
-                      )}
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-              );
-            })}
-          </Stack>
+                  {guia.faqEditorial.helpText}
+                </Typography>
+
+                <Button
+                  component="a"
+                  href={guia.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outlined"
+                  fullWidth
+                  sx={{
+                    mt: 2.25,
+                    py: 1.25,
+                    px: 2.5,
+                    borderRadius: `${contenidoTokens.radii.boton}px`,
+                    borderColor: brandColors.secondary,
+                    color: brandColors.secondary,
+                    fontWeight: 800,
+                    fontSize: '0.9375rem',
+                    textTransform: 'none',
+                    '&:hover': {
+                      borderColor: brandColors.secondary,
+                      bgcolor: alpha(brandColors.secondary, 0.12),
+                    },
+                    '&:focus-visible': {
+                      outline: `2px solid ${brandColors.secondary}`,
+                      outlineOffset: 2,
+                    },
+                  }}
+                >
+                  {guia.faqEditorial.helpCtaLabel}
+                  <Box component="span" aria-hidden="true" sx={{ ml: 1 }}>
+                    →
+                  </Box>
+                </Button>
+              </BloqueOscuro>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
@@ -611,7 +738,7 @@ export default function GuideSalesPage() {
       <Box
         component="section"
         sx={{
-          py: { xs: 4, md: 8 },
+          py: { xs: 4, md: 8.5 },
           borderTop: `1px solid ${dividerColor}`,
         }}
       >
@@ -620,12 +747,12 @@ export default function GuideSalesPage() {
           <Titular
             texto={guia.video.titleText}
             acento={guia.video.titleAccent}
-            sx={{ mt: { xs: 1.5, md: 1.75 } }}
+            sx={{ mt: { xs: 1.75, md: 2 } }}
           />
           <Typography
             sx={{
-              fontSize: { xs: '0.96875rem', md: '1.125rem' },
-              lineHeight: 1.55,
+              fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+              lineHeight: 1.5,
               color: secondaryTextColor,
               mt: 1.25,
               maxWidth: 640,
@@ -667,7 +794,7 @@ export default function GuideSalesPage() {
         sx={{
           bgcolor: brandColors.primary,
           color: contenidoTokens.derived.superficieClara,
-          py: { xs: 4.5, md: 8.5 },
+          py: { xs: 4, md: 8.5 },
           borderBottom: `1px solid ${alpha(brandColors.white, 0.16)}`,
         }}
       >

@@ -91,7 +91,7 @@ export default function GuidePaymentButtons({
                 fontWeight: 800,
                 fontSize: { xs: '1rem', md: '1.0625rem' },
                 px: 3.25,
-                py: { xs: 1.4, md: 1.65 },
+                py: { xs: 1.4, md: 1.75 },
                 borderRadius: `${contenidoTokens.radii.boton}px`,
                 width: { xs: '100%', sm: 'auto' },
                 minWidth: { sm: 220 },
