@@ -6,7 +6,6 @@ import {
   Button,
   Container,
   Fade,
-  Grid,
   Link as MuiLink,
   Stack,
   Typography,
@@ -33,6 +32,9 @@ export default function ContactPage() {
     ? contenidoTokens.derived.textoSecundarioOscuro
     : contenidoColors.grisTexto;
   const accentColor = isDark ? brandColors.secondary : brandColors.primary;
+  const dividerColor = isDark
+    ? contenidoTokens.derived.bordeOscuroSutil
+    : contenidoColors.borde;
 
   const handleScrollToForm = () => {
     const el = document.getElementById('contacto');
@@ -46,6 +48,7 @@ export default function ContactPage() {
       sx={{
         bgcolor: isDark ? contenidoColors.tinta : brandColors.white,
         color: isDark ? brandColors.white : contenidoColors.tinta,
+        overflowX: 'clip',
       }}
     >
       {/* 1. HERO (con cuadrícula) */}
@@ -109,6 +112,11 @@ export default function ContactPage() {
                       bgcolor: darken(brandColors.primary, 0.15),
                       boxShadow: 'none',
                     },
+                    '&.Mui-focusVisible, &:focus-visible': {
+                      outline: '2px solid',
+                      outlineColor: brandColors.secondary,
+                      outlineOffset: 2,
+                    },
                   }}
                 >
                   {contact.hero.ctaLabel}
@@ -124,10 +132,19 @@ export default function ContactPage() {
                 <MuiLink
                   href={`mailto:${contact.email}`}
                   sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    minHeight: { xs: 44, sm: 'auto' },
                     fontWeight: 700,
                     fontSize: '1rem',
                     color: accentColor,
-                    py: 0.25,
+                    py: 0.5,
+                    '&.Mui-focusVisible, &:focus-visible': {
+                      outline: '2px solid',
+                      outlineColor: accentColor,
+                      outlineOffset: 3,
+                      borderRadius: '4px',
+                    },
                   }}
                 >
                   {contact.email}
@@ -142,17 +159,35 @@ export default function ContactPage() {
       <Box
         component="section"
         id="contacto"
-        sx={{ py: { xs: 4, md: 8.5 } }}
+        sx={{
+          py: { xs: 4.5, md: 8.5 },
+          borderTop: `1px solid ${dividerColor}`,
+        }}
       >
         <Container maxWidth="lg">
-          <Grid container spacing={{ xs: 3, md: 4 }} alignItems="flex-start">
-            <Grid item xs={12} md={7} sx={{ order: { xs: 1, md: 2 } }}>
-              <TarjetaContenido sx={{ p: { xs: 2.25, md: 3.5 } }}>
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+              gap: { xs: 3, md: 4 },
+              alignItems: 'stretch',
+            }}
+          >
+            <Box sx={{ order: { xs: 1, md: 2 }, minWidth: 0, display: 'flex' }}>
+              <TarjetaContenido
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  p: { xs: 2.5, md: 4 },
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
                 <Etiqueta texto={contact.formEyebrow} />
                 <Titular
                   texto={contact.formTitleText}
                   acento={contact.formTitleAccent}
-                  sx={{ mt: { xs: 1.75, md: 2 } }}
+                  sx={{ mt: { xs: 1.5, md: 1.75 } }}
                 />
                 <Typography
                   sx={{
@@ -169,46 +204,58 @@ export default function ContactPage() {
 
                 <LeadCaptureForm variant="contact" />
               </TarjetaContenido>
-            </Grid>
+            </Box>
 
-            <Grid item xs={12} md={5} sx={{ order: { xs: 2, md: 1 } }}>
+            <Box sx={{ order: { xs: 2, md: 1 }, minWidth: 0, display: 'flex' }}>
               <BloqueOscuro
-                etiqueta={contact.qualificationLabel}
-                sx={{ p: { xs: 2.5, md: 3.5 } }}
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  p: { xs: 2.5, md: 4 },
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                }}
               >
-                <Stack spacing={1.75} sx={{ mt: 1 }}>
-                  {contact.qualificationPlainItems.map((item) => (
-                    <Stack
-                      key={item}
-                      direction="row"
-                      spacing={1.5}
-                      alignItems="flex-start"
-                    >
-                      <CheckCircleOutlineIcon
-                        aria-hidden="true"
-                        sx={{
-                          color: brandColors.secondary,
-                          fontSize: '1.25rem',
-                          mt: 0.2,
-                          flexShrink: 0,
-                        }}
-                      />
-                      <Typography
-                        sx={{
-                          fontSize: { xs: '0.9375rem', md: '1rem' },
-                          lineHeight: 1.5,
-                          color: contenidoTokens.derived.superficieClara,
-                        }}
+                <Box>
+                  <Etiqueta texto={contact.qualificationLabel} oscuro />
+                  <Stack
+                    spacing={{ xs: 2, md: 2.5 }}
+                    sx={{ mt: { xs: 2, md: 3 } }}
+                  >
+                    {contact.qualificationPlainItems.map((item) => (
+                      <Stack
+                        key={item}
+                        direction="row"
+                        spacing={1.5}
+                        alignItems="flex-start"
                       >
-                        {item}
-                      </Typography>
-                    </Stack>
-                  ))}
-                </Stack>
+                        <CheckCircleOutlineIcon
+                          aria-hidden="true"
+                          sx={{
+                            color: brandColors.secondary,
+                            fontSize: '1.25rem',
+                            mt: 0.25,
+                            flexShrink: 0,
+                          }}
+                        />
+                        <Typography
+                          sx={{
+                            fontSize: { xs: '0.9375rem', md: '1rem' },
+                            lineHeight: 1.55,
+                            color: contenidoTokens.derived.superficieClara,
+                          }}
+                        >
+                          {item}
+                        </Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Box>
 
                 <Box
                   sx={{
-                    mt: 3,
+                    mt: { xs: 3, md: 4 },
                     pt: 2.5,
                     borderTop: `1px solid ${contenidoTokens.derived.bordeOscuroSutil}`,
                   }}
@@ -225,6 +272,9 @@ export default function ContactPage() {
                   <MuiLink
                     href={`mailto:${contact.email}`}
                     sx={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      minHeight: { xs: 44, sm: 'auto' },
                       color: brandColors.secondary,
                       fontWeight: 700,
                       fontSize: '0.9375rem',
@@ -232,14 +282,20 @@ export default function ContactPage() {
                       '&:hover': {
                         textDecoration: 'underline',
                       },
+                      '&.Mui-focusVisible, &:focus-visible': {
+                        outline: '2px solid',
+                        outlineColor: brandColors.secondary,
+                        outlineOffset: 3,
+                        borderRadius: '4px',
+                      },
                     }}
                   >
                     {contact.email}
                   </MuiLink>
                 </Box>
               </BloqueOscuro>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 

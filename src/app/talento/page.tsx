@@ -252,7 +252,8 @@ export default function TalentoPage() {
                     fontSize: { xs: '1.1875rem', md: '1.625rem' },
                     color: brandColors.secondary,
                     textTransform: 'uppercase',
-                    lineHeight: 1.08,
+                    lineHeight: 1.18,
+                    pt: '0.14em',
                   }}
                 >
                   {program.title}

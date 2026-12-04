@@ -590,7 +590,8 @@ export default function AboutPage() {
                     fontSize: { xs: '1.125rem', md: '1.625rem' },
                     color: brandColors.secondary,
                     textTransform: 'uppercase',
-                    lineHeight: 1.05,
+                    lineHeight: 1.18,
+                    pt: '0.14em',
                   }}
                 >
                   {item.title}

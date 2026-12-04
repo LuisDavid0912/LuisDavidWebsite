@@ -41,8 +41,9 @@ export default function Titular({
           fontFamily: contenidoTokens.fonts.display,
           fontWeight: 400,
           textTransform: 'uppercase',
-          lineHeight: { xs: 1.06, md: 1.02 },
+          lineHeight: { xs: 1.16, md: 1.12 },
           letterSpacing: '0.005em',
+          pt: '0.2em',
           fontSize:
             nivel === 'hero'
               ? 'clamp(2.75rem, 7.6vw, 6.75rem)'
