@@ -6,15 +6,15 @@ import {
   Button,
   Container,
   Fade,
-  Grid,
   Link as MuiLink,
   Stack,
   Typography,
 } from '@mui/material';
 import { alpha, darken, useTheme } from '@mui/material/styles';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import {
   BloqueOscuro,
-  ComparaManoIA,
   Etiqueta,
   FondoCuadricula,
   Pildora,
@@ -29,16 +29,29 @@ export default function AboutPage() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
   const { about } = siteContent;
+  const primaryTextColor = isDark ? brandColors.white : contenidoColors.tinta;
   const secondaryTextColor = isDark
     ? contenidoTokens.derived.textoSecundarioOscuro
     : contenidoColors.grisTexto;
   const accentColor = isDark ? brandColors.secondary : brandColors.primary;
+  const dividerColor = isDark
+    ? contenidoTokens.derived.bordeOscuroSutil
+    : contenidoColors.borde;
+  const manualLabel = about.approach.comparison.manual.etiqueta.replace(
+    /^[×✓]\s*/,
+    ''
+  );
+  const conIALabel = about.approach.comparison.conIA.etiqueta.replace(
+    /^[×✓]\s*/,
+    ''
+  );
 
   return (
     <Box
       sx={{
         bgcolor: isDark ? contenidoColors.tinta : brandColors.white,
         color: isDark ? brandColors.white : contenidoColors.tinta,
+        overflowX: 'clip',
       }}
     >
       {/* 1. HERO (con cuadrícula) */}
@@ -122,6 +135,11 @@ export default function AboutPage() {
                         bgcolor: darken(brandColors.primary, 0.15),
                         boxShadow: 'none',
                       },
+                      '&.Mui-focusVisible, &:focus-visible': {
+                        outline: '2px solid',
+                        outlineColor: brandColors.secondary,
+                        outlineOffset: 2,
+                      },
                     }}
                   >
                     {about.hero.primaryCta.label}
@@ -138,10 +156,19 @@ export default function AboutPage() {
                     component={NextLink}
                     href={about.hero.secondaryLink.href}
                     sx={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      minHeight: { xs: 44, sm: 'auto' },
                       fontWeight: 700,
                       fontSize: '1rem',
                       color: accentColor,
-                      py: 0.25,
+                      py: 0.5,
+                      '&.Mui-focusVisible, &:focus-visible': {
+                        outline: '2px solid',
+                        outlineColor: accentColor,
+                        outlineOffset: 3,
+                        borderRadius: '4px',
+                      },
                     }}
                   >
                     {about.hero.secondaryLink.label}
@@ -181,95 +208,328 @@ export default function AboutPage() {
       {/* 2. MI HISTORIA */}
       <Box
         component="section"
-        sx={{ pt: { xs: 4, md: 8.5 }, pb: { xs: 3, md: 8.5 } }}
+        sx={{
+          py: { xs: 4.5, md: 9 },
+          borderTop: `1px solid ${dividerColor}`,
+        }}
       >
         <Container maxWidth="lg">
           <Etiqueta texto={about.story.eyebrow} />
           <Titular
             texto={about.story.titleText}
             acento={about.story.titleAccent}
-            sx={{ mt: { xs: 1.75, md: 2 } }}
+            sx={{ mt: { xs: 1.75, md: 2 }, maxWidth: 960 }}
           />
 
-          <Stack
-            spacing={1.75}
-            sx={{ mt: { xs: 1.75, md: 2.5 }, maxWidth: 680 }}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1.15fr 0.85fr' },
+              gap: { xs: 3, md: 6 },
+              alignItems: 'start',
+              mt: { xs: 3, md: 4.5 },
+            }}
           >
-            {about.story.paragraphs.map((paragraph) => (
-              <Typography
-                key={paragraph}
+            <Box sx={{ minWidth: 0, maxWidth: 600 }}>
+              {about.story.paragraphs[0] ? (
+                <Typography
+                  sx={{
+                    fontSize: { xs: '1.0625rem', md: '1.3125rem' },
+                    fontWeight: 600,
+                    lineHeight: 1.55,
+                    color: primaryTextColor,
+                  }}
+                >
+                  {about.story.paragraphs[0]}
+                </Typography>
+              ) : null}
+
+              <Box
+                aria-hidden="true"
                 sx={{
-                  fontSize: { xs: '0.96875rem', md: '1.125rem' },
-                  lineHeight: 1.55,
-                  color: secondaryTextColor,
+                  width: 48,
+                  height: 2,
+                  bgcolor: accentColor,
+                  my: { xs: 2, md: 2.75 },
+                }}
+              />
+
+              <Stack spacing={2}>
+                {about.story.paragraphs.slice(1).map((paragraph) => (
+                  <Typography
+                    key={paragraph}
+                    sx={{
+                      fontSize: { xs: '0.96875rem', md: '1.0625rem' },
+                      lineHeight: 1.7,
+                      color: secondaryTextColor,
+                    }}
+                  >
+                    {paragraph}
+                  </Typography>
+                ))}
+              </Stack>
+            </Box>
+
+            <Box sx={{ minWidth: 0 }}>
+              <BloqueOscuro
+                sx={{
+                  bgcolor: isDark
+                    ? contenidoColors.azulNoche
+                    : contenidoColors.tinta,
+                  border: isDark ? `2px solid ${brandColors.primary}` : 'none',
+                  p: { xs: 2.75, md: 4 },
                 }}
               >
-                {paragraph}
-              </Typography>
-            ))}
-          </Stack>
-
-          <BloqueOscuro
-            etiqueta={about.story.darkBlockLabel}
-            texto={about.story.darkBlockText}
-            sx={{ mt: { xs: 2.25, md: 3.5 } }}
-          />
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  justifyContent="space-between"
+                  spacing={2}
+                  sx={{ mb: 2 }}
+                >
+                  <Etiqueta texto={about.story.darkBlockLabel} oscuro />
+                  <Box
+                    aria-hidden="true"
+                    sx={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: '50%',
+                      bgcolor: brandColors.secondary,
+                      flexShrink: 0,
+                    }}
+                  />
+                </Stack>
+                <Typography
+                  sx={{
+                    fontSize: { xs: '1.0625rem', md: '1.25rem' },
+                    fontWeight: 600,
+                    lineHeight: 1.55,
+                    color: contenidoTokens.derived.superficieClara,
+                  }}
+                >
+                  {about.story.darkBlockText}
+                </Typography>
+              </BloqueOscuro>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
       {/* 3. MI ENFOQUE */}
-      <Box component="section" sx={{ py: { xs: 3, md: 8.5 } }}>
+      <Box
+        component="section"
+        sx={{
+          py: { xs: 4.5, md: 9 },
+          borderTop: `1px solid ${dividerColor}`,
+        }}
+      >
         <Container maxWidth="lg">
           <Etiqueta texto={about.approach.eyebrow} />
           <Titular
             texto={about.approach.titleText}
             acento={about.approach.titleAccent}
-            sx={{ mt: { xs: 1.75, md: 2 } }}
+            sx={{ mt: { xs: 1.75, md: 2 }, maxWidth: 960 }}
           />
 
-          <ComparaManoIA
-            manual={about.approach.comparison.manual}
-            conIA={about.approach.comparison.conIA}
-            sx={{ mt: { xs: 2, md: 3.5 } }}
-          />
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+              gap: { xs: 2, md: 3 },
+              mt: { xs: 3, md: 4.5 },
+            }}
+          >
+            <TarjetaContenido
+              variante="normal"
+              sx={{
+                height: '100%',
+                p: { xs: 2.5, md: 3.5 },
+                bgcolor: isDark
+                  ? alpha(contenidoColors.oscuro, 0.72)
+                  : contenidoTokens.derived.superficieClara,
+              }}
+            >
+              <Stack
+                direction="row"
+                spacing={1.5}
+                alignItems="center"
+                sx={{ mb: 2 }}
+              >
+                <Box
+                  aria-hidden="true"
+                  sx={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: '50%',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    bgcolor: alpha(
+                      contenidoColors.rojoAlerta,
+                      isDark ? 0.16 : 0.1
+                    ),
+                    color: contenidoColors.rojoAlerta,
+                  }}
+                >
+                  <CloseRoundedIcon sx={{ fontSize: 18 }} aria-hidden="true" />
+                </Box>
+                <Typography
+                  component="p"
+                  sx={{
+                    fontFamily: contenidoTokens.fonts.mono,
+                    fontWeight: 700,
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    color: secondaryTextColor,
+                    m: 0,
+                  }}
+                >
+                  {manualLabel}
+                </Typography>
+              </Stack>
+              <Typography
+                sx={{
+                  fontSize: { xs: '0.96875rem', md: '1.0625rem' },
+                  lineHeight: 1.65,
+                  color: secondaryTextColor,
+                }}
+              >
+                {about.approach.comparison.manual.texto}
+              </Typography>
+            </TarjetaContenido>
 
-          <Grid
-            container
-            spacing={{ xs: 1.5, md: 2 }}
-            sx={{ mt: { xs: 1.5, md: 2 } }}
+            <TarjetaContenido
+              variante="destacada"
+              sx={{
+                height: '100%',
+                p: { xs: 2.5, md: 3.5 },
+                bgcolor: isDark
+                  ? contenidoColors.azulNoche
+                  : contenidoTokens.derived.superficieClara,
+              }}
+            >
+              <Stack
+                direction="row"
+                spacing={1.5}
+                alignItems="center"
+                sx={{ mb: 2 }}
+              >
+                <Box
+                  aria-hidden="true"
+                  sx={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: '50%',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    bgcolor: accentColor,
+                    color: isDark
+                      ? contenidoColors.tinta
+                      : contenidoTokens.derived.superficieClara,
+                  }}
+                >
+                  <CheckRoundedIcon sx={{ fontSize: 18 }} aria-hidden="true" />
+                </Box>
+                <Typography
+                  component="p"
+                  sx={{
+                    fontFamily: contenidoTokens.fonts.mono,
+                    fontWeight: 700,
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    color: accentColor,
+                    m: 0,
+                  }}
+                >
+                  {conIALabel}
+                </Typography>
+              </Stack>
+              <Typography
+                sx={{
+                  fontSize: { xs: '1rem', md: '1.125rem' },
+                  fontWeight: 600,
+                  lineHeight: 1.6,
+                  color: isDark
+                    ? contenidoTokens.derived.superficieClara
+                    : contenidoColors.tinta,
+                }}
+              >
+                {about.approach.comparison.conIA.texto}
+              </Typography>
+            </TarjetaContenido>
+          </Box>
+
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+              columnGap: { xs: 0, md: 4, lg: 5 },
+              rowGap: { xs: 0, md: 4 },
+              mt: { xs: 4, md: 6 },
+            }}
           >
             {about.approach.principles.map((item, index) => (
-              <Grid item xs={12} md={4} key={item.id}>
-                <TarjetaContenido sx={{ height: '100%' }}>
-                  <Pildora
-                    texto={item.number}
-                    variante={index % 2 === 0 ? 'azul' : 'negra'}
-                  />
+              <Box
+                key={item.id}
+                sx={{
+                  borderTop: `1px solid ${dividerColor}`,
+                  pt: { xs: 2.5, md: 3 },
+                  pb: {
+                    xs: index === about.approach.principles.length - 1 ? 0 : 2.5,
+                    md: 0,
+                  },
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '52px 1fr', md: '1fr' },
+                  columnGap: { xs: 2, md: 0 },
+                  rowGap: { xs: 0, md: 1.5 },
+                  alignItems: 'start',
+                  minWidth: 0,
+                }}
+              >
+                <Typography
+                  component="span"
+                  aria-hidden="true"
+                  sx={{
+                    fontFamily: contenidoTokens.fonts.display,
+                    fontWeight: 400,
+                    fontSize: { xs: '2.25rem', md: '3rem' },
+                    lineHeight: 0.95,
+                    color: accentColor,
+                  }}
+                >
+                  {item.number}
+                </Typography>
+                <Box sx={{ minWidth: 0 }}>
                   <Typography
                     component="h3"
                     sx={{
-                      fontSize: { xs: '1.0625rem', md: '1.1875rem' },
+                      fontSize: { xs: '1.125rem', md: '1.25rem' },
                       fontWeight: 800,
                       lineHeight: 1.25,
-                      mt: 1.5,
                       mb: 0.75,
+                      color: primaryTextColor,
                     }}
                   >
                     {item.title}
                   </Typography>
                   <Typography
                     sx={{
-                      fontSize: { xs: '0.875rem', md: '0.9375rem' },
-                      lineHeight: 1.5,
+                      fontSize: { xs: '0.9375rem', md: '0.96875rem' },
+                      lineHeight: 1.6,
                       color: secondaryTextColor,
                     }}
                   >
                     {item.description}
                   </Typography>
-                </TarjetaContenido>
-              </Grid>
+                </Box>
+              </Box>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box>
 
@@ -279,7 +539,7 @@ export default function AboutPage() {
         sx={{
           bgcolor: contenidoColors.tinta,
           color: contenidoTokens.derived.superficieClara,
-          py: { xs: 3.5, md: 8.5 },
+          py: { xs: 4.5, md: 8.5 },
           borderTop: isDark
             ? `1px solid ${contenidoTokens.derived.bordeOscuroSutil}`
             : 'none',
@@ -309,7 +569,7 @@ export default function AboutPage() {
           </Typography>
 
           <Stack
-            spacing={{ xs: 1.25, md: 1.5 }}
+            spacing={{ xs: 2, md: 1.75 }}
             sx={{ mt: { xs: 2.25, md: 3.5 } }}
           >
             {about.areas.items.map((item) => (
@@ -318,7 +578,7 @@ export default function AboutPage() {
                 sx={{
                   display: 'grid',
                   gridTemplateColumns: { xs: '1fr', md: '230px 1fr' },
-                  gap: { xs: 0.5, md: 2 },
+                  gap: { xs: 1, md: 2.5 },
                   alignItems: 'center',
                 }}
               >
@@ -341,8 +601,8 @@ export default function AboutPage() {
                     bgcolor: contenidoColors.azulNoche,
                     border: `2px solid ${brandColors.primary}`,
                     borderRadius: `${contenidoTokens.radii.paso}px`,
-                    px: { xs: 1.5, md: 2.25 },
-                    py: { xs: 1.25, md: 1.75 },
+                    px: { xs: 2, md: 2.5 },
+                    py: { xs: 1.75, md: 2 },
                   }}
                 >
                   <Etiqueta
@@ -368,55 +628,89 @@ export default function AboutPage() {
       </Box>
 
       {/* 5. MI COMPROMISO */}
-      <Box component="section" sx={{ py: { xs: 3.5, md: 8 } }}>
+      <Box component="section" sx={{ py: { xs: 4.5, md: 8.5 } }}>
         <Container maxWidth="lg">
-          <TarjetaContenido sx={{ p: { xs: 2.25, md: 4 } }}>
-            <Etiqueta texto={about.commitment.eyebrow} />
-            <Typography
+          <TarjetaContenido sx={{ p: { xs: 2.75, md: 4.5 } }}>
+            <Box
               sx={{
-                fontSize: { xs: '1.0625rem', md: '1.3125rem' },
-                lineHeight: 1.55,
-                fontWeight: 500,
-                maxWidth: 740,
-                mt: 1.75,
+                display: 'grid',
+                gridTemplateColumns: { xs: '1fr', md: '1fr auto' },
+                gap: { xs: 2.5, md: 5 },
+                alignItems: 'end',
               }}
             >
-              {about.commitment.quote}
-            </Typography>
+              <Box sx={{ minWidth: 0 }}>
+                <Etiqueta texto={about.commitment.eyebrow} />
+                <Typography
+                  component="span"
+                  aria-hidden="true"
+                  sx={{
+                    display: 'block',
+                    fontFamily: contenidoTokens.fonts.accent,
+                    fontStyle: 'italic',
+                    fontWeight: 700,
+                    fontSize: { xs: '2.75rem', md: '3.75rem' },
+                    lineHeight: 0.65,
+                    color: alpha(accentColor, isDark ? 0.45 : 0.25),
+                    mt: { xs: 2, md: 2.5 },
+                    mb: 0.5,
+                  }}
+                >
+                  “
+                </Typography>
+                <Typography
+                  sx={{
+                    fontSize: { xs: '1.0625rem', md: '1.3125rem' },
+                    lineHeight: 1.55,
+                    fontWeight: 500,
+                    maxWidth: 680,
+                    color: primaryTextColor,
+                  }}
+                >
+                  {about.commitment.quote}
+                </Typography>
+              </Box>
 
-            <Stack
-              direction="row"
-              spacing={2}
-              alignItems="baseline"
-              flexWrap="wrap"
-              useFlexGap
-              sx={{ mt: 2.5 }}
-            >
-              <Typography
-                component="span"
+              <Box
                 sx={{
-                  fontFamily: contenidoTokens.fonts.accent,
-                  fontStyle: 'italic',
-                  fontWeight: 700,
-                  fontSize: { xs: '1.375rem', md: '1.75rem' },
-                  color: accentColor,
+                  minWidth: 0,
+                  pt: { xs: 2, md: 0 },
+                  pl: { xs: 0, md: 4 },
+                  borderTop: { xs: `1px solid ${dividerColor}`, md: 'none' },
+                  borderLeft: { xs: 'none', md: `1px solid ${dividerColor}` },
+                  textAlign: { xs: 'left', md: 'right' },
                 }}
               >
-                {about.commitment.signature}
-              </Typography>
-              <Typography
-                component="span"
-                sx={{
-                  fontFamily: contenidoTokens.fonts.mono,
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: secondaryTextColor,
-                }}
-              >
-                {about.commitment.role}
-              </Typography>
-            </Stack>
+                <Typography
+                  component="p"
+                  sx={{
+                    fontFamily: contenidoTokens.fonts.accent,
+                    fontStyle: 'italic',
+                    fontWeight: 700,
+                    fontSize: { xs: '1.5rem', md: '1.875rem' },
+                    lineHeight: 1.15,
+                    color: accentColor,
+                    m: 0,
+                  }}
+                >
+                  {about.commitment.signature}
+                </Typography>
+                <Typography
+                  component="p"
+                  sx={{
+                    fontFamily: contenidoTokens.fonts.mono,
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    color: secondaryTextColor,
+                    mt: 0.75,
+                    mb: 0,
+                  }}
+                >
+                  {about.commitment.role}
+                </Typography>
+              </Box>
+            </Box>
           </TarjetaContenido>
         </Container>
       </Box>
@@ -494,12 +788,21 @@ export default function AboutPage() {
               component={NextLink}
               href={about.closing.secondaryLink.href}
               sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                minHeight: { xs: 44, sm: 'auto' },
                 fontWeight: 700,
                 fontSize: '1rem',
                 color: contenidoTokens.derived.superficieClara,
                 textDecoration: 'none',
                 '&:hover': {
                   textDecoration: 'underline',
+                },
+                '&.Mui-focusVisible, &:focus-visible': {
+                  outline: '2px solid',
+                  outlineColor: brandColors.secondary,
+                  outlineOffset: 3,
+                  borderRadius: '4px',
                 },
               }}
             >
