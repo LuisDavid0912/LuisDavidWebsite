@@ -26,3 +26,5 @@ export { default as GuidePaymentButtons } from './GuidePaymentButtons';
 export { default as GuideSalesPage } from './GuideSalesPage';
 export { default as GuidePromoBanner } from './GuidePromoBanner';
 export { default as ThankYouContent } from './ThankYouContent';
+export { default as CalBooking } from './CalBooking';
+export type { CalBookingProps } from './CalBooking';

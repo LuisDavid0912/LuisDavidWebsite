@@ -1348,6 +1348,8 @@ export const siteContent = {
     precio: 1500,
     moneda: 'MXN',
     calUrl: 'https://cal.com/luisdavidmag/diagnostico-1-1',
+    calLink: 'luisdavidmag/diagnostico-1-1',
+    openAtIso: '2026-12-26T16:00:00Z',
     waitlistSource: 'waitlist-diagnostico-1-1',
     whatsapp: 'https://wa.me/529511685129',
     meta: {
@@ -1361,11 +1363,12 @@ export const siteContent = {
         open: 'Diagnóstico 1:1 · 60 minutos',
         sold_out: 'Diagnóstico 1:1 · Plazas agotadas',
       },
-      titleBefore: '¿En qué se te va',
+      titleBefore: '¿En qué se te',
+      titleSecondLineBefore: 'va',
       titleHighlight: 'el tiempo?',
       lead: 'En 60 minutos revisamos juntos tu negocio para que sepas qué te quita más tiempo y qué automatizar primero.',
       priceLine:
-        '$1,500 MXN · Pago único · Solo 8 plazas fundadoras (2 por semana, lunes y jueves).',
+        'Pago único · Solo 8 plazas fundadoras (2 por semana, lunes y jueves).',
       pills: ['60 minutos', 'Google Meet', 'Solo 8 plazas'],
       ctaByStatus: {
         waitlist: 'Apuntarme a la lista',
@@ -1381,10 +1384,11 @@ export const siteContent = {
       eyebrow: 'El problema',
       titleText: '¿Sientes que el día no te',
       titleAccent: 'alcanza?',
-      description: '¿Sientes que el día no te alcanza para atender tu negocio?',
+      description:
+        'Entre mensajes, pedidos, pendientes y cuentas, se te va el día operando y te queda poco tiempo para vender y atender bien a tus clientes.',
       highlightEyebrow: 'Te entiendo',
       highlightQuote:
-        '“Te entiendo: hacer todo a mano no te deja atender a tus clientes.”',
+        'Hacer todo a mano no te deja atender a tus clientes.',
       highlightNote:
         'Solo 8 plazas fundadoras (2 por semana, lunes y jueves) para revisar tu negocio con calma y entregarte tu plan escrito en 48 horas.',
     },
@@ -1399,23 +1403,24 @@ export const siteContent = {
           number: 1,
           title: 'Formulario previo',
           description:
-            'Formulario previo para conocer tu negocio antes de entrar.',
+            'Me cuentas de tu negocio antes de entrar, para no perder tiempo en la llamada.',
         },
         {
           number: 2,
           title: 'Videollamada de 60 minutos',
-          description: 'Videollamada de 60 minutos por Google Meet.',
+          description: 'Por Google Meet, desde tu celular o computadora.',
         },
         {
           number: 3,
           title: 'Plan escrito en 48 horas',
           description:
-            'Tu plan escrito en 48 horas con tus 3 prioridades en orden.',
+            'Te entrego tus 3 prioridades en orden para que sepas qué automatizar primero.',
         },
         {
           number: 4,
           title: 'Seguimiento por WhatsApp',
-          description: '7 días para escribirme tus dudas por WhatsApp.',
+          description:
+            'Tienes 7 días después de la sesión para escribirme tus dudas.',
         },
       ],
     },
@@ -1439,7 +1444,7 @@ export const siteContent = {
     },
     action: {
       policyNote:
-        'Pago seguro con Stripe. Si te surge algo, avísame con 24 horas de anticipación y movemos tu sesión.',
+        'El pago lo procesa Stripe: tu tarjeta nunca pasa por mi sitio. Si te surge algo, avísame con 24 horas de anticipación y movemos tu sesión.',
       waitlist: {
         eyebrow: 'Lista de espera',
         titleText: 'Entérate antes que',
@@ -1449,8 +1454,7 @@ export const siteContent = {
         buttonLabel: 'Apuntarme a la lista',
         successMessage:
           '¡Listo! Ya estás en la lista de espera. Te aviso antes que nadie cuando abran las 8 plazas.',
-        disclaimer:
-          'Sin spam. Solo te escribo para avisarte cuando abra la agenda del Diagnóstico 1:1.',
+        disclaimer: '',
         formAriaLabel: 'Formulario de lista de espera para Diagnóstico 1:1',
       },
       open: {
@@ -1463,6 +1467,14 @@ export const siteContent = {
           'Calendario de reserva para Diagnóstico 1:1 con Luis David',
         fallbackPrompt: '¿No carga el calendario aquí?',
         fallbackCtaLabel: 'Abrir calendario en una pestaña nueva',
+        loadingLabel: 'Cargando calendario de reserva',
+        timeoutFallbackMessage:
+          'El calendario está tardando en cargar. Puedes abrirlo directamente en una pestaña nueva para elegir tu fecha y hora.',
+        timeoutFallbackCtaLabel: 'Abrir el calendario',
+        timeoutFallbackAriaLabel:
+          'Abrir el calendario de Diagnóstico 1:1 en una pestaña nueva',
+        previewDevNotice:
+          'Vista previa local (?preview=cal): mostrando el calendario antes de la fecha de apertura.',
       },
       soldOut: {
         eyebrow: 'Plazas agotadas',
@@ -1473,8 +1485,7 @@ export const siteContent = {
         buttonLabel: 'Apuntarme a la lista',
         successMessage:
           '¡Listo! Ya estás en la lista. Te aviso primero cuando vuelva a abrir plazas.',
-        disclaimer:
-          'Sin spam. Solo te aviso cuando vuelvan a abrir lugares para el Diagnóstico 1:1.',
+        disclaimer: '',
         formAriaLabel:
           'Formulario de lista de espera para próximas plazas de Diagnóstico 1:1',
       },

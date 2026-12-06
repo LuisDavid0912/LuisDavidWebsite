@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import NextLink from 'next/link';
 import {
   Accordion,
@@ -28,8 +29,9 @@ import {
   TarjetaContenido,
   Titular,
 } from '@/components/contenido';
+import CalBooking from '@/components/CalBooking';
 import LeadCaptureForm from '@/components/forms/LeadCaptureForm';
-import { siteContent } from '@/content/site';
+import { siteContent, type SessionStatus } from '@/content/site';
 import { formatGuidePrice } from '@/lib/guidePayments';
 import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
 
@@ -37,7 +39,30 @@ export default function SessionSalesPage() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
   const { sesion } = siteContent;
-  const estado = sesion.estado;
+
+  const [isOpenByDateOrPreview, setIsOpenByDateOrPreview] = useState(false);
+  const [isDevPreview, setIsDevPreview] = useState(false);
+
+  useEffect(() => {
+    const openTimestamp = Date.parse(sesion.openAtIso);
+    const hasReachedOpenDate =
+      !Number.isNaN(openTimestamp) && Date.now() >= openTimestamp;
+    const isPreviewCal =
+      process.env.NODE_ENV === 'development' &&
+      new URLSearchParams(window.location.search).get('preview') === 'cal';
+
+    if (hasReachedOpenDate || isPreviewCal) {
+      setIsOpenByDateOrPreview(true);
+      setIsDevPreview(isPreviewCal && !hasReachedOpenDate);
+    }
+  }, [sesion.openAtIso]);
+
+  const estado: SessionStatus =
+    sesion.estado === 'sold_out'
+      ? 'sold_out'
+      : sesion.estado === 'open' || isOpenByDateOrPreview
+        ? 'open'
+        : 'waitlist';
 
   const secondaryTextColor = isDark
     ? contenidoTokens.derived.textoSecundarioOscuro
@@ -51,9 +76,6 @@ export default function SessionSalesPage() {
   const formattedPrice = formatGuidePrice(sesion.precio, sesion.moneda);
   const heroEyebrow = sesion.hero.eyebrowByStatus[estado];
   const heroCtaLabel = sesion.hero.ctaByStatus[estado];
-  const calEmbedUrl = `${sesion.calUrl}?embed=true&theme=${
-    isDark ? 'dark' : 'light'
-  }&layout=month_view`;
 
   return (
     <Box
@@ -62,6 +84,31 @@ export default function SessionSalesPage() {
         color: primaryTextColor,
       }}
     >
+      {isDevPreview && (
+        <Box
+          sx={{
+            bgcolor: isDark
+              ? contenidoColors.azulNoche
+              : alpha(brandColors.primary, 0.08),
+            borderBottom: `1px solid ${dividerColor}`,
+            py: 1,
+            px: 2,
+            textAlign: 'center',
+          }}
+        >
+          <Typography
+            variant="caption"
+            sx={{
+              fontFamily: contenidoTokens.fonts.mono,
+              color: accentColor,
+              fontWeight: 600,
+              fontSize: '0.78125rem',
+            }}
+          >
+            {sesion.action.open.previewDevNotice}
+          </Typography>
+        </Box>
+      )}
       {/* 1. HERO (con cuadrícula y foto personal) */}
       <FondoCuadricula
         component="section"
@@ -77,7 +124,7 @@ export default function SessionSalesPage() {
               data-testid="sesion-hero"
               sx={{
                 display: 'grid',
-                gridTemplateColumns: { xs: '1fr', md: '1.1fr 0.9fr' },
+                gridTemplateColumns: { xs: '1fr', md: '1.25fr 0.75fr' },
                 gap: { xs: 3, md: 6 },
                 alignItems: 'center',
               }}
@@ -89,10 +136,20 @@ export default function SessionSalesPage() {
                   texto={sesion.hero.titleBefore}
                   nivel="hero"
                   component="h1"
-                  sx={{ mt: { xs: 1.5, md: 2 } }}
+                  sx={{
+                    mt: { xs: 1.5, md: 2 },
+                    fontSize: {
+                      xs: 'clamp(2.5rem, 11vw, 3.5rem)',
+                      sm: 'clamp(3rem, 7.6vw, 4.5rem)',
+                      md: 'clamp(3.25rem, 5.8vw, 5.75rem)',
+                    },
+                  }}
                 >
-                  {' '}
-                  <Resaltado texto={sesion.hero.titleHighlight} />
+                  <Box component="br" />
+                  <Box component="span" sx={{ whiteSpace: { md: 'nowrap' } }}>
+                    {sesion.hero.titleSecondLineBefore}{' '}
+                    <Resaltado texto={sesion.hero.titleHighlight} />
+                  </Box>
                 </Titular>
 
                 <Typography
@@ -381,7 +438,189 @@ export default function SessionSalesPage() {
         </Container>
       </Box>
 
-      {/* 3. ¿ES PARA TI? (comparativa de 2 columnas) */}
+      {/* 3. ACCIÓN PRINCIPAL SEGÚN ESTADO (waitlist | open | sold_out) */}
+      <Box
+        id="accion-sesion"
+        component="section"
+        data-testid="sesion-action-section"
+        sx={{
+          borderTop: `1px solid ${dividerColor}`,
+          scrollMarginTop: '88px',
+        }}
+      >
+        <FondoCuadricula
+          sx={{
+            py: { xs: 4, md: 8.5 },
+          }}
+        >
+          <Container maxWidth="lg">
+          {estado === 'waitlist' && (
+            <>
+              <Etiqueta texto={sesion.action.waitlist.eyebrow} />
+              <Titular
+                texto={sesion.action.waitlist.titleText}
+                acento={sesion.action.waitlist.titleAccent}
+                sx={{ mt: { xs: 1.75, md: 2 } }}
+              />
+              <Typography
+                sx={{
+                  fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+                  lineHeight: 1.55,
+                  color: secondaryTextColor,
+                  mt: 1.25,
+                  maxWidth: 680,
+                }}
+              >
+                {sesion.action.waitlist.subtitle}
+              </Typography>
+              <Typography
+                sx={{
+                  mt: 1.5,
+                  fontFamily: contenidoTokens.fonts.mono,
+                  fontSize: { xs: '0.8125rem', md: '0.875rem' },
+                  fontWeight: 600,
+                  color: accentColor,
+                }}
+              >
+                {sesion.hero.priceLine}
+              </Typography>
+
+              <TarjetaContenido
+                variante="destacada"
+                sx={{
+                  maxWidth: 680,
+                  mt: { xs: 2.5, md: 3.5 },
+                  p: { xs: 2.5, sm: 3.5, md: 4 },
+                }}
+              >
+                <LeadCaptureForm
+                  source={sesion.waitlistSource}
+                  buttonLabel={sesion.action.waitlist.buttonLabel}
+                  successMessage={sesion.action.waitlist.successMessage}
+                  disclaimer={sesion.action.waitlist.disclaimer}
+                  ariaLabel={sesion.action.waitlist.formAriaLabel}
+                />
+              </TarjetaContenido>
+
+              <Typography
+                variant="caption"
+                sx={{
+                  display: 'block',
+                  mt: 1.75,
+                  color: secondaryTextColor,
+                  fontSize: '0.84375rem',
+                  lineHeight: 1.5,
+                  maxWidth: 680,
+                }}
+              >
+                {sesion.action.policyNote}
+              </Typography>
+            </>
+          )}
+
+          {estado === 'open' && (
+            <>
+              <Etiqueta texto={sesion.action.open.eyebrow} />
+              <Titular
+                texto={sesion.action.open.titleText}
+                acento={sesion.action.open.titleAccent}
+                sx={{ mt: { xs: 1.75, md: 2 } }}
+              />
+              <Typography
+                sx={{
+                  fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+                  lineHeight: 1.5,
+                  color: secondaryTextColor,
+                  mt: 1.25,
+                  maxWidth: 660,
+                }}
+              >
+                {sesion.action.open.description}
+              </Typography>
+
+              <TarjetaContenido
+                variante="consejo"
+                sx={{
+                  mt: { xs: 2.5, md: 3 },
+                  p: { xs: 2, md: 2.5 },
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontSize: { xs: '0.9375rem', md: '1rem' },
+                    fontWeight: 600,
+                    lineHeight: 1.5,
+                    color: primaryTextColor,
+                  }}
+                >
+                  {sesion.action.policyNote}
+                </Typography>
+              </TarjetaContenido>
+
+              <TarjetaContenido
+                sx={{
+                  mt: 2.5,
+                  p: { xs: 1, sm: 1.5, md: 2 },
+                  overflow: 'hidden',
+                }}
+              >
+                <CalBooking calLink={sesion.calLink} />
+              </TarjetaContenido>
+            </>
+          )}
+
+          {estado === 'sold_out' && (
+            <>
+              <Etiqueta texto={sesion.action.soldOut.eyebrow} />
+              <Titular
+                texto={sesion.action.soldOut.titleText}
+                acento={sesion.action.soldOut.titleAccent}
+                sx={{ mt: { xs: 1.75, md: 2 } }}
+              />
+
+              <TarjetaContenido
+                variante="alerta"
+                sx={{
+                  maxWidth: 680,
+                  mt: { xs: 2.5, md: 3 },
+                  p: { xs: 2.25, md: 3 },
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontSize: { xs: '1rem', md: '1.125rem' },
+                    fontWeight: 700,
+                    lineHeight: 1.5,
+                    color: primaryTextColor,
+                  }}
+                >
+                  {sesion.action.soldOut.alertMessage}
+                </Typography>
+              </TarjetaContenido>
+
+              <TarjetaContenido
+                variante="normal"
+                sx={{
+                  maxWidth: 680,
+                  mt: 2.5,
+                  p: { xs: 2.5, sm: 3.5, md: 4 },
+                }}
+              >
+                <LeadCaptureForm
+                  source={sesion.waitlistSource}
+                  buttonLabel={sesion.action.soldOut.buttonLabel}
+                  successMessage={sesion.action.soldOut.successMessage}
+                  disclaimer={sesion.action.soldOut.disclaimer}
+                  ariaLabel={sesion.action.soldOut.formAriaLabel}
+                />
+              </TarjetaContenido>
+            </>
+          )}
+          </Container>
+        </FondoCuadricula>
+      </Box>
+
+      {/* 4. ¿ES PARA TI? (comparativa de 2 columnas) */}
       <Box
         component="section"
         sx={{
@@ -506,230 +745,6 @@ export default function SessionSalesPage() {
             </Grid>
           </Grid>
         </Container>
-      </Box>
-
-      {/* 4. ACCIÓN PRINCIPAL SEGÚN ESTADO (waitlist | open | sold_out) */}
-      <Box
-        id="accion-sesion"
-        component="section"
-        data-testid="sesion-action-section"
-        sx={{
-          borderTop: `1px solid ${dividerColor}`,
-          scrollMarginTop: '88px',
-        }}
-      >
-        <FondoCuadricula
-          sx={{
-            py: { xs: 4, md: 8.5 },
-          }}
-        >
-          <Container maxWidth="lg">
-          {estado === 'waitlist' && (
-            <>
-              <Etiqueta texto={sesion.action.waitlist.eyebrow} />
-              <Titular
-                texto={sesion.action.waitlist.titleText}
-                acento={sesion.action.waitlist.titleAccent}
-                sx={{ mt: { xs: 1.75, md: 2 } }}
-              />
-              <Typography
-                sx={{
-                  fontSize: { xs: '0.96875rem', md: '1.1875rem' },
-                  lineHeight: 1.55,
-                  color: secondaryTextColor,
-                  mt: 1.25,
-                  maxWidth: 680,
-                }}
-              >
-                {sesion.action.waitlist.subtitle}
-              </Typography>
-              <Typography
-                sx={{
-                  mt: 1.5,
-                  fontFamily: contenidoTokens.fonts.mono,
-                  fontSize: { xs: '0.8125rem', md: '0.875rem' },
-                  fontWeight: 600,
-                  color: accentColor,
-                }}
-              >
-                {sesion.hero.priceLine}
-              </Typography>
-
-              <TarjetaContenido
-                variante="destacada"
-                sx={{
-                  maxWidth: 680,
-                  mt: { xs: 2.5, md: 3.5 },
-                  p: { xs: 2.5, sm: 3.5, md: 4 },
-                }}
-              >
-                <LeadCaptureForm
-                  source={sesion.waitlistSource}
-                  buttonLabel={sesion.action.waitlist.buttonLabel}
-                  successMessage={sesion.action.waitlist.successMessage}
-                  disclaimer={sesion.action.waitlist.disclaimer}
-                  ariaLabel={sesion.action.waitlist.formAriaLabel}
-                />
-              </TarjetaContenido>
-
-              <Typography
-                variant="caption"
-                sx={{
-                  display: 'block',
-                  mt: 1.75,
-                  color: secondaryTextColor,
-                  fontSize: '0.84375rem',
-                  lineHeight: 1.5,
-                  maxWidth: 680,
-                }}
-              >
-                {sesion.action.policyNote}
-              </Typography>
-            </>
-          )}
-
-          {estado === 'open' && (
-            <>
-              <Etiqueta texto={sesion.action.open.eyebrow} />
-              <Titular
-                texto={sesion.action.open.titleText}
-                acento={sesion.action.open.titleAccent}
-                sx={{ mt: { xs: 1.75, md: 2 } }}
-              />
-              <Typography
-                sx={{
-                  fontSize: { xs: '0.96875rem', md: '1.1875rem' },
-                  lineHeight: 1.5,
-                  color: secondaryTextColor,
-                  mt: 1.25,
-                  maxWidth: 660,
-                }}
-              >
-                {sesion.action.open.description}
-              </Typography>
-
-              <TarjetaContenido
-                variante="consejo"
-                sx={{
-                  maxWidth: 960,
-                  mt: { xs: 2.5, md: 3 },
-                  p: { xs: 2, md: 2.5 },
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: { xs: '0.9375rem', md: '1rem' },
-                    fontWeight: 600,
-                    lineHeight: 1.5,
-                    color: primaryTextColor,
-                  }}
-                >
-                  {sesion.action.policyNote}
-                </Typography>
-              </TarjetaContenido>
-
-              <TarjetaContenido
-                sx={{
-                  maxWidth: 960,
-                  mt: 2.5,
-                  p: { xs: 1, sm: 1.5 },
-                  overflow: 'hidden',
-                }}
-              >
-                <Box
-                  component="iframe"
-                  src={calEmbedUrl}
-                  title={sesion.action.open.iframeTitle}
-                  loading="lazy"
-                  sx={{
-                    width: '100%',
-                    minHeight: { xs: 640, md: 700 },
-                    border: 0,
-                    display: 'block',
-                    borderRadius: `${contenidoTokens.radii.burbuja}px`,
-                  }}
-                />
-              </TarjetaContenido>
-
-              <Stack
-                direction={{ xs: 'column', sm: 'row' }}
-                spacing={1}
-                alignItems={{ xs: 'flex-start', sm: 'center' }}
-                sx={{ mt: 2 }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: '0.9375rem',
-                    color: secondaryTextColor,
-                  }}
-                >
-                  {sesion.action.open.fallbackPrompt}
-                </Typography>
-                <Link
-                  href={sesion.calUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{
-                    color: accentColor,
-                    fontWeight: 700,
-                    fontSize: '0.9375rem',
-                  }}
-                >
-                  {sesion.action.open.fallbackCtaLabel} →
-                </Link>
-              </Stack>
-            </>
-          )}
-
-          {estado === 'sold_out' && (
-            <>
-              <Etiqueta texto={sesion.action.soldOut.eyebrow} />
-              <Titular
-                texto={sesion.action.soldOut.titleText}
-                acento={sesion.action.soldOut.titleAccent}
-                sx={{ mt: { xs: 1.75, md: 2 } }}
-              />
-
-              <TarjetaContenido
-                variante="alerta"
-                sx={{
-                  maxWidth: 680,
-                  mt: { xs: 2.5, md: 3 },
-                  p: { xs: 2.25, md: 3 },
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: { xs: '1rem', md: '1.125rem' },
-                    fontWeight: 700,
-                    lineHeight: 1.5,
-                    color: primaryTextColor,
-                  }}
-                >
-                  {sesion.action.soldOut.alertMessage}
-                </Typography>
-              </TarjetaContenido>
-
-              <TarjetaContenido
-                variante="normal"
-                sx={{
-                  maxWidth: 680,
-                  mt: 2.5,
-                  p: { xs: 2.5, sm: 3.5, md: 4 },
-                }}
-              >
-                <LeadCaptureForm
-                  source={sesion.waitlistSource}
-                  buttonLabel={sesion.action.soldOut.buttonLabel}
-                  successMessage={sesion.action.soldOut.successMessage}
-                  disclaimer={sesion.action.soldOut.disclaimer}
-                  ariaLabel={sesion.action.soldOut.formAriaLabel}
-                />
-              </TarjetaContenido>
-            </>
-          )}
-          </Container>
-        </FondoCuadricula>
       </Box>
 
       {/* 5. PREGUNTAS FRECUENTES */}

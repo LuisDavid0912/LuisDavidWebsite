@@ -466,17 +466,19 @@ export default function LeadCaptureForm({
       </Stack>
 
       {/* Disclaimer */}
-      <Typography
-        variant="body2"
-        sx={{
-          mt: 2,
-          color: 'text.secondary',
-          textAlign: isCompact ? { xs: 'center', md: 'left' } : 'center',
-          fontSize: { xs: '0.75rem', md: '0.8125rem' },
-        }}
-      >
-        {disclaimer}
-      </Typography>
+      {disclaimer ? (
+        <Typography
+          variant="body2"
+          sx={{
+            mt: 2,
+            color: 'text.secondary',
+            textAlign: isCompact ? { xs: 'center', md: 'left' } : 'center',
+            fontSize: { xs: '0.75rem', md: '0.8125rem' },
+          }}
+        >
+          {disclaimer}
+        </Typography>
+      ) : null}
     </Box>
   );
 }
