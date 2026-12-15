@@ -1,4 +1,4 @@
-export type SessionStatus = 'waitlist' | 'open' | 'sold_out';
+export type SessionStatus = 'open' | 'sold_out';
 
 export interface ResourceProductItem {
   readonly id: string;
@@ -190,7 +190,7 @@ export const siteContent = {
         description:
           '60 minutos para encontrar juntos qué te quita más tiempo y qué automatizar primero.',
         price: '$1,500 MXN',
-        disponible: false,
+        disponible: true,
         soonLabel: 'Muy pronto',
         linkLabel: 'Ver el diagnóstico 1:1',
         href: '/sesion/',
@@ -779,11 +779,6 @@ export const siteContent = {
         'Aquí iré sumando mis guías, sesiones y futuros productos para negocios.',
       emptyMessage: 'Muy pronto habrá nuevos recursos disponibles aquí.',
       sessionStatusOverrides: {
-        waitlist: {
-          statusPill: 'Lista de espera',
-          statusVariant: 'gris' as const,
-          ctaLabel: 'Ver lista de espera',
-        },
         open: {
           statusPill: 'Disponible · 8 plazas',
           statusVariant: 'azul' as const,
@@ -830,8 +825,8 @@ export const siteContent = {
             'En 60 minutos revisamos juntos tu negocio para que sepas qué te quita más tiempo y qué automatizar primero.',
           priceLabel: '$1,500 MXN',
           formatPill: 'Google Meet · 60 min',
-          statusPill: 'Lista de espera',
-          statusVariant: 'gris',
+          statusPill: 'Disponible · 8 plazas',
+          statusVariant: 'azul',
           statusSync: 'sesion',
           highlights: [
             'Formulario previo + videollamada de 60 min por Google Meet',
@@ -1344,12 +1339,10 @@ export const siteContent = {
   // =============================================
 
   sesion: {
-    estado: 'waitlist' as SessionStatus,
+    estado: 'open' as SessionStatus,
     precio: 1500,
     moneda: 'MXN',
-    calUrl: 'https://cal.com/luisdavidmag/diagnostico-1-1',
     calLink: 'luisdavidmag/diagnostico-1-1',
-    openAtIso: '2026-12-26T16:00:00Z',
     waitlistSource: 'waitlist-diagnostico-1-1',
     whatsapp: 'https://wa.me/529511685129',
     meta: {
@@ -1359,7 +1352,6 @@ export const siteContent = {
     },
     hero: {
       eyebrowByStatus: {
-        waitlist: 'Diagnóstico 1:1 · Lista de espera',
         open: 'Diagnóstico 1:1 · 60 minutos',
         sold_out: 'Diagnóstico 1:1 · Plazas agotadas',
       },
@@ -1371,7 +1363,6 @@ export const siteContent = {
         'Pago único · Solo 8 plazas fundadoras (2 por semana, lunes y jueves).',
       pills: ['60 minutos', 'Google Meet', 'Solo 8 plazas'],
       ctaByStatus: {
-        waitlist: 'Apuntarme a la lista',
         open: 'RESERVA TU DIAGNÓSTICO',
         sold_out: 'Apuntarme a la lista',
       },
@@ -1445,36 +1436,18 @@ export const siteContent = {
     action: {
       policyNote:
         'El pago lo procesa Stripe: tu tarjeta nunca pasa por mi sitio. Si te surge algo, avísame con 24 horas de anticipación y movemos tu sesión.',
-      waitlist: {
-        eyebrow: 'Lista de espera',
-        titleText: 'Entérate antes que',
-        titleAccent: 'nadie',
-        subtitle:
-          'Descubre qué te quita más tiempo y qué automatizar primero. Abro solo 8 plazas el sábado 26 de diciembre a las 10:00 h (centro de México). Quien está en la lista se entera antes que nadie y elige primero su día y su hora.',
-        buttonLabel: 'Apuntarme a la lista',
-        successMessage:
-          '¡Listo! Ya estás en la lista de espera. Te aviso antes que nadie cuando abran las 8 plazas.',
-        disclaimer: '',
-        formAriaLabel: 'Formulario de lista de espera para Diagnóstico 1:1',
-      },
       open: {
         eyebrow: 'Reserva tu lugar',
         titleText: 'Elige tu día y',
         titleAccent: 'tu hora',
         description:
           '$1,500 MXN · Pago único · Solo 8 plazas fundadoras (2 por semana, lunes y jueves).',
-        iframeTitle:
-          'Calendario de reserva para Diagnóstico 1:1 con Luis David',
-        fallbackPrompt: '¿No carga el calendario aquí?',
-        fallbackCtaLabel: 'Abrir calendario en una pestaña nueva',
         loadingLabel: 'Cargando calendario de reserva',
         timeoutFallbackMessage:
           'El calendario está tardando en cargar. Puedes abrirlo directamente en una pestaña nueva para elegir tu fecha y hora.',
         timeoutFallbackCtaLabel: 'Abrir el calendario',
         timeoutFallbackAriaLabel:
           'Abrir el calendario de Diagnóstico 1:1 en una pestaña nueva',
-        previewDevNotice:
-          'Vista previa local (?preview=cal): mostrando el calendario antes de la fecha de apertura.',
       },
       soldOut: {
         eyebrow: 'Plazas agotadas',
@@ -1530,18 +1503,14 @@ export const siteContent = {
     },
     closing: {
       titleTextByStatus: {
-        waitlist: '¿Quieres elegir primero tu',
         open: '¿Listo para saber qué automatizar',
         sold_out: '¿Quieres enterarte cuando',
       },
       titleAccentByStatus: {
-        waitlist: 'horario?',
         open: 'primero?',
         sold_out: 'vuelva a abrir?',
       },
       descriptionByStatus: {
-        waitlist:
-          'Apúntate a la lista de espera y te aviso antes que nadie cuando abran las 8 plazas el sábado 26 de diciembre a las 10:00 h.',
         open: 'Aparta tu sesión de 60 minutos por Google Meet y recibe tu plan escrito con tus 3 prioridades en 48 horas.',
         sold_out:
           'Déjame tu nombre y correo para avisarte primero en cuanto vuelvan a abrir plazas.',

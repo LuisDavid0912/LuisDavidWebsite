@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import NextLink from 'next/link';
 import {
   Accordion,
@@ -31,7 +30,7 @@ import {
 } from '@/components/contenido';
 import CalBooking from '@/components/CalBooking';
 import LeadCaptureForm from '@/components/forms/LeadCaptureForm';
-import { siteContent, type SessionStatus } from '@/content/site';
+import { siteContent } from '@/content/site';
 import { formatGuidePrice } from '@/lib/guidePayments';
 import { brandColors, contenidoColors, contenidoTokens } from '@/theme/tokens';
 
@@ -40,29 +39,7 @@ export default function SessionSalesPage() {
   const isDark = theme.palette.mode === 'dark';
   const { sesion } = siteContent;
 
-  const [isOpenByDateOrPreview, setIsOpenByDateOrPreview] = useState(false);
-  const [isDevPreview, setIsDevPreview] = useState(false);
-
-  useEffect(() => {
-    const openTimestamp = Date.parse(sesion.openAtIso);
-    const hasReachedOpenDate =
-      !Number.isNaN(openTimestamp) && Date.now() >= openTimestamp;
-    const isPreviewCal =
-      process.env.NODE_ENV === 'development' &&
-      new URLSearchParams(window.location.search).get('preview') === 'cal';
-
-    if (hasReachedOpenDate || isPreviewCal) {
-      setIsOpenByDateOrPreview(true);
-      setIsDevPreview(isPreviewCal && !hasReachedOpenDate);
-    }
-  }, [sesion.openAtIso]);
-
-  const estado: SessionStatus =
-    sesion.estado === 'sold_out'
-      ? 'sold_out'
-      : sesion.estado === 'open' || isOpenByDateOrPreview
-        ? 'open'
-        : 'waitlist';
+  const estado = sesion.estado;
 
   const secondaryTextColor = isDark
     ? contenidoTokens.derived.textoSecundarioOscuro
@@ -84,31 +61,6 @@ export default function SessionSalesPage() {
         color: primaryTextColor,
       }}
     >
-      {isDevPreview && (
-        <Box
-          sx={{
-            bgcolor: isDark
-              ? contenidoColors.azulNoche
-              : alpha(brandColors.primary, 0.08),
-            borderBottom: `1px solid ${dividerColor}`,
-            py: 1,
-            px: 2,
-            textAlign: 'center',
-          }}
-        >
-          <Typography
-            variant="caption"
-            sx={{
-              fontFamily: contenidoTokens.fonts.mono,
-              color: accentColor,
-              fontWeight: 600,
-              fontSize: '0.78125rem',
-            }}
-          >
-            {sesion.action.open.previewDevNotice}
-          </Typography>
-        </Box>
-      )}
       {/* 1. HERO (con cuadrícula y foto personal) */}
       <FondoCuadricula
         component="section"
@@ -438,7 +390,7 @@ export default function SessionSalesPage() {
         </Container>
       </Box>
 
-      {/* 3. ACCIÓN PRINCIPAL SEGÚN ESTADO (waitlist | open | sold_out) */}
+      {/* 3. ACCIÓN PRINCIPAL SEGÚN ESTADO (open | sold_out) */}
       <Box
         id="accion-sesion"
         component="section"
@@ -454,70 +406,6 @@ export default function SessionSalesPage() {
           }}
         >
           <Container maxWidth="lg">
-          {estado === 'waitlist' && (
-            <>
-              <Etiqueta texto={sesion.action.waitlist.eyebrow} />
-              <Titular
-                texto={sesion.action.waitlist.titleText}
-                acento={sesion.action.waitlist.titleAccent}
-                sx={{ mt: { xs: 1.75, md: 2 } }}
-              />
-              <Typography
-                sx={{
-                  fontSize: { xs: '0.96875rem', md: '1.1875rem' },
-                  lineHeight: 1.55,
-                  color: secondaryTextColor,
-                  mt: 1.25,
-                  maxWidth: 680,
-                }}
-              >
-                {sesion.action.waitlist.subtitle}
-              </Typography>
-              <Typography
-                sx={{
-                  mt: 1.5,
-                  fontFamily: contenidoTokens.fonts.mono,
-                  fontSize: { xs: '0.8125rem', md: '0.875rem' },
-                  fontWeight: 600,
-                  color: accentColor,
-                }}
-              >
-                {sesion.hero.priceLine}
-              </Typography>
-
-              <TarjetaContenido
-                variante="destacada"
-                sx={{
-                  maxWidth: 680,
-                  mt: { xs: 2.5, md: 3.5 },
-                  p: { xs: 2.5, sm: 3.5, md: 4 },
-                }}
-              >
-                <LeadCaptureForm
-                  source={sesion.waitlistSource}
-                  buttonLabel={sesion.action.waitlist.buttonLabel}
-                  successMessage={sesion.action.waitlist.successMessage}
-                  disclaimer={sesion.action.waitlist.disclaimer}
-                  ariaLabel={sesion.action.waitlist.formAriaLabel}
-                />
-              </TarjetaContenido>
-
-              <Typography
-                variant="caption"
-                sx={{
-                  display: 'block',
-                  mt: 1.75,
-                  color: secondaryTextColor,
-                  fontSize: '0.84375rem',
-                  lineHeight: 1.5,
-                  maxWidth: 680,
-                }}
-              >
-                {sesion.action.policyNote}
-              </Typography>
-            </>
-          )}
-
           {estado === 'open' && (
             <>
               <Etiqueta texto={sesion.action.open.eyebrow} />
