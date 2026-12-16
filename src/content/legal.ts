@@ -201,7 +201,7 @@ export const legalContent = {
 
   purchase: {
     title: 'Términos de compra',
-    lastUpdated: '30 de noviembre de 2026',
+    lastUpdated: '16 de diciembre de 2026',
     meta: {
       title: 'Términos de compra · Luis David',
       description: 'Condiciones de compra, entrega y reembolsos de los productos digitales de Luis David.',
@@ -210,7 +210,7 @@ export const legalContent = {
       {
         heading: '1. Qué compras',
         content: [
-          'Una guía digital en formato PDF con videos de apoyo, para uso personal o de tu negocio. La compra otorga una licencia de uso individual; no se puede revender, redistribuir ni compartir con terceros.',
+          'Una guía digital en formato PDF con videos de apoyo, para uso personal o de tu negocio. La compra otorga una licencia de uso individual; no se puede revender, redistribuir ni compartir con terceros. Si compraste el Diagnóstico 1:1, revisa también la sección 7.',
         ],
       },
       {
@@ -242,6 +242,14 @@ export const legalContent = {
         heading: '6. Contacto',
         content: [
           'Si tienes dudas sobre tu compra o necesitas soporte, escríbeme a yosoy@luisdavidmag.com o contáctame por WhatsApp.',
+        ],
+      },
+      {
+        heading: '7. Diagnóstico 1:1',
+        content: [
+          'El Diagnóstico 1:1 es una sesión de 60 minutos por Google Meet. Incluye tu plan escrito con tus 3 prioridades en un máximo de 48 horas y 7 días para escribirme tus dudas por correo (o por WhatsApp, si me dejas tu número).',
+          'El pago se hace al reservar y lo procesa Stripe. Al reservar apartas un horario que nadie más puede tomar, por eso el diagnóstico no tiene reembolso.',
+          'Si te surge algo, puedes cambiar de día una vez, con al menos 24 horas de anticipación, desde el botón «Cambiar de día o cancelar» de tu correo de confirmación.',
         ],
       },
     ],

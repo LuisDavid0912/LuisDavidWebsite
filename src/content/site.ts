@@ -831,7 +831,7 @@ export const siteContent = {
           highlights: [
             'Formulario previo + videollamada de 60 min por Google Meet',
             'Plan escrito en 48 horas con tus 3 prioridades en orden',
-            '7 días para escribirme tus dudas por WhatsApp',
+            '7 días para escribirme tus dudas por correo (o WhatsApp, si me dejas tu número)',
           ],
           ctaLabel: 'Ver diagnóstico 1:1',
           href: '/sesion/',
@@ -1409,9 +1409,9 @@ export const siteContent = {
         },
         {
           number: 4,
-          title: 'Seguimiento por WhatsApp',
+          title: 'Seguimiento de 7 días',
           description:
-            'Tienes 7 días después de la sesión para escribirme tus dudas.',
+            'Tienes 7 días después de la sesión para escribirme tus dudas por correo (o por WhatsApp, si me dejas tu número).',
         },
       ],
     },
@@ -1497,7 +1497,12 @@ export const siteContent = {
         {
           question: '¿Qué pasa después de la videollamada?',
           answer:
-            'En un máximo de 48 horas te entrego tu plan escrito con tus 3 prioridades en orden, y tienes 7 días para escribirme tus dudas por WhatsApp.',
+            'En un máximo de 48 horas te entrego tu plan escrito con tus 3 prioridades en orden, y tienes 7 días para escribirme tus dudas por correo (o por WhatsApp, si me dejas tu número).',
+        },
+        {
+          question: '¿Puedo cambiar de día o pedir reembolso?',
+          answer:
+            'Puedes cambiar de día una vez, con al menos 24 horas de anticipación, desde el botón de tu correo de confirmación. Como al reservar apartas un horario que nadie más puede tomar, el diagnóstico no tiene reembolso.',
         },
       ],
     },
