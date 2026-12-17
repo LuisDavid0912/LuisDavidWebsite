@@ -6,7 +6,7 @@ import { alpha, darken, lighten } from '@mui/material/styles';
  * BRAND COLOR LOCK (Non-Negotiable):
  * Official brand colors:
  * - #012fd6 (primary/Azul Rey)
- * - #0efff8 (secondary/Cyan)
+ * - #85CED1 (secondary/Pantone)
  * - #F0EEE9 (white)
  * - #000000 (black)
  *
@@ -28,7 +28,7 @@ import { alpha, darken, lighten } from '@mui/material/styles';
 // ============================================
 export const brandColors = {
   primary: '#012fd6',
-  secondary: '#0efff8',
+  secondary: '#85CED1',
   white: '#F0EEE9',
   black: '#000000',
 } as const;

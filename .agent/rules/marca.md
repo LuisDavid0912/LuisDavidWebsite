@@ -13,7 +13,7 @@ En este sitio web todo es "la casa". Respeta estas reglas en todas las páginas 
 ### 1. La "casa" (marca estricta)
 Encabezado, navegación, páginas informativas, diagnóstico, recursos, guía, mini apps, contacto, aviso legal y cualquier pantalla de producto del sitio.
 
-- Colores oficiales, idénticos: primario `#012fd6`, secundario `#0efff8`, blanco `#F0EEE9`, negro `#000000`.
+- Colores oficiales, idénticos: primario `#012fd6`, secundario `#85CED1`, blanco `#F0EEE9`, negro `#000000`.
 - Esos hex solo existen en `src/theme/tokens.ts`. Variaciones solo con `alpha()`, `lighten()` o `darken()` sobre ellos.
 - Tipografía Inter. Etiquetas pequeñas en mayúsculas con la fuente monoespaciada **del tema** (nunca escribas `'monospace'` a mano).
 
@@ -35,7 +35,7 @@ Encabezado, navegación, páginas informativas, diagnóstico, recursos, guía, m
 
 Aplica en portada, páginas editoriales de marca, guías y carruseles (`src/components/contenido/`). Vive en componentes propios sin modificar el tema MUI global (`ThemeRegistry.tsx`).
 
-- **Colores:** siguen `#012fd6` (azul), `#0EFFF8` (cian) y `#F0EEE9` (blanco hueso), más 8 colores de apoyo en `contenidoColors` dentro de `src/theme/tokens.ts` (único lugar con hex): `tinta` `#111214`, `oscuro` `#16171A`, `azulNoche` `#0C1944`, `rojoAlerta` `#E5484D`, `grisTexto` `#5E5E5E`, `borde` `#E1E1E1`, `consejo` `#DDDFE7`, `rejilla` `#E4E2DC`. Blanco puro de tarjeta y gris de píldora se derivan con `lighten()` / `darken()`.
+- **Colores:** siguen `#012fd6` (azul), `#85CED1` (secundario Pantone) y `#F0EEE9` (blanco hueso), más 8 colores de apoyo en `contenidoColors` dentro de `src/theme/tokens.ts` (único lugar con hex): `tinta` `#111214`, `oscuro` `#16171A`, `azulNoche` `#0C1944`, `rojoAlerta` `#E5484D`, `grisTexto` `#5E5E5E`, `borde` `#E1E1E1`, `consejo` `#DDDFE7`, `rejilla` `#E4E2DC`. Blanco puro de tarjeta y gris de píldora se derivan con `lighten()` / `darken()`.
 - **Fuentes (`next/font/google`):** `Anton` 400 (`display: 'swap'`, `preload: true`) para titulares; `Playfair Display` 700 italic (`preload: false`) para palabra de acento; `JetBrains Mono` 400 y 600 (`preload: false`) para etiquetas y píldoras; `Inter` para texto corrido.
 - **Titular (`Titular`):** Anton en MAYÚSCULAS, interlineado ~1.02. Acento de 1–3 palabras en Playfair cursiva azul y en minúscula ("EL DÍA NO TE alcanza"). Sobre fondo oscuro o azul (y en modo oscuro), el acento va en Anton cian (nunca azul sobre oscuro).
 - **Palabra estrella (`Resaltado`):** bloque cian con letra `tinta` y esquinas de 14 px (`inline-block`, sin encimarse con la línea de arriba), con punto cian opcional.

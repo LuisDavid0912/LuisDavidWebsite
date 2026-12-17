@@ -8,7 +8,7 @@ trigger: always_on
 
 ### Official brand colors (MUST MATCH EXACTLY)
 - primary = `#012fd6`
-- secondary = `#0efff8`
+- secondary = `#85CED1`
 - white = `#F0EEE9`
 - black = `#000000`
 

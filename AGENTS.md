@@ -43,7 +43,7 @@ Si vas a generar código para este proyecto, leelo completo antes.
 
 ## 4. Marca y diseño
 
-- Colores oficiales, **sin inventar otros**: primario `#012fd6`, secundario `#0efff8`, blanco `#F0EEE9`, negro `#000000`.
+- Colores oficiales, **sin inventar otros**: primario `#012fd6`, secundario `#85CED1`, blanco `#F0EEE9`, negro `#000000`.
 - Los hex solo existen en `src/theme/tokens.ts`. Las variaciones se calculan con `alpha()`, `lighten()` o `darken()` sobre esos 4 colores.
 - Todo el sitio usa siempre la marca oficial (aquí todo es "la casa"). Ver `.agent/rules/marca.md` (distingue **Modo Interfaz** para pantallas de producto y **Modo Contenido** para contenido editorial y redes, con sus 8 colores de apoyo en `src/theme/tokens.ts`).
 - Tipografía Inter. Etiquetas pequeñas en mayúsculas con la fuente monoespaciada del tema.
