@@ -1,3 +1,5 @@
+const SKOOL_URL = 'https://www.skool.com/luis-david-6013/about';
+
 export type SessionStatus = 'open' | 'sold_out';
 
 export interface ResourceProductItem {
@@ -966,21 +968,35 @@ export const siteContent = {
   },
 
   // =============================================
-  // DIAGNOSTIC PAGE (Hidden — no navbar link)
+  // DIAGNOSTIC PAGE (/diagnostico/)
   // =============================================
 
   diagnostic: {
+    meta: {
+      title: 'Diagnóstico gratis: ¿en qué se te va el tiempo? · Luis David',
+      description:
+        '6 preguntas, 2 minutos. Descubre qué tareas te quitan más tiempo en tu negocio y qué automatizar primero.',
+    },
+
     hero: {
-      subtitle: 'Diagnóstico gratis',
-      title: '¿En qué se te va el tiempo en tu negocio?',
-      description: 'Contesta 6 preguntas rápidas y descubre qué tareas te quitan más tiempo y qué puedes automatizar primero. Sin tecnicismos.',
+      eyebrow: 'Diagnóstico gratis',
+      titleBefore: '¿En qué se te va',
+      titleHighlight: 'el tiempo',
+      titleAfter: 'en tu negocio?',
+      description:
+        'Contesta 6 preguntas rápidas y descubre qué tareas te quitan más tiempo y qué puedes automatizar primero. Sin tecnicismos.',
+      pills: ['6 preguntas', '2 minutos', 'Gratis'] as const,
       ctaLabel: 'Empezar diagnóstico',
     },
 
     progress: {
       label: 'Pregunta',
       of: 'de',
+      valueTextTemplate: 'Pregunta {actual} de {total}',
+      ariaLabel: 'Progreso del diagnóstico',
     },
+
+    optionLetters: ['A', 'B', 'C', 'D'] as const,
 
     questions: [
       {
@@ -1049,52 +1065,75 @@ export const siteContent = {
       {
         minScore: 6,
         maxScore: 10,
-        level: 'critical',
+        level: 'critical' as const,
         emoji: '🔴',
         title: 'Todo depende de ti',
-        description: 'Hoy casi todo pasa por tus manos: los mensajes, los pendientes y las cuentas. No es tu culpa: nadie te enseñó otra forma. La buena noticia es que hay mucho tiempo por recuperar.',
-        recommendation: 'Empieza por saber en qué se te va el tiempo. En mi Diagnóstico 1:1 lo vemos juntos y sales con tu ruta, en orden.',
+        description:
+          'Hoy casi todo pasa por tus manos: los mensajes, los pendientes y las cuentas. No es tu culpa: nadie te enseñó otra forma. La buena noticia es que hay mucho tiempo por recuperar.',
+        recommendation:
+          'Durante 3 días, anota en qué se te va el tiempo. Lo que más se repita es lo primero que conviene automatizar.',
       },
       {
         minScore: 11,
         maxScore: 15,
-        level: 'developing',
+        level: 'developing' as const,
         emoji: '🟡',
         title: 'Ya diste el primer paso',
-        description: 'Usas algunas herramientas, pero todavía haces muchas cosas a mano y se te van horas en tareas que se repiten.',
-        recommendation: 'Elige una sola tarea y automatízala esta semana. Si quieres empezar por tus redes, mi guía te enseña a crear tus posts con tu propio asistente de IA.',
+        description:
+          'Usas algunas herramientas, pero todavía haces muchas cosas a mano y se te van horas en tareas que se repiten.',
+        recommendation:
+          'Elige una sola tarea que repites todos los días y automatízala esta semana. Si es contestar mensajes, empieza con las respuestas rápidas de WhatsApp Business.',
       },
       {
         minScore: 16,
         maxScore: 20,
-        level: 'intermediate',
+        level: 'intermediate' as const,
         emoji: '🟢',
         title: 'Vas por buen camino',
-        description: 'Ya ahorras tiempo con algunas herramientas. Lo que sigue es que trabajen juntas para que no tengas que estar encima de todo.',
-        recommendation: 'En mi Diagnóstico 1:1 vemos qué conectar primero para que tu negocio avance aunque no estés.',
+        description:
+          'Ya ahorras tiempo con algunas herramientas. Lo que sigue es que trabajen juntas para que no tengas que estar encima de todo.',
+        recommendation:
+          'Haz que tus pedidos, mensajes y ventas lleguen a un mismo lugar, sin copiarlos a mano de un lado a otro.',
       },
       {
         minScore: 21,
         maxScore: 24,
-        level: 'advanced',
+        level: 'advanced' as const,
         emoji: '🚀',
         title: 'Tu negocio ya trabaja contigo',
-        description: 'Tienes buena parte de tu negocio en orden y automatizado. Ahora toca crecer sin cargarte de trabajo.',
-        recommendation: 'Si quieres llevarlo al siguiente nivel, hablemos de qué más puedes automatizar.',
+        description:
+          'Tienes buena parte de tu negocio en orden y automatizado. Ahora toca crecer sin cargarte de trabajo.',
+        recommendation:
+          'Revisa cuánto tiempo te ahorra cada herramienta y quita las que no usas. Lo siguiente suele ser automatizar el seguimiento a clientes.',
       },
     ],
 
+    resultSection: {
+      eyebrow: 'Tu resultado',
+      levelCounterTemplate: 'Nivel {actual} de {total}',
+      meterAriaLabel: 'Escala de 4 niveles de automatización',
+      firstStepLabel: 'Lo primero que yo haría',
+    },
+
     form: {
-      title: 'Recibe tu diagnóstico en tu correo',
-      description: 'Déjame tu nombre y tu correo y te mando tu resultado con lo que te recomiendo hacer primero.',
+      title: '¿Te lo mando a tu correo?',
+      description:
+        'Te envío tu resultado y lo que te recomiendo hacer primero, para que lo tengas a la mano.',
       nameLabel: 'Nombre',
       namePlaceholder: 'Tu nombre',
       emailLabel: 'Correo electrónico',
       emailPlaceholder: 'tu@email.com',
-      buttonLabel: 'Quiero mi diagnóstico',
-      successMessage: '¡Listo! Revisa tu correo: ahí te llega tu diagnóstico.',
+      buttonLabel: 'Mándamelo',
+      submittingLabel: 'Enviando…',
+      formAriaLabel: 'Formulario para recibir tu resultado por correo',
+      errorCloseAriaLabel: 'Cerrar mensaje de error',
+      successTitleTemplate: 'Listo, {nombre}. Te mandé tu resultado a {correo}.',
+      successNote: 'Si en 5 minutos no lo ves, revisa Promociones o Spam.',
       errorMessage: 'Hubo un problema. Por favor, inténtalo de nuevo.',
-      disclaimer: 'Tu información es privada. Nunca compartiré tus datos con terceros.',
+      disclaimer:
+        'Solo uso tu correo para mandarte tu resultado y consejos útiles. Puedes darte de baja cuando quieras.',
+      privacyLinkLabel: 'Aviso de privacidad',
+      privacyLinkHref: '/politica-de-privacidad/',
       validation: {
         nameRequired: 'El nombre es obligatorio.',
         nameMin: 'El nombre debe tener al menos 2 caracteres.',
@@ -1103,11 +1142,64 @@ export const siteContent = {
       },
     },
 
-    cta: {
-      title: '¿Quieres saber por dónde empezar?',
-      description: 'En 60 minutos revisamos juntos tu negocio para que sepas qué te quita más tiempo y qué automatizar primero.',
-      buttonLabel: 'RESERVA TU DIAGNÓSTICO',
-      buttonHref: '/contact',
+    nextStepLabel: 'Tu siguiente paso',
+
+    nextSteps: {
+      critical: {
+        title: 'Que no tengas que resolverlo solo',
+        description:
+          'En una sesión 1:1 de 60 minutos revisamos tu negocio juntos y te entrego por escrito tus 3 prioridades, en orden.',
+        primaryButton: { label: 'Ver la sesión 1:1', href: '/sesion/' },
+        secondaryLink: {
+          label: 'Únete gratis a mi comunidad',
+          href: SKOOL_URL,
+          external: true as const,
+        },
+      },
+      developing: {
+        title: 'Empieza por tus redes',
+        description:
+          'Mi guía te enseña a crear tus posts de la semana con tu propio asistente de IA, en 5 pasos.',
+        primaryButton: { label: 'Ver la guía', href: '/guia/' },
+        secondaryLink: {
+          label: 'Prefiero una sesión 1:1',
+          href: '/sesion/',
+          external: false as const,
+        },
+        fallbackWhenGuiaHidden: {
+          title: 'Empieza por tu primera automatización',
+          description:
+            'En una sesión 1:1 de 60 minutos vemos qué te quita más tiempo hoy y qué automatizar primero, con tu plan por escrito.',
+          primaryButton: { label: 'Ver la sesión 1:1', href: '/sesion/' },
+          secondaryLink: {
+            label: 'Únete gratis a mi comunidad',
+            href: SKOOL_URL,
+            external: true as const,
+          },
+        },
+      },
+      intermediate: {
+        title: 'Haz que tus herramientas trabajen juntas',
+        description:
+          'En una sesión 1:1 vemos qué conectar primero para que tu negocio avance aunque no estés. Te llevas tu plan por escrito.',
+        primaryButton: { label: 'Ver la sesión 1:1', href: '/sesion/' },
+        secondaryLink: {
+          label: 'Ver la guía',
+          href: '/guia/',
+          external: false as const,
+        },
+      },
+      advanced: {
+        title: 'Crece sin cargarte de trabajo',
+        description:
+          'En una sesión 1:1 vemos qué más automatizar para crecer sin sumar horas.',
+        primaryButton: { label: 'Ver la sesión 1:1', href: '/sesion/' },
+        secondaryLink: {
+          label: 'Únete gratis a mi comunidad',
+          href: SKOOL_URL,
+          external: true as const,
+        },
+      },
     },
 
     navigation: {
@@ -1125,7 +1217,7 @@ export const siteContent = {
     youtube: 'https://www.youtube.com/channel/UCbIGQZdHSaTeZqt3ZvV1s4A',
     tiktok: 'https://www.tiktok.com/@luisdavidmag?lang=es-419',
     x: 'https://x.com/LuisDavidMag',
-    skool: 'https://www.skool.com/luis-david-6013/about',
+    skool: SKOOL_URL,
   },
 
   footer: {
