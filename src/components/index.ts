@@ -7,7 +7,6 @@ export { default as ProjectCard } from './ProjectCard';
 export { default as LegalLayout } from './LegalLayout';
 export { default as ResponsiveImage } from './ResponsiveImage';
 export { default as LeadCaptureForm } from './forms/LeadCaptureForm';
-export { default as ResourceCard } from './ResourceCard';
 export { default as ResourceProductCard } from './ResourceProductCard';
 export type { ResourceProductCardProps } from './ResourceProductCard';
 export { default as DiagnosticSurvey } from './DiagnosticSurvey';
