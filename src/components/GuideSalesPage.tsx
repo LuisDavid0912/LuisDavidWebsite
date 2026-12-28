@@ -735,58 +735,60 @@ export default function GuideSalesPage() {
       </Box>
 
       {/* 5. VIDEO HORIZONTAL (16:9) */}
-      <Box
-        component="section"
-        sx={{
-          py: { xs: 4, md: 8.5 },
-          borderTop: `1px solid ${dividerColor}`,
-        }}
-      >
-        <Container maxWidth="lg">
-          <Etiqueta texto={guia.video.eyebrow} />
-          <Titular
-            texto={guia.video.titleText}
-            acento={guia.video.titleAccent}
-            sx={{ mt: { xs: 1.75, md: 2 } }}
-          />
-          <Typography
-            sx={{
-              fontSize: { xs: '0.96875rem', md: '1.1875rem' },
-              lineHeight: 1.5,
-              color: secondaryTextColor,
-              mt: 1.25,
-              maxWidth: 640,
-            }}
-          >
-            {guia.video.description}
-          </Typography>
+      {guia.video.url.trim() ? (
+        <Box
+          component="section"
+          sx={{
+            py: { xs: 4, md: 8.5 },
+            borderTop: `1px solid ${dividerColor}`,
+          }}
+        >
+          <Container maxWidth="lg">
+            <Etiqueta texto={guia.video.eyebrow} />
+            <Titular
+              texto={guia.video.titleText}
+              acento={guia.video.titleAccent}
+              sx={{ mt: { xs: 1.75, md: 2 } }}
+            />
+            <Typography
+              sx={{
+                fontSize: { xs: '0.96875rem', md: '1.1875rem' },
+                lineHeight: 1.5,
+                color: secondaryTextColor,
+                mt: 1.25,
+                maxWidth: 640,
+              }}
+            >
+              {guia.video.description}
+            </Typography>
 
-          <Box
-            data-testid="guia-video-slot"
-            sx={{
-              mt: { xs: 2.5, md: 3.5 },
-              maxWidth: 880,
-              aspectRatio: '16 / 9',
-              borderRadius: `${contenidoTokens.radii.tarjeta}px`,
-              overflow: 'hidden',
-              border: `1px solid ${
-                isDark
-                  ? contenidoTokens.derived.bordeOscuroSutil
-                  : alpha(contenidoColors.tinta, 0.14)
-              }`,
-              bgcolor: contenidoColors.tinta,
-            }}
-          >
-            {renderVideoContent(
-              guia.video.url,
-              guia.video.titleText,
-              guia.video.durationLabel,
-              guia.video.placeholderTitle,
-              guia.video.placeholderSubtitle
-            )}
-          </Box>
-        </Container>
-      </Box>
+            <Box
+              data-testid="guia-video-slot"
+              sx={{
+                mt: { xs: 2.5, md: 3.5 },
+                maxWidth: 880,
+                aspectRatio: '16 / 9',
+                borderRadius: `${contenidoTokens.radii.tarjeta}px`,
+                overflow: 'hidden',
+                border: `1px solid ${
+                  isDark
+                    ? contenidoTokens.derived.bordeOscuroSutil
+                    : alpha(contenidoColors.tinta, 0.14)
+                }`,
+                bgcolor: contenidoColors.tinta,
+              }}
+            >
+              {renderVideoContent(
+                guia.video.url,
+                guia.video.titleText,
+                guia.video.durationLabel,
+                guia.video.placeholderTitle,
+                guia.video.placeholderSubtitle
+              )}
+            </Box>
+          </Container>
+        </Box>
+      ) : null}
 
       {/* 6. CIERRE (sección azul completa) */}
       <Box

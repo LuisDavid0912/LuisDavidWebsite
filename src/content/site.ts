@@ -756,14 +756,13 @@ export const siteContent = {
           eyebrow: 'Guía digital · PDF',
           title: 'Tus posts listos con tu propio asistente de IA',
           description:
-            'Crea tus posts de Instagram y LinkedIn con IA, en 5 pasos, sin hacerlo todo a mano.',
+            'Crea tus posts de Instagram con IA, en 5 pasos, sin hacerlo todo a mano.',
           priceLabel: '$549 MXN',
           formatPill: 'PDF · 5 pasos',
           statusPill: 'Disponible',
           statusVariant: 'azul',
           highlights: [
-            '45 páginas prácticas con plantillas listas para usar',
-            'Un video corto por paso, sin tecnicismos',
+            '46 páginas prácticas con plantillas listas para usar',
             'Descarga inmediata en tu correo',
           ],
           ctaLabel: 'Ver la guía',
@@ -1149,7 +1148,7 @@ export const siteContent = {
     whatsapp: 'https://wa.me/529511685129',
     meta: {
       title: 'Guía · Tus posts listos con tu propio asistente de IA · Luis David',
-      description: 'Crea tus posts de Instagram y LinkedIn con IA, en 5 pasos, sin hacerlo todo a mano. Guía en PDF por $549 MXN.',
+      description: 'Crea tus posts de Instagram con IA, en 5 pasos, sin hacerlo todo a mano. Guía en PDF por $549 MXN.',
     },
     hiddenState: {
       beforeLink: 'Muy pronto. Mientras tanto, sígueme en ',
@@ -1160,14 +1159,14 @@ export const siteContent = {
     resourcesBanner: {
       eyebrow: 'GUÍA DIGITAL · PDF',
       title: 'Tus posts listos con tu propio asistente de IA',
-      description: 'Crea tus posts de Instagram y LinkedIn con IA, en 5 pasos, sin hacerlo todo a mano.',
+      description: 'Crea tus posts de Instagram con IA, en 5 pasos, sin hacerlo todo a mano.',
       ctaLabel: 'Ver la guía',
       href: '/guia/',
     },
     header: {
       eyebrow: 'GUÍA DIGITAL · PDF',
       title: 'Tus posts listos con tu propio asistente de IA',
-      subtitle: 'Crea tus posts de Instagram y LinkedIn con IA, en 5 pasos, sin hacerlo todo a mano.',
+      subtitle: 'Crea tus posts de Instagram con IA, en 5 pasos, sin hacerlo todo a mano.',
       primaryCta: 'QUIERO MI GUÍA',
       mercadoPagoCta: 'Prefiero pagar con Mercado Pago',
       paymentNote: 'Pago seguro. Te llega tu guía al correo en unos minutos.',
@@ -1183,7 +1182,7 @@ export const siteContent = {
       titleBefore: 'Tus posts listos',
       titleHighlight: 'con IA',
       titleAfter: '',
-      lead: 'Con tu propio asistente de IA. Crea tus posts de Instagram y LinkedIn en 5 pasos, sin hacerlo todo a mano.',
+      lead: 'Con tu propio asistente de IA. Crea tus posts de Instagram en 5 pasos, sin hacerlo todo a mano.',
     },
     video: {
       eyebrow: 'Video · 1 a 2 minutos',
@@ -1233,10 +1232,10 @@ export const siteContent = {
       titleText: 'Así se ve',
       titleAccent: 'por dentro',
       description:
-        '45 páginas prácticas en 5 pasos con ejercicios, plantillas listas para usar y un plan de acción para aplicar desde hoy.',
+        '46 páginas prácticas en 5 pasos con ejercicios, plantillas listas para usar y un plan de acción para aplicar desde hoy.',
       image: '/images/guia/interior-guia.jpg',
       imageAlt: 'Vista previa del índice de 21 secciones y la carta de bienvenida de la guía',
-      pills: ['45 páginas', '5 pasos guiados', 'Plantillas incluidas'],
+      pills: ['46 páginas', '5 pasos guiados', 'Plantillas incluidas'],
       steps: [
         { number: 1, title: 'Crea tu asistente' },
         { number: 2, title: 'Cuéntale de tu negocio' },
@@ -1262,7 +1261,7 @@ export const siteContent = {
     },
     problem: {
       title: '¿NO TE DA EL TIEMPO PARA PUBLICAR EN TUS REDES? 👀',
-      description: 'Con esta guía aprendes a crear tus posts de Instagram y LinkedIn con tu propio asistente de IA, en 5 pasos, sin hacerlo todo a mano.',
+      description: 'Con esta guía aprendes a crear tus posts de Instagram con tu propio asistente de IA, en 5 pasos, sin hacerlo todo a mano.',
     },
     included: {
       title: 'Dentro tienes:',
@@ -1272,7 +1271,7 @@ export const siteContent = {
         '📅 Tus publicaciones de la semana, listas',
       ],
       // [FORMATO_GUIA] Pendiente confirmar por Luis David antes del commit
-      formatNote: 'Guía en PDF pensada para el celular, con un video corto por paso.',
+      formatNote: 'Guía en PDF de 46 páginas, pensada para el celular.',
     },
     highlight: 'Sin tecnicismos: tú le cuentas qué vendes y tu IA te ayuda a escribirlo ✨',
     faq: {
@@ -1291,7 +1290,7 @@ export const siteContent = {
         },
         {
           question: '¿Necesito saber de tecnología?',
-          answer: 'No. La guía va paso a paso y cada paso tiene su video.',
+          answer: 'No. La guía va paso a paso, sin tecnicismos, con ejemplos y plantillas para copiar.',
         },
         {
           question: '¿Es seguro pagar aquí?',

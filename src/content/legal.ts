@@ -210,7 +210,7 @@ export const legalContent = {
       {
         heading: '1. Qué compras',
         content: [
-          'Una guía digital en formato PDF con videos de apoyo, para uso personal o de tu negocio. La compra otorga una licencia de uso individual; no se puede revender, redistribuir ni compartir con terceros. Si compraste el Diagnóstico 1:1, revisa también la sección 7.',
+          'Una guía digital en formato PDF para uso personal o de tu negocio. La compra otorga una licencia de uso individual; no se puede revender, redistribuir ni compartir con terceros. Si compraste el Diagnóstico 1:1, revisa también la sección 7.',
         ],
       },
       {
