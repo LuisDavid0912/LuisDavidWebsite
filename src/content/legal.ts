@@ -1,7 +1,7 @@
 export const legalContent = {
   privacy: {
     title: 'Política de Privacidad',
-    lastUpdated: '30 de noviembre de 2026',
+    lastUpdated: '28 de diciembre de 2026',
     sections: [
       {
         heading: '1. Responsable del Tratamiento',
@@ -33,6 +33,7 @@ export const legalContent = {
           '• Responder y dar seguimiento a tus mensajes de contacto, dudas o propuestas de colaboración.',
           '• Procesar y analizar tus respuestas en el formulario de Diagnóstico para ofrecerte una propuesta de consultoría personalizada y agendar una llamada de asesoramiento.',
           '• Enviar el recurso digital gratuito que hayas solicitado descargar.',
+          '• Enviarte por correo ideas, novedades e información de mis productos y servicios cuando dejas tus datos en un formulario del sitio. Puedes darte de baja cuando quieras con el enlace que viene en esos correos.',
           '• Entregar los productos digitales que adquieras y llevar el registro correspondiente de tu compra.',
           '• Permitir el correcto funcionamiento de las Mini Apps de IA directamente en tu navegador, canalizando las consultas a los proveedores de inteligencia artificial oficiales.',
           '• Garantizar la seguridad técnica del sitio, detectar actividades fraudulentas o maliciosas, y cumplir con obligaciones legales.',

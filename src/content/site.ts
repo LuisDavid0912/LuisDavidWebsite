@@ -802,7 +802,7 @@ export const siteContent = {
 
   contact: {
     title: 'Contacto',
-    eyebrow: 'Contacto · Respuesta en menos de 24 h',
+    eyebrow: 'Contacto',
     subtitle: '¿Tienes un proyecto en mente?',
     description: 'Estoy disponible para proyectos freelance, consultoría o colaboraciones. ¡Hablemos sobre cómo puedo ayudarte!',
     email: 'yosoy@luisdavidmag.com',
@@ -811,7 +811,7 @@ export const siteContent = {
     formEyebrow: 'Escríbeme',
     formTitleText: 'Cuéntame de tu',
     formTitleAccent: 'negocio',
-    formDescription: 'Déjame tus datos y en qué te gustaría ahorrar tiempo o automatizar.',
+    formDescription: 'Déjame tus datos. Si quieres, cuéntame en qué te gustaría ahorrar tiempo.',
     qualificationLabel: 'Escríbeme si...',
     qualificationPlainItems: [
       'Quieres que tu WhatsApp o Instagram respondan sin que estés pegado al celular',
@@ -825,8 +825,8 @@ export const siteContent = {
       title: '¿Cómo puedo ayudarte?',
       titleBefore: '¿Cómo te puedo',
       titleHighlight: 'ayudar?',
-      subtitle: 'Cuéntame sobre tu proyecto o idea. Respondo en menos de 24 horas con una propuesta clara y sin compromiso.',
-      lead: 'Cuéntame brevemente qué hace tu negocio o qué idea tienes en mente. Te respondo en menos de 24 horas, claro y sin compromiso.',
+      subtitle: 'Déjame tu nombre y tu correo, y te mando ideas prácticas y herramientas para usar la IA en tu negocio.',
+      lead: 'Déjame tu nombre y tu correo, y te mando ideas prácticas y herramientas para usar la IA en tu negocio.',
       ctaLabel: 'Ir al formulario',
     },
 
@@ -854,12 +854,12 @@ export const siteContent = {
       namePlaceholder: 'Tu nombre',
       emailLabel: 'Correo electrónico',
       emailPlaceholder: 'tu@email.com',
-      messageLabel: 'Mensaje',
-      messagePlaceholder: 'Cuéntame brevemente sobre tu proyecto o necesidad...',
-      buttonLabel: 'Enviar mensaje',
-      successMessage: '¡Mensaje enviado! Te respondo en menos de 24 horas.',
+      messageLabel: 'Mensaje (opcional)',
+      messagePlaceholder: '¿Qué tipo de negocio tienes?',
+      buttonLabel: 'Quiero recibirlas',
+      successMessage: '¡Listo! Revisa tu correo: te acabo de escribir. Si no lo ves, busca en Promociones o Spam.',
       errorMessage: 'Hubo un problema al enviar tu mensaje. Por favor, inténtalo de nuevo.',
-      disclaimer: 'Tu información es privada. Nunca compartiré tus datos con terceros.',
+      disclaimer: 'Al enviar, recibirás mis ideas y novedades por correo. Puedes darte de baja cuando quieras.',
       validation: {
         nameRequired: 'El nombre es obligatorio.',
         nameMin: 'El nombre debe tener al menos 2 caracteres.',
@@ -1033,7 +1033,7 @@ export const siteContent = {
       successNote: 'Si en 5 minutos no lo ves, revisa Promociones o Spam.',
       errorMessage: 'Hubo un problema. Por favor, inténtalo de nuevo.',
       disclaimer:
-        'Solo uso tu correo para mandarte tu resultado y consejos útiles. Puedes darte de baja cuando quieras.',
+        'Uso tu correo para mandarte tu resultado, ideas y novedades. Puedes darte de baja cuando quieras.',
       privacyLinkLabel: 'Aviso de privacidad',
       privacyLinkHref: '/politica-de-privacidad/',
       validation: {
@@ -1452,7 +1452,8 @@ export const siteContent = {
         buttonLabel: 'Apuntarme a la lista',
         successMessage:
           '¡Listo! Ya estás en la lista. Te aviso primero cuando vuelva a abrir plazas.',
-        disclaimer: '',
+        disclaimer:
+          'Te aviso cuando vuelva a abrir y también recibirás mis ideas y novedades por correo. Puedes darte de baja cuando quieras.',
         formAriaLabel:
           'Formulario de lista de espera para próximas plazas de Diagnóstico 1:1',
       },

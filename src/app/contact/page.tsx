@@ -202,7 +202,7 @@ export default function ContactPage() {
                   {contact.formDescription}
                 </Typography>
 
-                <LeadCaptureForm variant="contact" />
+                <LeadCaptureForm variant="contact" source="contact" />
               </TarjetaContenido>
             </Box>
 
