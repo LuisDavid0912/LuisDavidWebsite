@@ -722,7 +722,7 @@ export default function Home() {
       </Box>
 
       {/* 7. NEWSLETTER */}
-      <Box component="section" id="newsletter" sx={{ py: { xs: 2.75, md: 7.5 } }}>
+      <Box component="section" id="newsletter" sx={{ py: { xs: 2.75, md: 7.5 }, scrollMarginTop: { xs: '56px', md: '64px' } }}>
         <Container maxWidth="lg">
           <Etiqueta texto={newsletter.subtitle} />
           <Titular

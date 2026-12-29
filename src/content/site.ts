@@ -1552,6 +1552,54 @@ export const siteContent = {
       termsHref: '/terminos-de-compra/',
     },
   },
+
+  // =============================================
+  // DARSE DE BAJA (/notevayas/)
+  // =============================================
+
+  notevayas: {
+    meta: {
+      title: 'No te vayas · Luis David',
+      description: 'Administra tu suscripción a los correos de Luis David.',
+    },
+    checkingAriaLabel: 'Verificando enlace',
+    confirm: {
+      eyebrow: 'Antes de irte',
+      titleText: 'No te',
+      titleAccent: 'vayas',
+      description:
+        'Si te quedas, te sigo mandando ideas para ahorrar tiempo con IA. Si ya no te sirven, te doy de baja aquí mismo.',
+      stayLabel: 'Me quedo',
+      stayHref: '/',
+      unsubscribeLabel: 'Sí, darme de baja',
+      loadingAriaLabel: 'Procesando tu baja',
+      note: 'Los correos de una compra o una reserva te siguen llegando.',
+    },
+    done: {
+      eyebrow: 'Listo',
+      titleText: 'Ya te di de',
+      titleAccent: 'baja',
+      description:
+        'No te voy a mandar más ideas ni novedades. Si fue un error, puedes volver a suscribirte.',
+      ctaLabel: 'Volver a suscribirme',
+      ctaHref: '/#newsletter',
+    },
+    invalid: {
+      eyebrow: 'Enlace inválido',
+      titleText: 'Este enlace no',
+      titleAccent: 'funciona',
+      descriptionBeforeEmail: 'Escríbeme a ',
+      email: 'yosoy@luisdavidmag.com',
+      descriptionAfterEmail: ' y te doy de baja.',
+    },
+    error: {
+      eyebrow: 'Error',
+      titleText: 'Hubo un',
+      titleAccent: 'problema',
+      description: 'No se pudo completar. Inténtalo de nuevo.',
+      retryLabel: 'Intentar de nuevo',
+    },
+  },
 };
 
 export type SiteContent = typeof siteContent;
