@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import NextLink from 'next/link';
 import {
   Box,
@@ -11,7 +12,6 @@ import {
   Typography,
 } from '@mui/material';
 import { alpha, darken, useTheme } from '@mui/material/styles';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import { LeadCaptureForm } from '@/components';
 import {
   BloqueOscuro,
@@ -28,13 +28,22 @@ export default function ContactPage() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
   const { contact } = siteContent;
+  const [submitted, setSubmitted] = useState(false);
+  const successTitleRef = useRef<HTMLHeadingElement | null>(null);
   const secondaryTextColor = isDark
     ? contenidoTokens.derived.textoSecundarioOscuro
     : contenidoColors.grisTexto;
-  const accentColor = isDark ? brandColors.secondary : brandColors.primary;
   const dividerColor = isDark
     ? contenidoTokens.derived.bordeOscuroSutil
     : contenidoColors.borde;
+
+  useEffect(() => {
+    if (submitted) {
+      const title = successTitleRef.current;
+      title?.focus({ preventScroll: true });
+      title?.scrollIntoView({ block: 'center' });
+    }
+  }, [submitted]);
 
   const handleScrollToForm = () => {
     const el = document.getElementById('contacto');
@@ -51,12 +60,12 @@ export default function ContactPage() {
         overflowX: 'clip',
       }}
     >
-      {/* 1. HERO (con cuadrícula) */}
+      {/* 1. HERO (con cuadrícula, compacto para que el formulario se asome en escritorio) */}
       <FondoCuadricula
         component="section"
         sx={{
-          pt: { xs: 2, sm: 4, md: 5 },
-          pb: { xs: 4, sm: 6, md: 9 },
+          pt: { xs: 2, sm: 2.5, md: 3 },
+          pb: { xs: 3, sm: 3.5, md: 4.5 },
           overflowX: 'clip',
         }}
       >
@@ -69,7 +78,13 @@ export default function ContactPage() {
                 texto={contact.hero.titleBefore}
                 nivel="hero"
                 component="h1"
-                sx={{ mt: { xs: 1.5, md: 2 } }}
+                sx={{
+                  mt: { xs: 1.25, md: 1.5 },
+                  fontSize: {
+                    xs: 'clamp(2.25rem, 9vw, 3.25rem)',
+                    md: 'clamp(3rem, 4.8vw, 4.25rem)',
+                  },
+                }}
               >
                 {' '}
                 <Resaltado texto={contact.hero.titleHighlight} />
@@ -77,22 +92,17 @@ export default function ContactPage() {
 
               <Typography
                 sx={{
-                  fontSize: { xs: '0.96875rem', md: '1.25rem' },
+                  fontSize: { xs: '0.96875rem', md: '1.125rem' },
                   lineHeight: { xs: 1.48, md: 1.5 },
                   color: secondaryTextColor,
-                  mt: { xs: 1.5, md: 2.25 },
+                  mt: { xs: 1.25, md: 1.75 },
                   maxWidth: 620,
                 }}
               >
                 {contact.hero.lead}
               </Typography>
 
-              <Stack
-                direction={{ xs: 'column', sm: 'row' }}
-                spacing={{ xs: 1.25, sm: 2.75 }}
-                alignItems={{ xs: 'stretch', sm: 'center' }}
-                sx={{ mt: { xs: 2.25, md: 3.5 } }}
-              >
+              <Box sx={{ mt: { xs: 2, md: 2.5 } }}>
                 <Button
                   type="button"
                   onClick={handleScrollToForm}
@@ -103,8 +113,9 @@ export default function ContactPage() {
                     fontWeight: 800,
                     fontSize: { xs: '1rem', md: '1.0625rem' },
                     px: 3.25,
-                    py: { xs: 1.4, md: 1.75 },
+                    py: { xs: 1.4, md: 1.5 },
                     borderRadius: `${contenidoTokens.radii.boton}px`,
+                    width: { xs: '100%', sm: 'auto' },
                     boxShadow: 'none',
                     textTransform: 'none',
                     justifyContent: 'center',
@@ -128,81 +139,169 @@ export default function ContactPage() {
                     →
                   </Box>
                 </Button>
-
-                <MuiLink
-                  href={`mailto:${contact.email}`}
-                  sx={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    minHeight: { xs: 44, sm: 'auto' },
-                    fontWeight: 700,
-                    fontSize: '1rem',
-                    color: accentColor,
-                    py: 0.5,
-                    '&.Mui-focusVisible, &:focus-visible': {
-                      outline: '2px solid',
-                      outlineColor: accentColor,
-                      outlineOffset: 3,
-                      borderRadius: '4px',
-                    },
-                  }}
-                >
-                  {contact.email}
-                </MuiLink>
-              </Stack>
+              </Box>
             </Box>
           </Fade>
         </Container>
       </FondoCuadricula>
 
-      {/* 2. FORMULARIO + CALIFICACIÓN */}
+      {/* 2. FORMULARIO (7fr, destacada) + QUÉ TE LLEGA (5fr, oscuro) */}
       <Box
         component="section"
         id="contacto"
         sx={{
-          py: { xs: 4.5, md: 8.5 },
+          py: { xs: 3.5, md: 5.5 },
           borderTop: `1px solid ${dividerColor}`,
+          scrollMarginTop: { xs: '56px', md: '64px' },
         }}
       >
         <Container maxWidth="lg">
           <Box
             sx={{
               display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-              gap: { xs: 3, md: 4 },
+              gridTemplateColumns: { xs: '1fr', md: '5fr 7fr' },
+              gap: { xs: 3, md: 3.5 },
               alignItems: 'stretch',
             }}
           >
             <Box sx={{ order: { xs: 1, md: 2 }, minWidth: 0, display: 'flex' }}>
               <TarjetaContenido
+                variante="destacada"
                 sx={{
                   width: '100%',
                   height: '100%',
-                  p: { xs: 2.5, md: 4 },
+                  p: { xs: 2.5, md: 3.5 },
                   display: 'flex',
                   flexDirection: 'column',
+                  justifyContent: submitted ? 'center' : 'flex-start',
                 }}
               >
-                <Etiqueta texto={contact.formEyebrow} />
-                <Titular
-                  texto={contact.formTitleText}
-                  acento={contact.formTitleAccent}
-                  sx={{ mt: { xs: 1.5, md: 1.75 } }}
-                />
-                <Typography
-                  sx={{
-                    fontSize: { xs: '0.9375rem', md: '1.0625rem' },
-                    lineHeight: 1.5,
-                    color: secondaryTextColor,
-                    mt: 1.25,
-                    mb: 3,
-                    maxWidth: 560,
-                  }}
-                >
-                  {contact.formDescription}
-                </Typography>
+                {submitted ? (
+                  <Fade in key="contact-success" timeout={250}>
+                    <Box
+                      role="status"
+                      aria-live="polite"
+                      sx={{
+                        py: { xs: 1, md: 2 },
+                        maxWidth: 520,
+                        mx: 'auto',
+                        width: '100%',
+                      }}
+                    >
+                      <Etiqueta texto={contact.successCard.eyebrow} />
+                      <Titular
+                        ref={successTitleRef}
+                        tabIndex={-1}
+                        texto={contact.successCard.titleText}
+                        acento={contact.successCard.titleAccent}
+                        sx={{
+                          mt: { xs: 1.25, md: 1.5 },
+                          fontSize: {
+                            xs: 'clamp(1.75rem, 6.5vw, 2.25rem)',
+                            md: 'clamp(2rem, 3.4vw, 2.75rem)',
+                          },
+                          '&:focus': {
+                            outline: 'none',
+                          },
+                          '&.Mui-focusVisible, &:focus-visible': {
+                            outline: '2px solid',
+                            outlineColor: isDark
+                              ? brandColors.secondary
+                              : brandColors.primary,
+                            outlineOffset: 4,
+                            borderRadius: '6px',
+                          },
+                        }}
+                      />
+                      <Typography
+                        sx={{
+                          fontSize: { xs: '0.96875rem', md: '1.0625rem' },
+                          lineHeight: 1.55,
+                          color: secondaryTextColor,
+                          mt: 1.5,
+                          maxWidth: 480,
+                        }}
+                      >
+                        {contact.successCard.description}
+                      </Typography>
 
-                <LeadCaptureForm variant="contact" source="contact" />
+                      <Button
+                        component={NextLink}
+                        href={contact.successCard.ctaHref}
+                        sx={{
+                          bgcolor: brandColors.primary,
+                          color: contenidoTokens.derived.superficieClara,
+                          fontWeight: 800,
+                          fontSize: { xs: '1rem', md: '1.0625rem' },
+                          px: 3.25,
+                          py: { xs: 1.4, md: 1.6 },
+                          borderRadius: `${contenidoTokens.radii.boton}px`,
+                          mt: { xs: 2.5, md: 3 },
+                          width: { xs: '100%', sm: 'auto' },
+                          boxShadow: 'none',
+                          textTransform: 'none',
+                          justifyContent: 'center',
+                          '&:hover': {
+                            bgcolor: darken(brandColors.primary, 0.15),
+                            boxShadow: 'none',
+                          },
+                          '&.Mui-focusVisible, &:focus-visible': {
+                            outline: '2px solid',
+                            outlineColor: brandColors.secondary,
+                            outlineOffset: 2,
+                          },
+                        }}
+                      >
+                        {contact.successCard.ctaLabel}
+                        <Box
+                          component="span"
+                          aria-hidden="true"
+                          sx={{ color: brandColors.secondary, ml: 1, fontWeight: 800 }}
+                        >
+                          →
+                        </Box>
+                      </Button>
+                    </Box>
+                  </Fade>
+                ) : (
+                  <Fade in key="contact-form" timeout={250}>
+                    <Box sx={{ width: '100%' }}>
+                      <Box sx={{ maxWidth: 600, mx: 'auto', width: '100%' }}>
+                        <Etiqueta texto={contact.formEyebrow} />
+                        <Titular
+                          texto={contact.formTitleText}
+                          acento={contact.formTitleAccent}
+                          sx={{
+                            mt: { xs: 1, md: 1.25 },
+                            fontSize: {
+                              xs: '1.625rem',
+                              sm: '1.875rem',
+                              md: '2.25rem',
+                            },
+                          }}
+                        />
+                        <Typography
+                          sx={{
+                            fontSize: { xs: '0.9375rem', md: '1rem' },
+                            lineHeight: 1.5,
+                            color: secondaryTextColor,
+                            mt: 1,
+                            mb: 2.5,
+                            maxWidth: 560,
+                          }}
+                        >
+                          {contact.formDescription}
+                        </Typography>
+                      </Box>
+
+                      <LeadCaptureForm
+                        variant="contact"
+                        source="contact"
+                        onSuccess={() => setSubmitted(true)}
+                      />
+                    </Box>
+                  </Fade>
+                )}
               </TarjetaContenido>
             </Box>
 
@@ -211,43 +310,76 @@ export default function ContactPage() {
                 sx={{
                   width: '100%',
                   height: '100%',
-                  p: { xs: 2.5, md: 4 },
+                  p: { xs: 2.5, md: 3.5 },
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                 }}
               >
                 <Box>
-                  <Etiqueta texto={contact.qualificationLabel} oscuro />
+                  <Etiqueta texto={contact.whatYouGet.eyebrow} oscuro />
                   <Stack
-                    spacing={{ xs: 2, md: 2.5 }}
-                    sx={{ mt: { xs: 2, md: 3 } }}
+                    component="ol"
+                    spacing={{ xs: 2.25, md: 2.75 }}
+                    sx={{
+                      listStyle: 'none',
+                      m: 0,
+                      p: 0,
+                      mt: { xs: 2.25, md: 3 },
+                    }}
                   >
-                    {contact.qualificationPlainItems.map((item) => (
+                    {contact.whatYouGet.items.map((item) => (
                       <Stack
-                        key={item}
+                        key={item.number}
+                        component="li"
                         direction="row"
-                        spacing={1.5}
+                        spacing={1.75}
                         alignItems="flex-start"
                       >
-                        <CheckCircleOutlineIcon
+                        <Box
                           aria-hidden="true"
                           sx={{
-                            color: brandColors.secondary,
-                            fontSize: '1.25rem',
-                            mt: 0.25,
+                            width: 32,
+                            height: 32,
+                            borderRadius: '10px',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
                             flexShrink: 0,
-                          }}
-                        />
-                        <Typography
-                          sx={{
-                            fontSize: { xs: '0.9375rem', md: '1rem' },
-                            lineHeight: 1.55,
-                            color: contenidoTokens.derived.superficieClara,
+                            bgcolor: alpha(brandColors.secondary, 0.14),
+                            border: `1px solid ${alpha(brandColors.secondary, 0.35)}`,
+                            color: brandColors.secondary,
+                            fontFamily: contenidoTokens.fonts.mono,
+                            fontWeight: 600,
+                            fontSize: '0.875rem',
+                            lineHeight: 1,
+                            mt: 0.15,
                           }}
                         >
-                          {item}
-                        </Typography>
+                          {item.number}
+                        </Box>
+                        <Box sx={{ minWidth: 0 }}>
+                          <Typography
+                            sx={{
+                              fontSize: { xs: '0.96875rem', md: '1rem' },
+                              fontWeight: 700,
+                              lineHeight: 1.35,
+                              color: contenidoTokens.derived.superficieClara,
+                            }}
+                          >
+                            {item.title}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: { xs: '0.875rem', md: '0.9375rem' },
+                              lineHeight: 1.45,
+                              color: contenidoTokens.derived.textoSecundarioOscuro,
+                              mt: 0.35,
+                            }}
+                          >
+                            {item.description}
+                          </Typography>
+                        </Box>
                       </Stack>
                     ))}
                   </Stack>
@@ -256,7 +388,7 @@ export default function ContactPage() {
                 <Box
                   sx={{
                     mt: { xs: 3, md: 4 },
-                    pt: 2.5,
+                    pt: 2,
                     borderTop: `1px solid ${contenidoTokens.derived.bordeOscuroSutil}`,
                   }}
                 >
@@ -264,7 +396,7 @@ export default function ContactPage() {
                     sx={{
                       color: contenidoTokens.derived.textoSecundarioOscuro,
                       fontSize: '0.8125rem',
-                      mb: 0.5,
+                      mb: 0.25,
                     }}
                   >
                     {contact.directEmailLabel}
@@ -277,7 +409,7 @@ export default function ContactPage() {
                       minHeight: { xs: 44, sm: 'auto' },
                       color: brandColors.secondary,
                       fontWeight: 700,
-                      fontSize: '0.9375rem',
+                      fontSize: '0.875rem',
                       textDecoration: 'none',
                       '&:hover': {
                         textDecoration: 'underline',

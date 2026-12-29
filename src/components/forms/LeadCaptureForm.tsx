@@ -432,8 +432,7 @@ export default function LeadCaptureForm({
               disabled={status === 'loading'}
               fullWidth
               multiline
-              minRows={4}
-              maxRows={8}
+              rows={2}
               size="medium"
               inputProps={{
                 autoComplete: 'off',
@@ -471,9 +470,16 @@ export default function LeadCaptureForm({
           variant="body2"
           sx={{
             mt: 2,
-            color: 'text.secondary',
+            color: isContact
+              ? isDark
+                ? contenidoTokens.derived.textoSecundarioOscuro
+                : contenidoColors.grisTexto
+              : 'text.secondary',
             textAlign: isCompact ? { xs: 'center', md: 'left' } : 'center',
-            fontSize: { xs: '0.75rem', md: '0.8125rem' },
+            fontSize: isContact
+              ? { xs: '0.8125rem', md: '0.875rem' }
+              : { xs: '0.75rem', md: '0.8125rem' },
+            lineHeight: isContact ? 1.45 : undefined,
           }}
         >
           {disclaimer}

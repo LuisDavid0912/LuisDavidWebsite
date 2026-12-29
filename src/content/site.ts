@@ -807,11 +807,11 @@ export const siteContent = {
     description: 'Estoy disponible para proyectos freelance, consultoría o colaboraciones. ¡Hablemos sobre cómo puedo ayudarte!',
     email: 'yosoy@luisdavidmag.com',
     ctaLabel: 'Enviar email',
-    directEmailLabel: '¿Prefieres correo directo?',
-    formEyebrow: 'Escríbeme',
-    formTitleText: 'Cuéntame de tu',
+    directEmailLabel: '¿Otro asunto?',
+    formEyebrow: 'Tu correo',
+    formTitleText: 'Recibe ideas para tu',
     formTitleAccent: 'negocio',
-    formDescription: 'Déjame tus datos. Si quieres, cuéntame en qué te gustaría ahorrar tiempo.',
+    formDescription: 'Llena tu nombre y tu correo. Lo demás es opcional.',
     qualificationLabel: 'Escríbeme si...',
     qualificationPlainItems: [
       'Quieres que tu WhatsApp o Instagram respondan sin que estés pegado al celular',
@@ -821,13 +821,46 @@ export const siteContent = {
       'Tienes tareas que repites todos los días y quieres automatizarlas paso a paso',
     ],
 
+    whatYouGet: {
+      eyebrow: 'Qué te llega',
+      items: [
+        {
+          number: '1',
+          title: 'Un correo de bienvenida',
+          description:
+            'Con mi diagnóstico gratis, para saber qué automatizar primero.',
+        },
+        {
+          number: '2',
+          title: 'Ideas para tu negocio',
+          description: 'Ejemplos para ahorrar tiempo con IA.',
+        },
+        {
+          number: '3',
+          title: 'Mis novedades',
+          description:
+            'Guías, comunidad y sesiones, por si quieres avanzar más rápido.',
+        },
+      ],
+    },
+
+    successCard: {
+      eyebrow: 'Listo',
+      titleText: 'Revisa tu',
+      titleAccent: 'correo',
+      description:
+        'Te acabo de escribir. Si no lo ves, busca en Promociones o Spam.',
+      ctaLabel: 'Hacer mi diagnóstico gratis',
+      ctaHref: '/diagnostico/',
+    },
+
     hero: {
-      title: '¿Cómo puedo ayudarte?',
-      titleBefore: '¿Cómo te puedo',
-      titleHighlight: 'ayudar?',
-      subtitle: 'Déjame tu nombre y tu correo, y te mando ideas prácticas y herramientas para usar la IA en tu negocio.',
-      lead: 'Déjame tu nombre y tu correo, y te mando ideas prácticas y herramientas para usar la IA en tu negocio.',
-      ctaLabel: 'Ir al formulario',
+      title: 'Usa la IA en tu negocio',
+      titleBefore: 'Usa la IA en tu',
+      titleHighlight: 'negocio',
+      subtitle: 'Déjame tu correo y te mando ideas prácticas, con ejemplos reales y sin tecnicismos.',
+      lead: 'Déjame tu correo y te mando ideas prácticas, con ejemplos reales y sin tecnicismos.',
+      ctaLabel: 'Quiero recibirlas',
     },
 
     closing: {
@@ -854,8 +887,8 @@ export const siteContent = {
       namePlaceholder: 'Tu nombre',
       emailLabel: 'Correo electrónico',
       emailPlaceholder: 'tu@email.com',
-      messageLabel: 'Mensaje (opcional)',
-      messagePlaceholder: '¿Qué tipo de negocio tienes?',
+      messageLabel: '¿Qué tipo de negocio tienes? (opcional)',
+      messagePlaceholder: 'Ej. restaurante, estética, taller...',
       buttonLabel: 'Quiero recibirlas',
       successMessage: '¡Listo! Revisa tu correo: te acabo de escribir. Si no lo ves, busca en Promociones o Spam.',
       errorMessage: 'Hubo un problema al enviar tu mensaje. Por favor, inténtalo de nuevo.',

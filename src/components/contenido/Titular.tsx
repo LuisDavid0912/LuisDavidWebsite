@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { forwardRef, type ReactNode } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useTheme, type SxProps, type Theme } from '@mui/material/styles';
@@ -12,6 +12,7 @@ export interface TitularProps {
   variante?: 'claro' | 'oscuro';
   nivel?: 'hero' | 'seccion';
   component?: 'h1' | 'h2' | 'h3';
+  tabIndex?: number;
   children?: ReactNode;
   sx?: SxProps<Theme>;
 }
@@ -20,22 +21,28 @@ export interface TitularProps {
  * Titular de impacto en Anton mayúsculas con palabra de acento opcional.
  * En claro usa Playfair Display cursiva azul; sobre oscuro o azul usa Anton cian.
  */
-export default function Titular({
-  texto,
-  acento,
-  variante = 'claro',
-  nivel = 'seccion',
-  component,
-  children,
-  sx,
-}: TitularProps) {
+const Titular = forwardRef<HTMLHeadingElement, TitularProps>(function Titular(
+  {
+    texto,
+    acento,
+    variante = 'claro',
+    nivel = 'seccion',
+    component,
+    tabIndex,
+    children,
+    sx,
+  },
+  ref,
+) {
   const theme = useTheme();
   const useDarkStyle = variante === 'oscuro' || theme.palette.mode === 'dark';
   const resolvedComponent = component ?? (nivel === 'hero' ? 'h1' : 'h2');
 
   return (
     <Typography
+      ref={ref}
       component={resolvedComponent}
+      tabIndex={tabIndex}
       sx={[
         {
           fontFamily: contenidoTokens.fonts.display,
@@ -93,4 +100,8 @@ export default function Titular({
       {children}
     </Typography>
   );
-}
+});
+
+Titular.displayName = 'Titular';
+
+export default Titular;
